@@ -1,0 +1,79 @@
+﻿@model IEnumerable<E_Commerce_Skincare_Beauty_Care.Models.Notification>
+
+@{
+    // حساب عدد الإشعارات غير المقروءة لتفعيل التنبيه الأحمر
+    int unreadCount = Model?.Count(n => !n.IsRead) ?? 0;
+}
+
+<div class="relative hidden sm:block" id="notifications-wrapper">
+    <!-- زر الإشعارات -->
+    <button onclick="toggleNotifications()" class="relative p-2 text-stone-600 hover:text-brand-sage rounded-full hover:bg-brand-paleSage/60 transition focus:outline-none" aria-label="الإشعارات">
+        <span class="material-symbols-outlined text-[22px]">notifications</span>
+
+        <!-- إظهار النقطة الحمراء فقط إذا كان هناك إشعارات غير مقروءة -->
+        @if (unreadCount > 0)
+        {
+            <span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-red-500 border border-white"></span>
+        }
+    </button>
+
+    <!-- النافذة المنبثقة للإشعارات -->
+    <div id="notifications-popup" class="hidden absolute top-full left-0 mt-3 w-80 bg-white rounded-2xl shadow-[0_10px_40px_-10px_rgba(0,0,0,0.15)] border border-stone-100 z-50 flex flex-col overflow-hidden transform origin-top-left transition-all text-right" dir="rtl">
+
+        <!-- ترويسة النافذة -->
+        <div class="bg-brand-cream px-5 py-4 border-b border-stone-100 flex justify-between items-center">
+            <h3 class="font-bold text-stone-900 text-sm">الإشعارات</h3>
+            @if (unreadCount > 0)
+            {
+                <span class="text-[10px] font-bold bg-brand-paleSage text-brand-sage px-2 py-1 rounded-md">@unreadCount جديد</span>
+            }
+        </div>
+
+        <!-- قائمة الإشعارات -->
+        <div class="max-h-[300px] overflow-y-auto flex flex-col divide-y divide-stone-50 no-scrollbar">
+
+            @if (Model != null && Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    bool isNew = !item.IsRead;
+                    string bgClass = isNew ? "bg-brand-paleSage/20" : "hover:bg-stone-50 opacity-80 hover:opacity-100";
+                    string iconBg = isNew ? "bg-brand-sage text-white" : "bg-stone-100 text-stone-400";
+                    string iconName = isNew ? "mark_email_unread" : "notifications";
+
+                    <a href="#" class="flex items-start gap-3 p-4 transition-colors relative @bgClass">
+                        @if (isNew)
+                        {
+                            <div class="absolute right-0 top-0 bottom-0 w-1 bg-brand-sage"></div>
+                        }
+
+                        <div class="w-9 h-9 rounded-full flex items-center justify-center shrink-0 mt-0.5 @iconBg">
+                            <span class="material-symbols-outlined text-[18px]">@iconName</span>
+                        </div>
+                        <div class="flex flex-col gap-1 w-full">
+                            <span class="text-xs font-bold text-stone-900">@item.Title</span>
+                            <span class="text-xs text-stone-600 line-clamp-2 leading-relaxed">@item.Message</span>
+                            <span class="text-[9px] font-mono text-stone-400 mt-1" dir="ltr">@item.CreatedAt.ToString("yyyy/MM/dd hh:mm tt")</span>
+                        </div>
+                    </a>
+                }
+            }
+            else
+            {
+                <div class="p-6 text-center">
+                    <span class="material-symbols-outlined text-stone-300 text-[32px] mb-2">notifications_paused</span>
+                    <p class="text-xs font-bold text-stone-500">لا توجد إشعارات حديثة</p>
+                </div>
+            }
+
+        </div>
+
+        <!-- زر عرض الكل -->
+        <div class="border-t border-stone-100 p-2 bg-white">
+            <!-- ملاحظة: يمكنك تغيير الرابط إلى صفحة الإشعارات الخاصة بالعميل (مثلا Profile/Notifications) -->
+            <a asp-controller="Profile" asp-action="Notifications" class="block w-full text-center py-2 text-xs font-bold text-brand-sage hover:text-brand-darkSage transition-colors rounded-xl hover:bg-brand-paleSage/50">
+                عرض كافة الإشعارات
+            </a>
+        </div>
+    </div>
+</div>

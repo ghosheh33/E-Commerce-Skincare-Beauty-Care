@@ -26,7 +26,7 @@ namespace E_Commerce_Skincare_Beauty_Care.Models
         {
             if (string.IsNullOrWhiteSpace(content))
             {
-                TempData["TestimonialError"] =
+                TempData["Error"] =
                     "Please write your story before submitting.";
 
                 return Redirect(
@@ -57,7 +57,7 @@ namespace E_Commerce_Skincare_Beauty_Care.Models
             await _context.SaveChangesAsync();
 
 
-            TempData["TestimonialSuccess"] =
+            TempData["Success"] =
                 "Thank you! Your story was submitted for review.";
 
 

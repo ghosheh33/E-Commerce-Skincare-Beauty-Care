@@ -1,190 +1,230 @@
 ﻿@model E_Commerce_Skincare_Beauty_Care.ViewModels.ShoppingCart
-
+@inject ISiteSettingsService SettingsService
 @{
-    Layout = "~/Views/Shared/_StorefrontLayout.cshtml";
-    ViewData["Title"] = "Checkout - Lumina Skin";
+    var settings = await SettingsService.GetSettingsAsync();
+    ViewData["Title"] = "إتمام الطلب";
 }
 
-<main class="flex-grow pt-32 pb-margin-desktop px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto w-full">
-    <form asp-controller="Checkout" asp-action="ProcessOrder" method="post">
+<main class="flex-grow pt-24 md:pt-32 pb-24 px-4 md:px-8 max-w-[1320px] mx-auto w-full text-right" dir="rtl">
+
+    <!-- =====================================
+         PAGE HEADER
+    ====================================== -->
+    <header class="mb-12 text-center flex flex-col items-center">
+        <div class="flex items-center gap-2 mb-2">
+            <span class="w-2 h-2 rounded-full bg-brand-lavender"></span>
+            <span class="text-xs uppercase tracking-widest text-brand-lavender font-bold">الخطوة الأخيرة</span>
+        </div>
+        <h1 class="font-serif-ar text-4xl md:text-5xl text-stone-900 tracking-tight mb-3">الدفع الآمن</h1>
+        <p class="text-sm text-stone-500 max-w-lg">
+            يرجى إكمال بيانات الشحن والدفع لتأكيد طلبكِ وبدء طقوس العناية الخاصة بكِ.
+        </p>
+    </header>
+
+    <!-- MAIN CHECKOUT FORM -->
+    <form asp-controller="Checkout" asp-action="ProcessOrder" method="post" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         @Html.AntiForgeryToken()
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+        <!-- حقل مخفي لطريقة الدفع -->
+        <input type="hidden" name="paymentMethod" value="Credit Card" />
 
-            <!-- Left Column: Checkout Steps -->
-            <div class="lg:col-span-7 xl:col-span-8 flex flex-col gap-unit">
+        <!-- =====================================
+             LEFT COLUMN: FORMS (Right in RTL)
+        ====================================== -->
+        <div class="lg:col-span-7 xl:col-span-8 flex flex-col gap-6">
 
-                <!-- Progress Header -->
-                <div class="flex items-center gap-2 mb-8 font-label-md text-label-md text-secondary">
-                    <span class="text-primary font-semibold">Information</span>
-                    <span class="material-symbols-outlined text-[16px]">chevron_right</span>
-                    <span>Shipping</span>
-                    <span class="material-symbols-outlined text-[16px]">chevron_right</span>
-                    <span>Payment</span>
+            <!-- Progress Header -->
+            <div class="flex items-center gap-2 mb-2 font-bold text-xs text-stone-400">
+                <span class="text-brand-sage">المعلومات</span>
+                <span class="material-symbols-outlined text-[16px] rotate-180">chevron_right</span>
+                <span class="text-brand-sage">الشحن</span>
+                <span class="material-symbols-outlined text-[16px] rotate-180">chevron_right</span>
+                <span class="text-stone-900">الدفع</span>
+            </div>
+
+            <!-- Step 1: Contact Information -->
+            <div class="bg-white p-6 md:p-8 rounded-3xl shadow-sm border border-stone-100">
+                <div class="flex justify-between items-center mb-6 border-b border-stone-100 pb-4">
+                    <h2 class="font-serif-ar text-2xl text-stone-900 font-bold flex items-center gap-2">
+                        <span class="material-symbols-outlined text-brand-sage">contact_mail</span>
+                        معلومات التواصل
+                    </h2>
                 </div>
-
-                <!-- Step 1: Contact Information -->
-                <div class="bg-surface-container-lowest p-8 rounded-xl shadow-[0_10px_40px_-10px_rgba(74,69,62,0.05)] border border-surface-variant">
-                    <div class="flex justify-between items-center mb-6">
-                        <h2 class="font-headline-sm text-headline-sm text-on-surface">Contact Information</h2>
-                    </div>
-                    <div class="space-y-6">
-                        <div>
-                            <label class="block font-label-sm text-label-sm text-on-surface-variant mb-2" for="email">Email</label>
-                            <input name="email" id="email" value="@User.Identity?.Name" class="w-full bg-transparent border border-tertiary/30 rounded-lg px-4 py-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors text-on-surface" placeholder="your@email.com" type="email" readonly>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <input name="subscribeToNewsletter" id="subscribeToNewsletter" class="rounded border-tertiary/30 text-primary focus:ring-primary h-4 w-4" type="checkbox">
-                            <label class="font-label-md text-label-md text-on-surface-variant cursor-pointer" for="subscribeToNewsletter">Email me with news and offers</label>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Step 2: Shipping Address -->
-                <div class="bg-surface-container-lowest p-8 rounded-xl shadow-[0_10px_40px_-10px_rgba(74,69,62,0.05)] border border-surface-variant mt-6">
-                    <h2 class="font-headline-sm text-headline-sm text-on-surface mb-6">Shipping Address</h2>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div>
-                            <label class="block font-label-sm text-label-sm text-on-surface-variant mb-2" for="firstName">First Name</label>
-                            <input name="firstName" id="firstName" class="w-full bg-transparent border border-tertiary/30 rounded-lg px-4 py-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors text-on-surface" type="text" required>
-                        </div>
-                        <div>
-                            <label class="block font-label-sm text-label-sm text-on-surface-variant mb-2" for="lastName">Last Name</label>
-                            <input name="lastName" id="lastName" class="w-full bg-transparent border border-tertiary/30 rounded-lg px-4 py-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors text-on-surface" type="text" required>
-                        </div>
-                        <div class="md:col-span-2">
-                            <label class="block font-label-sm text-label-sm text-on-surface-variant mb-2" for="shippingAddress">Address</label>
-                            <input name="shippingAddress" id="shippingAddress" class="w-full bg-transparent border border-tertiary/30 rounded-lg px-4 py-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors text-on-surface" type="text" required>
-                        </div>
-                        <div>
-                            <label class="block font-label-sm text-label-sm text-on-surface-variant mb-2" for="city">City</label>
-                            <input name="city" id="city" class="w-full bg-transparent border border-tertiary/30 rounded-lg px-4 py-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors text-on-surface" type="text" required>
-                        </div>
-                        <div>
-                            <label class="block font-label-sm text-label-sm text-on-surface-variant mb-2" for="country">Country</label>
-                            <select name="country" id="country" class="w-full bg-transparent border border-tertiary/30 rounded-lg px-4 py-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors text-on-surface appearance-none">
-                                <option value="Jordan">Jordan</option>
-                                <option value="United States">United States</option>
-                                <option value="United Kingdom">United Kingdom</option>
-                            </select>
-                        </div>
-                        <div class="md:col-span-2">
-                            <label class="block font-label-sm text-label-sm text-on-surface-variant mb-2" for="phoneNumber">Phone</label>
-                            <input name="phoneNumber" id="phoneNumber" class="w-full bg-transparent border border-tertiary/30 rounded-lg px-4 py-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors text-on-surface" type="tel" required>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Step 3: Payment -->
-                <div class="bg-surface-container-lowest p-8 rounded-xl shadow-[0_10px_40px_-10px_rgba(74,69,62,0.05)] border border-surface-variant mt-6 relative overflow-hidden">
-                    <h2 class="font-headline-sm text-headline-sm text-on-surface mb-2">Payment</h2>
-                    <p class="font-body-md text-body-md text-secondary mb-6">All transactions are secure and encrypted.</p>
-
-                    <div class="border border-tertiary/30 rounded-xl overflow-hidden mb-6 bg-surface-bright">
-                        <div class="p-4 border-b border-tertiary/20 flex items-center justify-between bg-primary-fixed/20">
-                            <div class="flex items-center gap-3">
-                                <div class="w-4 h-4 rounded-full border-4 border-primary bg-white"></div>
-                                <span class="font-label-md text-label-md text-on-surface">Credit Card</span>
-                            </div>
-                            <div class="flex gap-2 opacity-60">
-                                <span class="material-symbols-outlined">credit_card</span>
-                            </div>
-                        </div>
-
-                        <div class="p-6 bg-surface-bright grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <div class="md:col-span-2">
-                                <label class="block font-label-sm text-label-sm text-on-surface-variant mb-2" for="cardNumber">Card Number</label>
-                                <div class="relative">
-                                    <input name="cardNumber" id="cardNumber" class="w-full bg-transparent border border-tertiary/30 rounded-lg pl-4 pr-12 py-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors text-on-surface font-mono" placeholder="0000 0000 0000 0000" type="text">
-                                    <span class="material-symbols-outlined absolute right-4 top-3 text-secondary">credit_card</span>
-                                </div>
-                            </div>
-                            <div>
-                                <label class="block font-label-sm text-label-sm text-on-surface-variant mb-2" for="expDate">Expiration Date (MM/YY)</label>
-                                <input name="expDate" id="expDate" class="w-full bg-transparent border border-tertiary/30 rounded-lg px-4 py-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors text-on-surface font-mono" placeholder="MM/YY" type="text">
-                            </div>
-                            <div>
-                                <label class="block font-label-sm text-label-sm text-on-surface-variant mb-2" for="cvv">Security Code</label>
-                                <input name="cvv" id="cvv" class="w-full bg-transparent border border-tertiary/30 rounded-lg px-4 py-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors text-on-surface font-mono" placeholder="CVV" type="text">
-                            </div>
-                            <div class="md:col-span-2">
-                                <label class="block font-label-sm text-label-sm text-on-surface-variant mb-2" for="nameOnCard">Name on Card</label>
-                                <input name="nameOnCard" id="nameOnCard" class="w-full bg-transparent border border-tertiary/30 rounded-lg px-4 py-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors text-on-surface" type="text">
-                            </div>
-                        </div>
+                <div class="space-y-5">
+                    <div>
+                        <label class="block text-xs font-bold text-stone-600 mb-2" for="email">البريد الإلكتروني</label>
+                        <input name="email" id="email" value="@User.Identity?.Name" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage transition-colors text-stone-900 text-left" dir="ltr" placeholder="your@email.com" type="email" readonly>
                     </div>
                 </div>
             </div>
 
-            <!-- Right Column: Dynamic Order Summary -->
-            <div class="lg:col-span-5 xl:col-span-4 sticky top-28">
-                <div class="bg-surface-container-low p-8 rounded-xl shadow-[0_20px_60px_-15px_rgba(74,69,62,0.08)]">
-                    <h2 class="font-headline-sm text-headline-sm text-on-surface mb-6">Order Summary</h2>
-
-                    <!-- Dynamic Cart Items -->
-                    <div class="space-y-6 mb-8 border-b border-tertiary/20 pb-8">
-                        @foreach (var item in Model.Items)
-                        {
-                            var imgUrl = string.IsNullOrEmpty(item.ImageUrl) ? "/images/default-product.jpg" : item.ImageUrl;
-                            <div class="flex items-center gap-4">
-                                <div class="w-20 h-20 rounded-lg bg-surface-variant flex-shrink-0 relative overflow-hidden">
-                                    <img class="w-full h-full object-cover" src="@imgUrl" alt="@item.ProductName">
-                                    <div class="absolute -top-2 -right-2 bg-secondary text-on-secondary font-label-sm text-label-sm w-6 h-6 rounded-full flex items-center justify-center border-2 border-surface-container-low z-10">
-                                        @item.Quantity
-                                    </div>
-                                </div>
-                                <div class="flex-grow">
-                                    <h3 class="font-label-md text-label-md text-on-surface">@item.ProductName</h3>
-                                </div>
-                                <div class="font-label-md text-label-md text-on-surface">
-                                    $@item.Total.ToString("F2")
-                                </div>
-                            </div>
-                        }
+            <!-- Step 2: Shipping Address -->
+            <div class="bg-white p-6 md:p-8 rounded-3xl shadow-sm border border-stone-100">
+                <div class="flex justify-between items-center mb-6 border-b border-stone-100 pb-4">
+                    <h2 class="font-serif-ar text-2xl text-stone-900 font-bold flex items-center gap-2">
+                        <span class="material-symbols-outlined text-brand-sage">local_shipping</span>
+                        عنوان التوصيل
+                    </h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-xs font-bold text-stone-600 mb-2" for="firstName">الاسم الأول</label>
+                        <input name="firstName" id="firstName" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage transition-colors text-stone-900" type="text" required>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-stone-600 mb-2" for="lastName">اسم العائلة</label>
+                        <input name="lastName" id="lastName" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage transition-colors text-stone-900" type="text" required>
                     </div>
 
-                    
-
-                    <!-- Dynamic Totals Calculation -->
-                    <div class="space-y-4 mb-8">
-                        <div class="flex justify-between font-body-md text-body-md text-secondary">
-                            <span>Subtotal</span>
-                            <span class="text-on-surface">$@Model.GrandTotal.ToString("F2")</span>
-                        </div>
-                        <div class="flex justify-between font-body-md text-body-md text-secondary">
-                            <span>Shipping</span>
-                            <span class="text-on-surface">Free</span>
-                        </div>
-                        <div class="h-px w-full bg-tertiary/20 my-4"></div>
-                        <div class="flex justify-between items-end">
-                            <span class="font-headline-sm text-headline-sm text-on-surface">Total</span>
-                            <div class="text-right">
-                                <span class="font-label-sm text-label-sm text-secondary mr-2">USD</span>
-                                <span class="font-headline-md text-headline-md text-on-surface">$@Model.GrandTotal.ToString("F2")</span>
-                            </div>
+                    <!-- اختيار منطقة التوصيل -->
+                    <div class="md:col-span-2">
+                        <label class="block text-xs font-bold text-stone-600 mb-2" for="DeliveryId">المنطقة / المحافظة</label>
+                        <div class="relative">
+                            <select name="DeliveryId" id="DeliveryId" required onchange="calculateShipping()" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage transition-colors text-stone-900 appearance-none cursor-pointer">
+                                <option value="" data-charge="0" disabled selected>-- يرجى اختيار المنطقة --</option>
+                                @if (ViewBag.Deliveries != null)
+                                {
+                                    foreach (var delivery in ViewBag.Deliveries)
+                                    {
+                                        <option value="@delivery.Id" data-charge="@delivery.charges">@delivery.Name - (@delivery.charges.ToString("0.00") @settings.Currency)</option>
+                                    }
+                                }
+                            </select>
+                            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none text-[20px]">expand_more</span>
                         </div>
                     </div>
 
-                    <!-- Submit Action Button -->
-                    <form asp-controller="Checkout" asp-action="ProcessOrder" method="post">
-                        @Html.AntiForgeryToken()
+                    <div class="md:col-span-2">
+                        <label class="block text-xs font-bold text-stone-600 mb-2" for="shippingAddress">العنوان التفصيلي (الشارع، البناية، رقم الشقة)</label>
+                        <input name="shippingAddress" id="shippingAddress" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage transition-colors text-stone-900" type="text" required>
+                    </div>
 
-                        <!-- خيارات الدفع أو البيانات -->
-                        <input type="hidden" name="paymentMethod" value="Credit Card" />
-
-                        <!-- زر إتمام الشراء -->
-                        <button type="submit" class="w-full bg-primary text-on-primary py-4 rounded-full font-label-md hover:bg-primary-container transition-colors">
-                            Complete Purchase
-                        </button>
-                    </form>
-
-                    <p class="text-center mt-4 font-label-sm text-label-sm text-secondary flex items-center justify-center gap-1">
-                        <span class="material-symbols-outlined text-[14px]">shield</span>
-                        Guaranteed safe & secure checkout
-                    </p>
+                    <div class="md:col-span-2">
+                        <label class="block text-xs font-bold text-stone-600 mb-2" for="phoneNumber">رقم الهاتف للتواصل</label>
+                        <input name="phoneNumber" id="phoneNumber" dir="ltr" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage transition-colors text-stone-900 text-left" type="tel" required>
+                    </div>
                 </div>
             </div>
 
         </div>
+
+        <!-- =====================================
+             RIGHT COLUMN: ORDER SUMMARY (Left in RTL)
+        ====================================== -->
+        <div class="lg:col-span-5 xl:col-span-4 sticky top-28">
+            <div class="bg-brand-cream/40 p-6 md:p-8 rounded-[2rem] shadow-sm border border-brand-warmLinen">
+                <h2 class="font-serif-ar text-2xl text-stone-900 font-bold mb-6 pb-4 border-b border-stone-200 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-brand-lavender text-[22px]">shopping_bag</span>
+                    ملخص الطلب
+                </h2>
+
+                <!-- Dynamic Cart Items -->
+                <div class="space-y-5 mb-6 border-b border-stone-200 pb-6">
+                    @if (Model != null && Model.Items != null)
+                    {
+                        foreach (var item in Model.Items)
+                        {
+                            var imgUrl = string.IsNullOrEmpty(item.ImageUrl) ? "/images/default-product.jpg" : item.ImageUrl;
+                            <div class="flex items-center gap-4">
+                                <div class="w-16 h-16 rounded-xl bg-white border border-stone-100 flex-shrink-0 relative overflow-hidden shadow-sm">
+                                    <img class="w-full h-full object-cover" src="@imgUrl" alt="@item.ProductName">
+                                    <div class="absolute top-0 right-0 bg-brand-lavender text-white text-[10px] font-bold w-5 h-5 rounded-bl-xl flex items-center justify-center">
+                                        @item.Quantity
+                                    </div>
+                                </div>
+                                <div class="flex-grow">
+                                    <h3 class="text-sm font-bold text-stone-900 line-clamp-2 leading-tight">@item.ProductName</h3>
+                                </div>
+                                <div class="text-sm font-bold text-brand-sage whitespace-nowrap">
+                                    @item.Total.ToString("0.00") @settings.Currency
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+
+                <!-- Dynamic Totals Calculation -->
+                <div class="space-y-3 mb-8">
+                    <div class="flex justify-between text-sm text-stone-600">
+                        <span>المجموع الفرعي</span>
+                        <!-- تم تخزين المجموع الفرعي في data-subtotal لتقرأه جافاسكريبت -->
+                        <span id="subtotalDisplay" data-subtotal="@Model.GrandTotal" class="font-bold text-stone-900">@Model.GrandTotal.ToString("0.00") @settings.Currency</span>
+                    </div>
+
+                    <div class="flex justify-between text-sm text-stone-600">
+                        <span>رسوم التوصيل</span>
+                        <!-- سيتم تحديث هذا الحقل بواسطة جافاسكريبت -->
+                        <span id="shippingDisplay" class="font-bold text-stone-400 text-xs">يرجى تحديد المنطقة</span>
+                    </div>
+
+                    <div class="pt-4 mt-2 border-t border-stone-200">
+                        <div class="flex justify-between items-end">
+                            <span class="text-xl font-bold text-stone-900">الإجمالي النهائي</span>
+                            <div class="text-left">
+                                <!-- سيتم تحديث هذا الحقل بواسطة جافاسكريبت -->
+                                <span id="grandTotalDisplay" class="text-2xl font-extrabold text-brand-sage">@Model.GrandTotal.ToString("0.00")</span>
+                                <span class="text-sm font-bold text-brand-sage">@settings.Currency</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Action Button -->
+                <button type="submit" class="w-full bg-brand-sage text-white py-4 rounded-full text-base font-bold hover:bg-brand-darkSage transition-all shadow-md active:scale-[0.98] flex items-center justify-center gap-2">
+                    <span class="material-symbols-outlined text-[20px]">check_circle</span>
+                    تأكيد الطلب والدفع
+                </button>
+
+                <p class="text-center mt-5 text-[11px] font-bold text-stone-500 flex items-center justify-center gap-1.5">
+                    <span class="material-symbols-outlined text-[14px]">verified_user</span>
+                    مدفوعاتك مشفرة ومؤمنة بالكامل
+                </p>
+            </div>
+        </div>
+
     </form>
 </main>
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="mb-8 p-4 bg-rose-50 border border-rose-200 rounded-2xl flex items-start gap-3 w-full">
+        <span class="material-symbols-outlined text-rose-600 text-[24px]">error</span>
+        <div class="flex flex-col">
+            <span class="text-rose-900 font-bold text-base">تنبيه</span>
+            <span class="text-rose-700 text-sm font-medium mt-0.5">@TempData["ErrorMessage"]</span>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <script>
+        function calculateShipping() {
+            // 1. جلب قائمة المناطق
+            const deliverySelect = document.getElementById('DeliveryId');
+
+            // 2. جلب الخيار المحدد حالياً وقيمة الشحن منه
+            const selectedOption = deliverySelect.options[deliverySelect.selectedIndex];
+            const shippingCharge = parseFloat(selectedOption.getAttribute('data-charge')) || 0;
+
+            // 3. جلب المجموع الفرعي للمنتجات (ثابت)
+            const subtotalElement = document.getElementById('subtotalDisplay');
+            const subtotal = parseFloat(subtotalElement.getAttribute('data-subtotal')) || 0;
+
+            // 4. عناصر واجهة المستخدم التي سيتم تحديثها
+            const shippingDisplay = document.getElementById('shippingDisplay');
+            const grandTotalDisplay = document.getElementById('grandTotalDisplay');
+
+            // 5. تحديث نص رسوم التوصيل
+            if (shippingCharge === 0) {
+                shippingDisplay.textContent = 'مجاني';
+                shippingDisplay.className = 'font-bold text-brand-lavender';
+            } else {
+                shippingDisplay.textContent = shippingCharge.toFixed(2) + ' @settings.Currency';
+                shippingDisplay.className = 'font-bold text-stone-900 font-mono';
+            }
+
+            // 6. حساب وتحديث الإجمالي النهائي
+            const newGrandTotal = subtotal + shippingCharge;
+            grandTotalDisplay.textContent = newGrandTotal.toFixed(2);
+        }
+    </script>
+}

@@ -1,153 +1,227 @@
-﻿    @model IEnumerable<Product>
+﻿@model IEnumerable<Product>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "إدارة المنتجات - شذى للمنتجات الطبيعية";
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
 }
 
-<main>
-    <!-- Page Header & Actions -->
-    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-6">
-        <div>
-            <h1 class="font-headline-md text-headline-md text-primary mb-2">Product Management</h1>
-            <p class="font-body-md text-body-md text-secondary">Manage inventory, pricing, and catalog details.</p>
-        </div>
-        <a asp-action="Create" class="flex items-center gap-2 bg-primary text-on-primary px-6 py-3 rounded-full font-label-md text-label-md hover:bg-surface-tint transition-colors shadow-sm whitespace-nowrap">
-            <span class="material-symbols-outlined">add</span>
-            Add New Product
-        </a>
-    </div>
+<div class="flex flex-col w-full gap-8 pb-12 text-right">
 
-    <!-- Filters & Search Bar -->
-    <div class="bg-surface-container-lowest rounded-xl ambient-shadow p-6 mb-8 flex flex-col md:flex-row gap-4 items-center justify-between">
-        <div class="relative w-full md:w-96">
-            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-secondary">search</span>
-            
-            <input id="searchInput" class="w-full pl-12 pr-4 py-3 bg-surface border border-tertiary-fixed-dim rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-body-md transition-colors placeholder:text-secondary-fixed-dim"
-                   name="searchString" value="@ViewData["CurrentFilter"]" placeholder="Search products..." type="text">
+    <!-- =====================================
+         PAGE HEADER & ACTIONS
+    ====================================== -->
+    <div class="flex flex-col gap-4 bg-brand-cream/30 p-8 rounded-[2rem] border border-brand-warmLinen shadow-sm mb-2">
+        <div class="flex items-center gap-2 text-brand-lavender font-bold text-xs uppercase tracking-widest">
+            <span class="material-symbols-outlined text-[18px]">inventory_2</span>
+            <span>وحدة المنتجات والمخزون</span>
         </div>
-        <div class="flex gap-4 w-full md:w-auto overflow-x-auto pb-2 md:pb-0">
-            <select class="px-4 py-3 bg-surface border border-tertiary-fixed-dim rounded-lg focus:outline-none focus:border-primary font-body-md text-body-md text-on-surface min-w-[150px]">
-                <option value="">Stock Status</option>
-                <option value="in_stock">In Stock</option>
-                <option value="low_stock">Low Stock</option>
-                <option value="out_of_stock">Out of Stock</option>
-            </select>
+
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+            <div class="flex flex-col">
+                <h1 class="font-serif-ar text-3xl md:text-4xl text-stone-900 font-bold tracking-tight mt-1">إدارة المنتجات</h1>
+                <p class="text-sm text-stone-600 max-w-2xl font-medium mt-2">
+                    إدارة كتالوج مستحضرات العناية الطبيعية، الأسعار، مستويات المخزون، والتصنيفات في مستودعات شذى.
+                </p>
+            </div>
+
+            <a asp-action="Create" class="flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-brand-sage text-white text-sm font-bold hover:bg-brand-darkSage transition-all shadow-md active:scale-95 shrink-0">
+                <span class="material-symbols-outlined text-[18px]">add_circle</span>
+                <span>إضافة منتج جديد</span>
+            </a>
         </div>
     </div>
 
-    <!-- Product Data Table Container -->
-    <div id="productTableContainer" class="bg-surface-container-lowest rounded-xl ambient-shadow overflow-hidden">
+    <!-- =====================================
+         WORKBENCH: FILTERS & SEARCH
+    ====================================== -->
+    <div class="flex flex-col gap-4 p-6 rounded-3xl bg-white border border-stone-100 shadow-sm">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+
+            <!-- Search Bar (Connected to Backend via AJAX) -->
+            <div class="md:col-span-8 relative flex items-center">
+                <span class="material-symbols-outlined absolute right-4 text-stone-400 text-[20px] pointer-events-none">search</span>
+                <input id="searchInput" type="text" name="searchString" value="@ViewData["CurrentFilter"]"
+                       class="w-full h-12 pr-12 pl-4 rounded-xl bg-stone-50 border border-stone-200 text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage transition-all"
+                       placeholder="البحث باسم المنتج، الوصف..." />
+            </div>
+
+            <!-- Stock Status Filter -->
+            <div class="md:col-span-4 relative">
+                <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none text-[20px]">inventory</span>
+                <select class="w-full h-12 pr-10 pl-4 rounded-xl bg-stone-50 border border-stone-200 text-sm text-stone-900 focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage transition-all appearance-none cursor-pointer">
+                    <option value="">كافة حالات المخزون</option>
+                    <option value="in_stock">متوفر (In Stock)</option>
+                    <option value="low_stock">مخزون منخفض (Low Stock)</option>
+                    <option value="out_of_stock">نفدت الكمية (Out of Stock)</option>
+                </select>
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none text-[20px]">expand_more</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================
+         DATA TABLE
+    ====================================== -->
+    <div id="productTableContainer" class="rounded-[2rem] bg-white border border-stone-100 shadow-sm overflow-hidden flex flex-col transition-opacity duration-300">
         <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
+            <table class="w-full text-right border-collapse">
                 <thead>
-                    <tr class="bg-surface-container-low border-b border-surface-variant">
-                        <th class="px-6 py-4 font-label-sm text-label-sm text-secondary uppercase tracking-wider w-24">
-                            Image
+                    <tr class="bg-stone-50/80 border-b border-stone-100">
+                        <th class="py-4 px-6 text-xs text-stone-500 font-bold uppercase tracking-widest whitespace-nowrap text-center w-24">الصورة</th>
+                        <th class="py-4 px-6 text-xs text-stone-500 font-bold uppercase tracking-widest whitespace-nowrap">
+                             الأسم
                         </th>
-                        <th class="px-6 py-4 font-label-sm text-label-sm text-secondary uppercase tracking-wider w-45">
-                            @Html.DisplayNameFor(model => model.Name)
+                        <th class="py-4 px-6 text-xs text-stone-500 font-bold uppercase tracking-widest whitespace-nowrap">
+                           السعر
                         </th>
-                        <th class="px-6 py-4 font-label-sm text-label-sm text-secondary uppercase tracking-wider w-22">
-                            @Html.DisplayNameFor(model => model.Price)
+                        <th class="py-4 px-6 text-xs text-stone-500 font-bold uppercase tracking-widest whitespace-nowrap">
+                          الكمية
                         </th>
-                        <th class="px-6 py-4 font-label-sm text-label-sm text-secondary uppercase tracking-wider w-22">
-                            @Html.DisplayNameFor(model => model.StockQuantity)
-                        </th>
-                        <th class="px-6 py-4 font-label-sm text-label-sm text-secondary uppercase tracking-wider w-40">
-                            @Html.DisplayNameFor(model => model.Catalog)
-                        </th>
-                        <th class="px-6 py-4 font-label-sm text-label-sm text-secondary uppercase tracking-wider text-right">Actions</th>
+                        <th class="py-4 px-6 text-xs text-stone-500 font-bold uppercase tracking-widest whitespace-nowrap">
+الفئة    
+</th>
+                        <th class="py-4 px-6 text-xs text-stone-500 font-bold uppercase tracking-widest text-center whitespace-nowrap">الإجراءات</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-surface-variant">
+
+                <tbody class="divide-y divide-stone-100 text-sm">
                     @foreach (var item in Model)
                     {
-                        var mainImage = item.Images?.FirstOrDefault(i => i.IsMainImage)
-                        ?? item.Images?.FirstOrDefault();
-
+                        var mainImage = item.Images?.FirstOrDefault(i => i.IsMainImage) ?? item.Images?.FirstOrDefault();
                         var imagePath = mainImage != null ? mainImage.ImageUrl : "/images/default-product.png";
-                        <tr class="hover:bg-surface-container-lowest/50 transition-colors group">
-                            <td class="px-6 py-4">
-                                <div class="w-16 h-16 rounded-lg overflow-hidden bg-surface-container">
-                                    <img class="w-full h-full object-cover" src="@imagePath" alt="@item.Name">
+
+                        <tr class="hover:bg-stone-50/80 transition-colors group">
+
+                            <!-- Image -->
+                            <td class="py-4 px-6">
+                                <div class="w-16 h-16 mx-auto rounded-xl bg-white border border-stone-100 overflow-hidden shadow-sm flex items-center justify-center p-1">
+                                    <img class="w-full h-full object-cover rounded-lg group-hover:scale-105 transition-transform duration-500" src="@imagePath" alt="@item.Name">
                                 </div>
                             </td>
-                            <td class="px-6 py-4">
-                                <a asp-controller="Details" asp-action="index" asp-route-id="@item.Id" class="font-body-md text-body-md font-medium text-on-surface">@Html.DisplayFor(modelItem => item.Name)</a>
+
+                            <!-- Name -->
+                            <td class="py-4 px-6 font-medium">
+                               @if(item.IsActive && item.Catalog.IsActive){
+                                    <a asp-controller="Details" asp-action="index" asp-route-id="@item.Id" class="text-stone-900 font-bold hover:text-brand-sage transition-colors line-clamp-2">
+                                        @Html.DisplayFor(modelItem => item.Name)
+                                    </a>
+                                }
+                                else
+                                {
+                                    <p class="text-stone-900 font-bold hover:text-brand-sage transition-colors line-clamp-2">
+                                        <s>@Html.DisplayFor(modelItem => item.Name)</s>
+                                    </p>
+                                }
                             </td>
-                            <td class="px-6 py-4 font-body-md text-body-md">@Html.DisplayFor(modelItem => item.Price)</td>
-                            <td class="px-6 py-4">
+
+                            <!-- Price -->
+                            <td class="py-4 px-6 font-bold text-brand-sage whitespace-nowrap">
+                                @Html.DisplayFor(modelItem => item.Price) <span class="text-xs text-stone-500 font-medium">د.أ</span>
+                            </td>
+
+                            <!-- Stock Quantity -->
+                            <td class="py-4 px-6">
                                 <div class="flex items-center gap-2">
                                     @if (item.StockQuantity < 10)
                                     {
-                                        <div class="w-2 h-2 rounded-full bg-[#ff0000]"></div>
+                                        <span class="relative flex h-2.5 w-2.5">
+                                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+                                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-500"></span>
+                                        </span>
+                                        <span class="font-bold text-rose-600">@Html.DisplayFor(modelItem => item.StockQuantity)</span>
                                     }
-                                    else{
-                                        <div class="w-2 h-2 rounded-full bg-[#00ff00]"></div>
+                                    else
+                                    {
+                                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                                        <span class="font-bold text-stone-700">@Html.DisplayFor(modelItem => item.StockQuantity)</span>
                                     }
-                                        <span class="font-body-md text-body-md">@Html.DisplayFor(modelItem => item.StockQuantity)</span>
                                 </div>
                             </td>
-                            <td class="px-6 py-4">
-                                <span class="px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-full font-label-sm text-label-sm">
+
+                            <!-- Catalog -->
+                            @if(item.Catalog.IsActive){
+                            <td class="py-4 px-6">
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-[11px] font-bold bg-brand-paleSage text-brand-sage border border-brand-sage/20 shadow-sm whitespace-nowrap">
                                     @Html.DisplayFor(modelItem => item.Catalog.Name)
                                 </span>
-                            </td>
-                            <td class="px-6 py-4 text-right">
-                                <div class="flex justify-end gap-2 transition-opacity">
-                                    <a asp-action="Edit" asp-route-id="@item.Id" class="p-2 text-secondary hover:text-primary transition-colors" title="Edit"><span class="material-symbols-outlined text-[20px]">Edit</span></a>
-                                    <form asp-action="Delete" asp-route-id="@item.Id" method="post">
-                                        <button type="submit" class="p-2 text-secondary hover:text-error transition-colors" title="Delete"><span class="material-symbols-outlined text-[20px]">Delete</span></button>
+                                </td>
+                            }else
+                            {
+                                <td class="py-4 px-6">
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-[11px] font-bold bg-brand-paleSage text-brand-sage border border-brand-sage/20 shadow-sm whitespace-nowrap">
+                                        <s> @Html.DisplayFor(modelItem => item.Catalog.Name)</s>
+                                    </span>
+                                </td>
+                            }
+
+
+                            <!-- Actions -->
+                            <td class="py-4 px-6 text-center">
+                                <div class="flex items-center justify-center gap-2">
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="p-2 rounded-xl text-stone-400 hover:bg-stone-100 hover:text-brand-sage border border-transparent transition-all" title="تعديل المنتج">
+                                        <span class="material-symbols-outlined text-[20px]">edit</span>
+                                    </a>
+
+                                    <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="m-0 inline-block" onsubmit="return confirm('هل أنتِ متأكدة من حذف هذا المنتج؟ لا يمكن التراجع عن هذه الخطوة.');">
+                                        <button type="submit" class="p-2 rounded-xl text-stone-400 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 border border-transparent transition-all group/btn" title="حذف المنتج">
+                                            <span class="material-symbols-outlined text-[20px] transition-transform group-hover/btn:scale-110">delete</span>
+                                        </button>
                                     </form>
                                 </div>
                             </td>
+
                         </tr>
                     }
                 </tbody>
             </table>
+
+            @if (!Model.Any())
+            {
+                <div class="flex flex-col items-center justify-center text-center py-16 bg-stone-50 border-t border-stone-100">
+                    <span class="material-symbols-outlined text-stone-300 text-[48px] mb-3">inventory_2</span>
+                    <p class="text-lg font-bold text-stone-900 mb-1">لا توجد منتجات</p>
+                    <p class="text-sm font-medium text-stone-500">لم يتم إضافة أي منتجات حتى الآن، أو لا توجد نتائج مطابقة للبحث.</p>
+                </div>
+            }
         </div>
-        <!-- Pagination -->
-        <div class="px-6 py-4 border-t border-surface-variant flex items-center justify-between bg-surface-container-lowest">
-            <p class="font-label-sm text-label-sm text-secondary">
-                Showing @ViewData["ShowingFrom"] to @ViewData["ShowingTo"] of @ViewData["TotalCount"] products
-            </p>
-            <p class="font-label-sm text-label-sm text-secondary">
-            </p>
-            <p class="font-label-sm text-label-sm text-secondary">
-            </p>
-            <p class="font-label-sm text-label-sm text-secondary">
-            </p>
-                <button class="p-2 rounded-lg border border-tertiary-fixed-dim text-secondary hover:text-primary hover:border-primary disabled:opacity-50 transition-colors">
-                    <span class="material-symbols-outlined text-[20px]">chevron_left</span>
-                </button>
-                <button class="p-2 rounded-lg border border-tertiary-fixed-dim text-secondary hover:text-primary hover:border-primary transition-colors">
-                    <span class="material-symbols-outlined text-[20px]">chevron_right</span>
-                </button>
-            </div>
-        </div>
+
+        <!-- Pagination Footer -->
+        <partial name="_Pagination" model="Model" />
     </div>
-</main>
+</div>
 
 @section Scripts {
     <script>
         const searchInput = document.getElementById('searchInput');
+        let timeout = null;
 
-        searchInput.addEventListener('input', function () {
-            let query = this.value;
+        if (searchInput) {
+            searchInput.addEventListener('input', function () {
+                clearTimeout(timeout);
+                let query = this.value;
 
-            fetch(`/Products/Index?searchString=${encodeURIComponent(query)}`)
-                .then(response => response.text())
-                .then(html => {
-                    const parser = new DOMParser();
-                    const doc = parser.parseFromString(html, 'text/html');
-                    const newContainer = doc.getElementById('productTableContainer');
+                timeout = setTimeout(() => {
+                    const tableContainer = document.getElementById('productTableContainer');
+                    tableContainer.style.opacity = '0.5';
 
-                    if (newContainer) {
-                        document.getElementById('productTableContainer').innerHTML = newContainer.innerHTML;
-                    }
-                })
-                .catch(error => console.error('Error:', error));
-        });
+                    fetch(`/Products/Index?searchString=${encodeURIComponent(query)}`)
+                        .then(response => response.text())
+                        .then(html => {
+                            const parser = new DOMParser();
+                            const doc = parser.parseFromString(html, 'text/html');
+                            const newContainer = doc.getElementById('productTableContainer');
+
+                            if (newContainer) {
+                                tableContainer.innerHTML = newContainer.innerHTML;
+                            }
+                            tableContainer.style.opacity = '1';
+                        })
+                        .catch(error => {
+                            console.error('Error:', error);
+                            tableContainer.style.opacity = '1';
+                        });
+                }, 300); // 300ms debounce
+            });
+        }
     </script>
 }

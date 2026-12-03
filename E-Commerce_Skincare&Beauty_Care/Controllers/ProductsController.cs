@@ -10,6 +10,9 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using E_Commerce_Skincare_Beauty_Care.Data;
 using Microsoft.AspNetCore.Authorization;
+using E_Commerce_Skincare_Beauty_Care.Models;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
+using System.Security.Policy;
 
 namespace E_Commerce_Skincare_Beauty_Care.Controllers
 {
@@ -26,11 +29,14 @@ namespace E_Commerce_Skincare_Beauty_Care.Controllers
         }
 
         // GET: Products
-        public async Task<IActionResult> Index(string searchString)
+        public async Task<IActionResult> Index(int? pageNumber,string? searchString ,string fillter)
         {
+            int pageSize = 15;
+            int page = pageNumber ?? 1;
+
             ViewData["CurrentFilter"] = searchString;
 
-            var productsQuery = _context.Products
+            IQueryable<Product> productsQuery = _context.Products
                 .Include(p => p.Catalog)
                 .Include(p => p.Images)
                 .AsQueryable();
@@ -47,7 +53,9 @@ namespace E_Commerce_Skincare_Beauty_Care.Controllers
             ViewData["ShowingFrom"] = totalProducts > 0 ? 1 : 0;
             ViewData["ShowingTo"] = totalProducts;
 
-            return View(productsList);
+            var model = await PagedList<Product>.CreateAsync(productsQuery, page, pageSize);
+
+            return View(model);
         }
 
         // GET: Products/Details/5
@@ -135,7 +143,7 @@ namespace E_Commerce_Skincare_Beauty_Care.Controllers
                
 
                 await _context.SaveChangesAsync();
-                TempData["Success"] = "The product has been added successfully!";
+                TempData["Success"] = "تم أضافة المنتج بنجاح!";
                 return RedirectToAction(nameof(Index));
             }
 
@@ -166,7 +174,7 @@ namespace E_Commerce_Skincare_Beauty_Care.Controllers
         // POST: Products/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, Product product)
+        public async Task<IActionResult> Edit(int id, Product product,string? Url)
         {
             if (id != product.Id)
             {
@@ -244,7 +252,11 @@ namespace E_Commerce_Skincare_Beauty_Care.Controllers
                     }
 
                     await _context.SaveChangesAsync();
-                    TempData["Success"] = "The product has been successfully modified!";
+                    TempData["Success"] = "تم تعديل المنتج بنجاح!";
+                    if (Url == "Details")
+                    {
+                        return RedirectToAction("index", "Details", new { id = id });
+                    }
                     return RedirectToAction(nameof(Index));
                 }
                 catch (DbUpdateConcurrencyException)
@@ -281,21 +293,28 @@ namespace E_Commerce_Skincare_Beauty_Care.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            if (_context.Products == null)
+            var product = await _context.Products
+                .Include(p => p.OrderItems)
+                .FirstOrDefaultAsync(m => m.Id == id);
+
+            if (product == null)
             {
-                return Problem("Entity set 'ApplicationDbContext.Products'  is null.");
-            }
-            var product = await _context.Products.FindAsync(id);
-            if (product != null)
-            {
-                _context.Products.Remove(product);
+                return NotFound();
             }
 
+            // التحقق هل المنتج مرتبط بطلبات سابقة
+            if (product.OrderItems != null && product.OrderItems.Any())
+            {
+                TempData["Error"] = "عذراً، لا يمكن حذف هذا المنتج لأنه مرتبطة بطلبات عملاء سابقة. يمكنك إخفاؤه بدلاً من ذلك.";
+                return RedirectToAction(nameof(Index));
+            }
+
+            _context.Products.Remove(product);
             await _context.SaveChangesAsync();
-            TempData["Success"] = "The product has been successfully deleted!";
+
+            TempData["Success"] = "تم حذف المنتج بنجاح.";
             return RedirectToAction(nameof(Index));
         }
-
         private bool ProductExists(int id)
         {
             return (_context.Products?.Any(e => e.Id == id)).GetValueOrDefault();

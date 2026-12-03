@@ -1,219 +1,400 @@
 ﻿@model Product
 
 @{
-    Layout = "~/Views/Shared/_StorefrontLayout.cshtml";
-    ViewData["Title"] = Model.Name + " - LUMINA SKIN";
-    var mainImage = Model.Images?.FirstOrDefault()?.ImageUrl ?? "/images/default-product.jpg";
+    ViewData["Title"] = Model.Name;
+    <meta name="description" content="@Model.Description" />
+
+    var mainImage = Model.Images?.FirstOrDefault(i => i.IsMainImage)?.ImageUrl
+                    ?? Model.Images?.FirstOrDefault()?.ImageUrl
+                    ?? "/images/default-product.jpg";
 
     double avgRating = ViewBag.AverageRating ?? 0.0;
     int reviewCount = ViewBag.ReviewCount ?? 0;
+    
 }
 
-<!-- Product Details Section -->
-<section class="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-2 gap-section-gap items-start pt-12 pb-section-gap">
+<!-- Top Breadcrumb & Status Strip -->
+<div class="w-full bg-stone-50 py-3 border-b border-stone-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-y-2 text-right">
+        <nav aria-label="مسار التصفح" class="flex items-center gap-2 text-sm text-stone-500 font-medium">
+            <a asp-controller="Home" asp-action="Index" class="hover:text-brand-sage transition-colors flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px]">home</span>
+                <span>الرئيسية</span>
+            </a>
+            <span class="material-symbols-outlined text-[14px] text-stone-300 rotate-180">chevron_left</span>
+            <a asp-controller="Store" asp-action="Index" class="hover:text-brand-sage transition-colors">كافة المنتجات</a>
+            <span class="material-symbols-outlined text-[14px] text-stone-300 rotate-180">chevron_left</span>
+            <span class="text-brand-sage font-bold">@Model.Name</span>
+        </nav>
 
-    <!-- Left: Image Gallery (Dynamic) -->
-    <div class="flex gap-gutter sticky top-32">
-        <!-- Thumbnails List -->
-        <div class="hidden md:flex flex-col gap-unit w-24">
-            @if (Model.Images != null && Model.Images.Any())
+        <div class="flex items-center gap-3 text-xs">
+            @if (Model.StockQuantity >0)
             {
-                @foreach (var img in Model.Images)
-                {
-                    <button type="button" class="w-full aspect-[3/4] overflow-hidden rounded ring-1 ring-transparent hover:ring-outline-variant opacity-80 hover:opacity-100 transition-all cursor-pointer bg-surface-container thumbnail-btn" onclick="document.getElementById('mainProductImage').src = '@img.ImageUrl';">
-                        <img class="w-full h-full object-cover" src="@img.ImageUrl" alt="@Model.Name">
-                    </button>
-                }
+                <span class="inline-flex items-center gap-1.5 bg-white px-3 py-1 rounded-full shadow-sm border border-brand-paleSage text-brand-sage font-bold">
+                    <span class="w-2 h-2 rounded-full bg-brand-sage animate-pulse"></span>
+                    متوفر في المخزون
+                </span>
             }
             else
             {
-                <button class="w-full aspect-[3/4] overflow-hidden rounded ring-1 ring-primary-container bg-surface-container">
-                    <img class="w-full h-full object-cover" src="/images/default-product.jpg" alt="@Model.Name">
-                </button>
+                <span class="inline-flex items-center gap-1.5 bg-rose-50 px-3 py-1 rounded-full shadow-sm border border-rose-100 text-rose-600 font-bold">
+                    <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                    نفدت الكمية
+                </span>
             }
         </div>
-
-        <!-- Main Image -->
-        <div class="flex-1 aspect-[4/5] md:aspect-[3/4] bg-surface-container rounded-lg overflow-hidden shadow-[0_4px_30px_rgba(74,69,62,0.08)] relative group">
-            <img id="mainProductImage" class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105" src="@mainImage" alt="@Model.Name">
-        </div>
     </div>
+</div>
 
-    <!-- Right: Product Details -->
-    <div class="flex flex-col pt-8 md:pt-0">
-        <div class="flex justify-between items-center mb-4">
-            <nav class="flex text-on-surface-variant font-label-sm text-label-sm uppercase gap-2">
-                <a class="hover:text-primary transition-colors" asp-controller="Products" asp-action="Index">Shop</a>
-                <span>/</span>
-                <span>Product Details</span>
-            </nav>
-            <span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary bg-primary-fixed px-3 py-1 rounded-full">
-                <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
-                In Stock
-            </span>
+<!-- Main Product Section -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16 w-full">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+
+        <!-- Right Column: Interactive Gallery (RTL) -->
+        <div class="lg:col-span-6 flex flex-col gap-4">
+            <div class="relative bg-white rounded-3xl overflow-hidden shadow-sm border border-stone-100 p-3 group">
+                <!-- Main Hero Product Display -->
+                <div class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-stone-50 flex items-center justify-center">
+                    <img id="mainProductImage" src="@mainImage" alt="@Model.Name" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+
+                    <!-- Floating Badge -->
+                    <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-md px-4 py-1.5 rounded-full flex items-center gap-1.5 shadow-sm text-brand-sage border border-stone-100">
+                        <span class="material-symbols-outlined text-[18px]">eco</span>
+                        <span class="text-xs font-bold">خلاصة طبيعية</span>
+                    </div>
+                </div>
+
+                <!-- Thumbnail Scroller -->
+                <div class="grid grid-cols-4 sm:flex gap-3 mt-3 overflow-x-auto no-scrollbar">
+                    @if (Model.Images != null && Model.Images.Any())
+                    {
+                        foreach (var img in Model.Images)
+                        {
+                            <button type="button" class="gallery-thumb relative aspect-square w-full sm:w-24 rounded-xl overflow-hidden bg-stone-50 transition-all border-2 @(img.ImageUrl == mainImage ? "border-brand-sage opacity-100 active-thumb" : "border-transparent opacity-70 hover:opacity-100") shrink-0"
+                                    onclick="swapGalleryImage('@img.ImageUrl', this)">
+                                <img src="@img.ImageUrl" alt="@Model.Name" class="w-full h-full object-cover">
+                            </button>
+                        }
+                    }
+                </div>
+            </div>
+
+            <!-- Botanical Purity Highlights (Static for Brand Consistency) -->
+            <div class="bg-brand-cream/40 rounded-3xl p-6 border border-brand-warmLinen flex flex-col gap-4 text-right">
+                <span class="text-brand-sage font-bold flex items-center gap-2 text-lg">
+                    <span class="material-symbols-outlined text-[22px]">verified</span>
+                    أسرار الجودة والنقاء
+                </span>
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-white p-3 rounded-xl border border-stone-100 flex flex-col gap-1">
+                        <span class="text-xs text-stone-500 font-medium">التركيز الصافي</span>
+                        <span class="text-sm font-bold text-brand-sage">عالي التركيز</span>
+                    </div>
+                    <div class="bg-white p-3 rounded-xl border border-stone-100 flex flex-col gap-1">
+                        <span class="text-xs text-stone-500 font-medium">زمن القطاف للتعبئة</span>
+                        <span class="text-sm font-bold text-brand-lavender">مستخلص طازج</span>
+                    </div>
+                    <div class="bg-white p-3 rounded-xl border border-stone-100 flex flex-col gap-1">
+                        <span class="text-xs text-stone-500 font-medium">درجة الحموضة (pH)</span>
+                        <span class="text-sm font-bold text-stone-900">متوازن ومثالي للبشرة</span>
+                    </div>
+                    <div class="bg-white p-3 rounded-xl border border-stone-100 flex flex-col gap-1">
+                        <span class="text-xs text-stone-500 font-medium">المواد الكيميائية</span>
+                        <span class="text-sm font-bold text-stone-900">0% إضافات صناعية</span>
+                    </div>
+                </div>
+            </div>
         </div>
 
-        <!-- Title -->
-        <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-2">@Model.Name</h1>
+        <!-- Left Column: Product Information & Purchase CTAs -->
+        <div class="lg:col-span-6 flex flex-col gap-6 text-right">
 
-        <!-- Star Rating Section -->
-        <div class="flex items-center gap-2 mb-4">
-            <div class="flex text-amber-500">
-                @for (int i = 1; i <= 5; i++)
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <span class="px-3 py-1 bg-brand-paleSage text-brand-sage rounded-full text-[11px] font-bold flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[14px]">spa</span> @(Model.Catalog?.Name ?? "مستحضر عضوي")
+                    </span>
+                </div>
+                 @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("Admin"))
                 {
-                    if (i <= Math.Floor(avgRating))
-                    {
-                        <!-- نجمة كاملة -->
-                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1; font-size: 20px;">star</span>
-                    }
-                    else if (i - avgRating <= 0.5 && i - avgRating > 0)
-                    {
-                        <!-- نصف نجمة -->
-                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1; font-size: 20px;">star_half</span>
-                    }
-                    else
-                    {
-                        <!-- نجمة فارغة -->
-                        <span class="material-symbols-outlined text-outline-variant" style="font-variation-settings: 'FILL' 0; font-size: 20px;">star</span>
-                    }
+                        <a asp-controller="Products" asp-action="Edit" asp-route-Id="@Model.Id" asp-route-Url="Details" class="inline-flex bg-brand-sage/70 hover:bg-brand-sage text-white py-2 px-4 rounded-lg text-sm font-semibold items-center justify-center gap-1.5 shadow-sm transition-all">
+                            تعديل المنتج
+                        </a>
                 }
             </div>
-            <span class="font-label-md text-label-md font-semibold text-on-surface">@avgRating.ToString("0.0")</span>
-            <span class="font-body-sm text-body-sm text-on-surface-variant">(@reviewCount @(reviewCount == 1 ? "review" : "reviews"))</span>
-        </div>
 
-        <!-- Price -->
-        <div class="flex items-center gap-4 mb-6">
-            <span class="font-headline-sm text-headline-sm text-secondary">$@Model.Price.ToString("F2")</span>
-        </div>
-
-        <!-- Description -->
-        <p class="font-body-lg text-body-lg text-on-surface-variant mb-8 leading-relaxed">
-            @Model.Description
-        </p>
-
-        <!-- Messages -->
-        @if (TempData["ErrorMessage"] != null)
-        {
-            <div class="mb-4 p-3 text-sm text-error bg-error-container rounded">
-                @TempData["ErrorMessage"]
-            </div>
-        }
-
-        <!-- Add to Cart & Wishlist Form -->
-        <form asp-controller="Cart" asp-action="AddToCart" method="post" class="flex flex-col sm:flex-row gap-4 mb-12">
-            <input type="hidden" name="productId" value="@Model.Id" />
-
-            <!-- Quantity Counter -->
-            <div class="flex items-center border border-tertiary rounded h-14 w-full sm:w-32 justify-between px-4 bg-surface focus-within:border-primary transition-colors">
-                <button type="button"
-                        onclick="var q = document.getElementById('qtyInput'); if(parseInt(q.value) > 1) q.value = parseInt(q.value) - 1;"
-                        class="text-tertiary hover:text-primary transition-colors flex items-center justify-center">
-                    <span class="material-symbols-outlined text-sm">remove</span>
-                </button>
-
-                <input type="number"
-                       id="qtyInput"
-                       name="quantity"
-                       value="1"
-                       min="1"
-                       max="@Model.StockQuantity"
-                       class="w-12 text-center bg-transparent border-none focus:ring-0 font-body-md text-on-surface font-semibold pointer-events-none"
-                       readonly />
-
-                <button type="button"
-                        onclick="var q = document.getElementById('qtyInput'); if(parseInt(q.value) < @Model.StockQuantity) q.value = parseInt(q.value) + 1;"
-                        class="text-tertiary hover:text-primary transition-colors flex items-center justify-center">
-                    <span class="material-symbols-outlined text-sm">add</span>
-                </button>
+            <div class="flex flex-col gap-1">
+                <h1 class="font-serif-ar text-3xl md:text-4xl text-stone-900 font-bold leading-tight">
+                    @Model.Name
+                </h1>
             </div>
 
-            <!-- Submit Button -->
-            <button type="submit" class="flex-1 bg-primary text-on-primary h-14 rounded font-label-md text-label-md uppercase hover:bg-surface-tint transition-colors duration-300 flex items-center justify-center gap-2">
-                <span>Add To Cart</span>
-                <span class="material-symbols-outlined">shopping_bag</span>
-            </button>
+            <!-- Dynamic Rating -->
+            <div class="flex items-center gap-3 bg-stone-50 border border-stone-100 p-3 rounded-xl w-fit">
+                <div class="flex items-center text-[#d99f26]">
+                    @for (int i = 1; i <= 5; i++)
+                    {
+                        if (i <= Math.Floor(avgRating))
+                        {
+                            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                        }
+                        else if (i - avgRating <= 0.5 && i - avgRating > 0)
+                        {
+                            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star_half</span>
+                        }
+                        else
+                        {
+                            <span class="material-symbols-outlined text-[18px] text-stone-300" style="font-variation-settings: 'FILL' 0;">star</span>
+                        }
+                    }
+                </div>
+                <span class="text-sm font-bold text-stone-900">@avgRating.ToString("0.0")</span>
+                <span class="w-px h-4 bg-stone-200"></span>
+                <a href="#reviews-section" class="text-xs text-brand-sage font-bold underline underline-offset-4 hover:text-brand-darkSage transition-colors">
+                    (@reviewCount تقييم موثق)
+                </a>
+            </div>
 
-            <!-- Wishlist Button -->
-            <button type="button"
-                    id="wishlist-btn"
-                    onclick="toggleWishlist(@Model.Id)"
-                    title="Add to Favorite"
-                    class="w-full sm:w-14 h-14 border border-outline hover:border-primary text-primary hover:bg-primary-fixed/30 rounded flex items-center justify-center transition-all duration-300 group">
-                <span id="wishlist-icon"
-                      class="material-symbols-outlined group-hover:scale-110 transition-transform"
-                      style="font-variation-settings: 'FILL' @(ViewBag.IsInWishlist == true ? 1 : 0);">
-                    favorite
-                </span>
-            </button>
-        </form>
+            <!-- Price -->
+            <div class="flex flex-col gap-2 bg-brand-cream/30 p-5 rounded-2xl border border-brand-warmLinen shadow-sm">
+                <div class="flex items-baseline gap-3">
+                    <span class="text-4xl font-extrabold text-brand-sage">@Model.Price.ToString("F2") <span class="text-xl font-bold">د.أ</span></span>
+                </div>
+                <p class="text-[11px] text-stone-500 font-medium">السعر شامل الضريبة. شحن مجاني للطلبات فوق 25 د.أ لجميع محافظات الأردن.</p>
+            </div>
+
+            <!-- Description -->
+            <div class="text-sm text-stone-600 leading-relaxed font-medium">
+                @Model.Description
+            </div>
+
+            <!-- System Notifications -->
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="p-4 flex items-center gap-3 text-sm font-bold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl shadow-sm">
+                    <span class="material-symbols-outlined text-[20px]">error</span>
+                    @TempData["ErrorMessage"]
+                </div>
+            }
+
+            <!-- Add to Cart Form -->
+            <form asp-controller="Cart" asp-action="AddToCart" method="post" class="flex flex-col sm:flex-row items-stretch gap-3 mt-2">
+                <input type="hidden" name="productId" value="@Model.Id" />
+
+                <!-- Quantity Counter -->
+                <div class="flex items-center justify-between bg-white border border-stone-200 rounded-xl p-1 w-full sm:w-32 focus-within:border-brand-sage focus-within:ring-1 focus-within:ring-brand-sage transition-all">
+                    <button type="button" onclick="updateQty(-1)" class="w-10 h-10 rounded-lg bg-stone-50 flex items-center justify-center text-stone-600 hover:bg-stone-200 transition-colors font-bold text-lg">-</button>
+                    <input type="number" name="quantity" id="qtyInput" value="1" min="1" max="@Model.StockQuantity" class="w-10 text-center font-bold text-stone-900 border-none bg-transparent focus:ring-0 p-0 pointer-events-none select-none" readonly />
+                    <button type="button" onclick="updateQty(1)" class="w-10 h-10 rounded-lg bg-stone-50 flex items-center justify-center text-stone-600 hover:bg-stone-200 transition-colors font-bold text-lg">+</button>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" @(Model.StockQuantity <= 0 ? "disabled" : "") class="flex-1 bg-brand-sage hover:bg-brand-darkSage text-white py-3.5 px-6 rounded-xl text-base font-bold flex items-center justify-center gap-2 shadow-md transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+                    <span class="material-symbols-outlined text-[22px]">shopping_bag</span>
+                    <span>@(Model.StockQuantity > 0 ? "أضف إلى السلة" : "نفدت الكمية")</span>
+                </button>
+
+                <!-- Wishlist Toggle Button (AJAX) -->
+                <button type="button"
+                        id="wishlist-btn"
+                        onclick="toggleWishlist(@Model.Id)"
+                        aria-label="إضافة للمفضلة"
+                        class="w-14 h-14 shrink-0 rounded-xl bg-white border border-stone-200 text-stone-400 hover:border-brand-lavender hover:bg-brand-softLavender transition-colors flex items-center justify-center shadow-sm group">
+                    <span id="wishlist-icon"
+                          class="material-symbols-outlined transition-transform group-hover:scale-110 @(ViewBag.IsInWishlist == true ? "text-rose-500" : "group-hover:text-brand-lavender")"
+                          style="font-variation-settings: 'FILL' @(ViewBag.IsInWishlist == true ? 1 : 0); font-size: 24px;">
+                        favorite
+                    </span>
+                </button>
+            </form>
+
+            <!-- Direct WhatsApp -->
+            @{
+                var massage = "مرحباً شذى، أرغب في الاستفسار عن منتج " + Model.Name;
+            }
+            <a href="https://wa.me/962791726605?text=@massage" target="_blank" class="w-full bg-[#25D366]/10 text-[#128C7E] hover:bg-[#25D366]/20 border border-[#25D366]/20 py-3.5 px-6 rounded-xl text-sm font-bold transition-colors flex items-center justify-center gap-2 mt-1">
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"></path></svg>
+                <span>استفسار أو طلب سريع عبر واتساب</span>
+            </a>
+
+            <!-- Trust Features -->
+            <div class="grid grid-cols-3 gap-2 pt-4 border-t border-stone-100 mt-2">
+                <div class="bg-stone-50 border border-stone-100 p-3 rounded-xl flex flex-col items-center text-center gap-1">
+                    <span class="material-symbols-outlined text-brand-sage text-[22px]">local_shipping</span>
+                    <span class="text-[11px] font-bold text-stone-900">شحن مبرد آمن</span>
+                </div>
+                <div class="bg-stone-50 border border-stone-100 p-3 rounded-xl flex flex-col items-center text-center gap-1">
+                    <span class="material-symbols-outlined text-brand-sage text-[22px]">published_with_changes</span>
+                    <span class="text-[11px] font-bold text-stone-900">استرجاع مرن</span>
+                </div>
+                <div class="bg-stone-50 border border-stone-100 p-3 rounded-xl flex flex-col items-center text-center gap-1">
+                    <span class="material-symbols-outlined text-brand-sage text-[22px]">verified_user</span>
+                    <span class="text-[11px] font-bold text-stone-900">أصلي 100%</span>
+                </div>
+            </div>
+        </div>
     </div>
 </section>
 
-<!-- Customer Reflections Section -->
-<section class="mt-section-gap mb-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto">
-    <div class="text-center mb-16">
-        <h2 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-4">Customer Reflections</h2>
-        <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Real experiences from our community, finding calm and clarity with @Model.Name.</p>
-    </div>
+<!-- Tabs Section (Reviews, Specs, Ingredients) -->
+<section class="w-full bg-white border-y border-stone-100 py-16" id="reviews-section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Tab Header -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-4 scrollbar-none text-right border-b border-stone-100 mb-8">
+            <button type="button" onclick="switchProductTab('tab-reviews', this)" class="product-tab-btn active-tab px-6 py-3 rounded-t-xl text-sm font-bold bg-brand-sage text-white transition-all flex items-center gap-2 shrink-0">
+                <span class="material-symbols-outlined text-[18px]">rate_review</span>
+                تقييمات العميلات (@reviewCount)
+            </button>
+            
+        </div>
 
-    @if (Model.Reviews != null && Model.Reviews.Any())
-    {
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
-            @foreach (var review in Model.Reviews.OrderByDescending(r => r.CreatedAt))
+        <!-- TAB 1: Reviews -->
+        <div id="tab-reviews" class="product-tab-panel flex flex-col gap-10 text-right">
+
+            @if (Model.Reviews != null && Model.Reviews.Any(r => r.IsApproved))
             {
-                var userName = review.User?.UserName ?? "Anonymous";
-                var userInitial = userName.Substring(0, 1).ToUpper();
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    @foreach (var review in Model.Reviews.Where(r => r.IsApproved).OrderByDescending(r => r.CreatedAt))
+                    {
+                        var userName = review.User?.Name ?? review.User?.UserName ?? "عميلة شذى";
+                        var userInitial = userName.Substring(0, 1).ToUpper();
 
-                <div class="bg-surface-container-low p-8 rounded-lg shadow-[0_4px_20px_rgba(74,69,62,0.03)] border border-outline-variant/20 hover:shadow-[0_8px_30px_rgba(74,69,62,0.06)] transition-shadow duration-300 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-6">
-                            <div class="flex text-primary">
-                                @for (int i = 1; i <= 5; i++)
-                                {
-                                    if (i <= review.Rating)
-                                    {
-                                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1; font-size: 20px;">star</span>
-                                    }
-                                    else
-                                    {
-                                        <span class="material-symbols-outlined text-outline-variant" style="font-variation-settings: 'FILL' 1; font-size: 20px;">star</span>
-                                    }
-                                }
+                        <div class="bg-stone-50 p-6 rounded-2xl border border-stone-100 flex flex-col justify-between hover:shadow-md transition-shadow duration-300 group">
+                            <div>
+                                <!-- Stars & Date -->
+                                <div class="flex items-start justify-between mb-4">
+                                    <div class="flex text-[#d99f26]">
+                                        @for (int i = 1; i <= 5; i++)
+                                        {
+                                            if (i <= review.Rating)
+                                            {
+                                                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="material-symbols-outlined text-[18px] text-stone-300" style="font-variation-settings: 'FILL' 0;">star</span>
+                                            }
+                                        }
+                                    </div>
+                                    <span class="text-xs text-stone-400 font-medium">
+                                        @review.CreatedAt.ToString("MMM dd, yyyy")
+                                    </span>
+                                </div>
+
+                                <!-- Comment -->
+                                <p class="text-sm text-stone-700 mb-6 leading-relaxed">
+                                    "@review.Comment"
+                                </p>
                             </div>
-                            <span class="font-label-sm text-label-sm text-outline">
-                                @review.CreatedAt.ToString("MMM dd, yyyy")
-                            </span>
-                        </div>
 
-                        <p class="font-body-md text-body-md text-on-surface-variant mb-6 italic">
-                            "@review.Comment"
-                        </p>
-                    </div>
-
-                    <div class="flex items-center gap-3 border-t border-outline-variant/30 pt-4">
-                        <div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center font-headline-sm text-headline-sm text-on-secondary-container">
-                            @userInitial
+                            <!-- User Profile Snippet -->
+                            <div class="flex items-center gap-3 border-t border-stone-200 pt-4 mt-auto">
+                                <div class="w-10 h-10 rounded-full bg-brand-softLavender text-brand-darkLavender flex items-center justify-center font-bold text-sm shrink-0">
+                                    @userInitial
+                                </div>
+                                <div class="flex flex-col">
+                                    <p class="text-sm text-stone-900 font-bold leading-tight">@userName</p>
+                                    <div class="flex items-center gap-1 mt-0.5 text-brand-sage">
+                                        <span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+                                        <span class="text-[10px] font-bold">مشترية مؤكدة</span>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                        <div>
-                            <p class="font-label-md text-label-md text-on-surface">@userName</p>
-                        </div>
-                    </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-16 bg-stone-50 rounded-3xl border border-stone-200 border-dashed max-w-2xl mx-auto w-full">
+                    <span class="material-symbols-outlined text-stone-300 text-[48px] mb-4">forum</span>
+                    <p class="text-xl text-stone-900 font-bold mb-2">لا توجد تقييمات حتى الآن.</p>
+                    <p class="text-sm text-stone-500 max-w-md mx-auto">كوني أول من تشاركنا تجربتها الفريدة مع هذا المستحضر الطبيعي!</p>
                 </div>
             }
         </div>
-    }
-    else
-    {
-        <div class="text-center py-12 bg-surface-container-low rounded-lg border border-outline-variant/20">
-            <p class="font-body-lg text-on-surface-variant">No reflections yet for this product. Be the first to share your experience!</p>
-        </div>
-    }
+
+        <!-- TAB 2: Specs
+        <div id="tab-specs" class="product-tab-panel hidden flex-col gap-6">
+            <div class="bg-white rounded-2xl p-8 border border-stone-100 shadow-sm text-right">
+                <h3 class="font-serif-ar text-xl text-stone-900 font-bold mb-6">الوصف والتفاصيل</h3>
+                <p class="text-sm text-stone-600 leading-relaxed font-medium mb-6">
+                    @Model.Description
+                </p>
+
+               <h3 class="font-serif-ar text-xl text-stone-900 font-bold mb-4 mt-8">الخصائص الفنية</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="flex items-center justify-between p-4 bg-stone-50 rounded-xl border border-stone-100">
+                        <span class="text-sm text-stone-500 font-medium">التصنيف</span>
+                        <span class="text-sm font-bold text-stone-900">(Model.Catalog?.Name ?? "مستحضر عضوي")</span>
+                    </div>
+                    <div class="flex items-center justify-between p-4 bg-stone-50 rounded-xl border border-stone-100">
+                        <span class="text-sm text-stone-500 font-medium">حالة التوفر</span>
+                        <span class="text-sm font-bold text-stone-900">(Model.StockQuantity > 0 ? "متوفر" : "نفدت الكمية")</span>
+                    </div>
+                 </div>
+            </div>
+                </div>-->
+    </div>
 </section>
 
 @section Scripts {
     <script>
+        // Quantity Controls for Add to Cart
+        function updateQty(delta) {
+            const qtyInput = document.getElementById('qtyInput');
+            const maxStock = parseInt(qtyInput.getAttribute('max')) || 10;
+            let currentVal = parseInt(qtyInput.value) || 1;
+            let newVal = currentVal + delta;
+
+            if (newVal < 1) newVal = 1;
+            if (newVal > maxStock) newVal = maxStock;
+
+            qtyInput.value = newVal;
+        }
+
+        // Image Gallery Swap
+        function swapGalleryImage(src, buttonEl) {
+            const mainImg = document.getElementById('mainProductImage');
+            mainImg.src = src;
+
+            document.querySelectorAll('.gallery-thumb').forEach(el => {
+                el.classList.remove('border-brand-sage', 'opacity-100', 'active-thumb');
+                el.classList.add('border-transparent', 'opacity-70');
+            });
+            buttonEl.classList.remove('border-transparent', 'opacity-70');
+            buttonEl.classList.add('border-brand-sage', 'opacity-100', 'active-thumb');
+        }
+
+        // Tab Switcher
+        function switchProductTab(tabId, btnEl) {
+            document.querySelectorAll('.product-tab-panel').forEach(panel => {
+                panel.classList.add('hidden');
+                panel.classList.remove('flex');
+            });
+            document.querySelectorAll('.product-tab-btn').forEach(btn => {
+                btn.classList.remove('bg-brand-sage', 'text-white');
+                btn.classList.add('bg-stone-50', 'text-stone-500');
+            });
+
+            const activePanel = document.getElementById(tabId);
+            if (activePanel) {
+                activePanel.classList.remove('hidden');
+                activePanel.classList.add('flex');
+            }
+
+            btnEl.classList.remove('bg-stone-50', 'text-stone-500');
+            btnEl.classList.add('bg-brand-sage', 'text-white');
+        }
+
+        // AJAX Toggle Wishlist
         function toggleWishlist(productId) {
+            const btn = document.getElementById('wishlist-btn');
+
+            // Micro-interaction Feedback
+            btn.style.transform = 'scale(0.8)';
+            setTimeout(() => btn.style.transform = 'scale(1)', 150);
+
             fetch('/Wishlist/ToggleWishlist', {
                 method: 'POST',
                 headers: {
@@ -221,20 +402,46 @@
                 },
                 body: `productId=${productId}`
             })
-            .then(res => res.json())
-            .then(data => {
-                if (data.success) {
-                    const icon = document.getElementById('wishlist-icon');
-                    if (data.isAdded) {
-                        icon.style.fontVariationSettings = "'FILL' 1";
-                        icon.classList.add('text-error');
-                    } else {
-                        icon.style.fontVariationSettings = "'FILL' 0";
-                        icon.classList.remove('text-error');
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        const icon = document.getElementById('wishlist-icon');
+                        if (data.isAdded) {
+                            icon.style.fontVariationSettings = "'FILL' 1";
+                            icon.classList.remove('text-stone-400', 'group-hover:text-brand-lavender');
+                            icon.classList.add('text-rose-500');
+
+                            if (typeof Toast !== 'undefined') {
+                                Toast.fire({
+                                    icon: 'success',
+                                    title: 'تمت الإضافة للمفضلة بنجاح',
+                                });
+                            }
+                        } else {
+                            icon.style.fontVariationSettings = "'FILL' 0";
+                            icon.classList.remove('text-rose-500');
+                            icon.classList.add('text-stone-400', 'group-hover:text-brand-lavender');
+                        }
                     }
-                }
-            })
-            .catch(err => console.error("Error toggling wishlist:", err));
+                })
+                .catch(err => console.error("Error toggling wishlist:", err));
+        }
+    </script>
+    <script type="application/ld+json">
+        {
+          "@@context": "https://schema.org/",
+          "@@type": "Product",
+          "name": "@Html.Raw(Model.Name)",
+          "image": [
+            "@Model.Images"
+          ],
+          "description": "@Html.Raw(Model.Description)",
+          "offers": {
+            "@@type": "Offer",
+            "priceCurrency": "JD",
+            "price": "@Model.Price",
+            "availability": "https://schema.org/InStock"
+          }
         }
     </script>
 }

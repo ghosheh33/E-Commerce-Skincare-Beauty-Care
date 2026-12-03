@@ -1,30 +1,40 @@
 ﻿using E_Commerce_Skincare_Beauty_Care.Data;
 using E_Commerce_Skincare_Beauty_Care.Extensions;
+using E_Commerce_Skincare_Beauty_Care.Models;
 using E_Commerce_Skincare_Beauty_Care.ViewModels;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
 
 namespace E_Commerce_Skincare_Beauty_Care.Controllers
 {
+    [Authorize]
     public class WishlistController : Controller
     {
         private readonly ApplicationDbContext _context;
         private const string WISHLIST_SESSION_KEY = "WishlistSession";
+        private readonly UserManager<ApplicationUser> _userManager;
 
-        public WishlistController(ApplicationDbContext context)
+        public WishlistController(ApplicationDbContext context,UserManager<ApplicationUser> userManager)
         {
             _context = context;
+            _userManager = userManager;
         }
 
-        // 1. عرض صفحة المفضلة (من الداتابيز إذا مسجل دخول، ومن السيشن إذا زائر)
         public async Task<IActionResult> Index()
         {
+            var user = await _userManager.GetUserAsync(User);
+            if (user == null) return Challenge();
+
+            ViewBag.UserName = user?.Name ?? "مستخدم";
+            ViewBag.UserEmail = user?.Email ?? "";
+
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
             if (!string.IsNullOrEmpty(userId))
             {
-                // مسجل دخول -> جلب من الداتابيز
                 var wishlistItems = await _context.Wishlists
                     .Include(w => w.Product)
                     .ThenInclude(p => p.Images)
@@ -35,7 +45,6 @@ namespace E_Commerce_Skincare_Beauty_Care.Controllers
             }
             else
             {
-                // زائر -> جلب من السيشن
                 var sessionWishlist = HttpContext.Session.GetObjectFromJson<List<WishlistSessionItem>>(WISHLIST_SESSION_KEY)
                                      ?? new List<WishlistSessionItem>();
 

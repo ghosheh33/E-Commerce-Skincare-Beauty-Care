@@ -1,0 +1,46 @@
+﻿@model E_Commerce_Skincare_Beauty_Care.Models.Order
+
+<!-- أضفنا الكلاس 'relative' لنتمكن من وضع القائمة المنسدلة بداخله -->
+<div class="kanban-card bg-white p-4 rounded-2xl shadow-sm border border-stone-100 cursor-move hover:shadow-md transition-all relative" draggable="true" data-order-id="@Model.Id">
+
+    <!-- زر خيارات النقل (يظهر بوضوح على الهاتف) -->
+    <div class="absolute top-3 left-3 z-10">
+        <button type="button" onclick="toggleMoveMenu(@Model.Id)" class="p-1 text-stone-400 hover:text-brand-sage bg-stone-50 hover:bg-brand-paleSage rounded-md transition-colors focus:outline-none">
+            <span class="material-symbols-outlined text-[20px]">swap_horiz</span>
+        </button>
+
+        <!-- القائمة المنسدلة للحالات -->
+        <div id="move-menu-@Model.Id" class="hidden absolute top-full left-0 mt-1 w-36 bg-white border border-stone-200 rounded-xl shadow-lg overflow-hidden flex flex-col z-20 text-right">
+            <span class="text-[10px] text-stone-400 font-bold px-3 py-1.5 bg-stone-50 border-b border-stone-100">انقل إلى:</span>
+
+            @if (Model.State != "Processing")
+            {
+                <button type="button" onclick="moveCardViaClick(@Model.Id, 'Processing')" class="text-xs text-stone-600 hover:bg-amber-50 hover:text-amber-700 px-3 py-2 text-right transition-colors font-bold">قيد التجهيز</button>
+            }
+            @if (Model.State != "Completed")
+            {
+                <button type="button" onclick="moveCardViaClick(@Model.Id, 'Completed')" class="text-xs text-stone-600 hover:bg-brand-paleSage hover:text-brand-sage px-3 py-2 text-right transition-colors font-bold">مكتمل</button>
+            }
+            @if (Model.State != "Cancelled")
+            {
+                <button type="button" onclick="moveCardViaClick(@Model.Id, 'Cancelled')" class="text-xs text-stone-600 hover:bg-rose-50 hover:text-rose-700 px-3 py-2 text-right transition-colors font-bold">ملغى</button>
+            }
+        </div>
+    </div>
+
+    <!-- محتوى البطاقة (كما هو لديك) -->
+    <div class="flex justify-between items-start mb-3 pl-8">
+        <a asp-action="Details" asp-route-Id="@Model.Id" class="font-bold text-stone-900 text-sm">#@Model.Id</a>
+        <span class="text-[10px] text-stone-400 font-mono" dir="ltr">@Model.OrderDate.ToString("MMM dd")</span>
+    </div>
+
+    <div class="flex flex-col gap-1 mb-3">
+        <span class="text-xs text-stone-600 font-bold">@(Model.User?.Name ?? "عميل غير معروف")</span>
+        <span class="text-xs text-stone-500 line-clamp-1">@(Model.Delivery?.Name ?? "منطقة غير محددة")</span>
+    </div>
+
+    <div class="pt-3 border-t border-stone-50 flex justify-between items-center mt-auto">
+        <span class="text-[10px] bg-stone-100 text-stone-500 px-2 py-1 rounded font-bold uppercase tracking-wider">@Model.PaymentMethod</span>
+        <span class="font-bold text-brand-sage font-mono text-sm">@Model.TotalAmount.ToString("0.00") د.أ</span>
+    </div>
+</div>

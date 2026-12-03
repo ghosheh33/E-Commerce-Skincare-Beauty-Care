@@ -1,0 +1,133 @@
+﻿@model IEnumerable<E_Commerce_Skincare_Beauty_Care.Models.Notification>
+
+@{
+    ViewData["Title"] = "سجل الإشعارات المُرسلة - شذى للمنتجات الطبيعية";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="flex flex-col w-full gap-8 pb-12 text-right" dir="rtl">
+
+    <!-- =====================================
+         ترويسة الصفحة والإجراءات
+    ====================================== -->
+    <div class="flex flex-col gap-4 bg-brand-cream/30 p-8 rounded-[2rem] border border-brand-warmLinen shadow-sm mb-2">
+        <div class="flex items-center gap-2 text-brand-lavender font-bold text-xs uppercase tracking-widest">
+            <span class="material-symbols-outlined text-[18px]">outbox</span>
+            <span>التنبيهات والمتابعة</span>
+        </div>
+
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+            <div class="flex flex-col">
+                <h1 class="font-serif-ar text-3xl md:text-4xl text-stone-900 font-bold tracking-tight mt-1">سجل الإشعارات المُرسلة</h1>
+                <p class="text-sm text-stone-600 max-w-2xl font-medium mt-2">
+                    عرض جدولي مدمج لكافة الإشعارات المرسلة لعملاء المتجر.
+                </p>
+            </div>
+
+            <!-- زر إرسال إشعار جديد -->
+            <a asp-action="Create" class="flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-brand-sage text-white text-sm font-bold hover:bg-brand-darkSage transition-all shadow-md active:scale-95 shrink-0">
+                <span class="material-symbols-outlined text-[18px]">send</span>
+                <span>إرسال إشعار جديد</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- =====================================
+         جدول الإشعارات (Data Table)
+    ====================================== -->
+    <div class="rounded-[2rem] bg-white border border-stone-100 shadow-sm overflow-hidden flex flex-col">
+
+        <!-- شريط الإحصائيات -->
+        <div class="px-6 py-4 bg-stone-50/50 border-b border-stone-100 flex items-center justify-between">
+            <h2 class="font-bold text-stone-800 text-sm">قائمة الإشعارات</h2>
+            <span class="text-xs font-bold text-stone-500 bg-white border border-stone-200 px-3 py-1 rounded-lg shadow-sm">
+                الإجمالي: @Model.Count() إشعار
+            </span>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-right border-collapse">
+                <thead>
+                    <tr class="bg-stone-50/80 border-b border-stone-100">
+                        <th class="py-4 px-6 text-xs text-stone-500 font-bold uppercase tracking-widest whitespace-nowrap">المستلم</th>
+                        <th class="py-4 px-6 text-xs text-stone-500 font-bold uppercase tracking-widest whitespace-nowrap">عنوان التنبيه</th>
+                        <th class="py-4 px-6 text-xs text-stone-500 font-bold uppercase tracking-widest whitespace-nowrap">مقتطف من النص</th>
+                        <th class="py-4 px-6 text-xs text-stone-500 font-bold uppercase tracking-widest whitespace-nowrap text-center">حالة القراءة</th>
+                        <th class="py-4 px-6 text-xs text-stone-500 font-bold uppercase tracking-widest whitespace-nowrap text-left">تاريخ الإرسال</th>
+                    </tr>
+                </thead>
+
+                <tbody class="divide-y divide-stone-100 text-sm">
+                    @foreach (var item in Model.OrderByDescending(n => n.CreatedAt))
+                    {
+                        <tr class="hover:bg-stone-50/80 transition-colors group">
+
+                            <!-- المستلم -->
+                            <td class="py-3 px-6 whitespace-nowrap">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-7 h-7 rounded-full bg-brand-paleSage text-brand-sage flex items-center justify-center text-xs font-bold shrink-0">
+                                        <span class="material-symbols-outlined text-[14px]">person</span>
+                                    </div>
+                                    <span class="font-bold text-stone-800">
+                                        @item.User.Name
+                                    </span>
+                                </div>
+                            </td>
+
+                            <!-- العنوان -->
+                            <td class="py-3 px-6 font-bold text-stone-900 whitespace-nowrap max-w-[200px] truncate">
+                                @Html.DisplayFor(modelItem => item.Title)
+                            </td>
+
+                            <!-- النص (مقتطع Truncated) -->
+                            <td class="py-3 px-6 text-stone-600 font-medium max-w-[300px] truncate" title="@item.Message">
+                                @Html.DisplayFor(modelItem => item.Message)
+                            </td>
+
+                            <!-- حالة القراءة -->
+                            <td class="py-3 px-6 text-center whitespace-nowrap">
+                                @if (item.IsRead)
+                                {
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[10px] font-bold bg-emerald-50 text-emerald-600 border border-emerald-200">
+                                        <span class="material-symbols-outlined text-[12px]">done_all</span>
+                                        مقروء
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[10px] font-bold bg-stone-100 text-stone-500 border border-stone-200">
+                                        <span class="material-symbols-outlined text-[12px]">done</span>
+                                        غير مقروء
+                                    </span>
+                                }
+                            </td>
+
+                            <!-- التاريخ -->
+                            <td class="py-3 px-6 text-left whitespace-nowrap">
+                                <span class="font-mono text-xs text-stone-500 font-bold" dir="ltr">
+                                    @item.CreatedAt.ToString("yyyy/MM/dd")
+                                    <span class="text-stone-400 font-normal">@item.CreatedAt.ToString("HH:mm")</span>
+                                </span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <!-- حالة عدم وجود بيانات -->
+            @if (!Model.Any())
+            {
+                <div class="flex flex-col items-center justify-center text-center py-16 bg-stone-50 border-t border-stone-100">
+                    <span class="material-symbols-outlined text-stone-300 text-[48px] mb-3">speaker_notes_off</span>
+                    <p class="text-lg font-bold text-stone-900 mb-1">سجل الإشعارات فارغ</p>
+                    <p class="text-sm font-medium text-stone-500">لم يتم إرسال أي إشعارات للعملاء حتى الآن.</p>
+                </div>
+            }
+        </div>
+
+        <!-- التذييل (مخصص للترقيم مستقبلاً) -->
+        <div class="px-6 py-4 border-t border-stone-100 bg-stone-50/50 flex justify-center">
+            <span class="text-xs font-medium text-stone-400">نهاية السجل</span>
+        </div>
+    </div>
+</div>

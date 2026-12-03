@@ -1,6 +1,7 @@
 ﻿using E_Commerce_Skincare_Beauty_Care.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;
 
 namespace E_Commerce_Skincare_Beauty_Care.Controllers
 {
@@ -27,8 +28,8 @@ namespace E_Commerce_Skincare_Beauty_Care.Controllers
                 .Include(p => p.Images)
                 .Include(p => p.Catalog)
                 .Include(p => p.Reviews)
+                .Where(p => p.Catalog.IsActive)
                 .AsQueryable();
-            
 
             // =========================
             // SEARCH
@@ -67,11 +68,24 @@ namespace E_Commerce_Skincare_Beauty_Care.Controllers
                     products.OrderByDescending(p => p.Id)
             };
 
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (!string.IsNullOrEmpty(userId))
+            {
+                ViewBag.UserWishlist = await _context.Wishlists
+                    .Where(w => w.UserId == userId)
+                    .Select(w => w.ProductId)
+                    .ToListAsync();
+            }
+            else
+            {
+                ViewBag.UserWishlist = new List<int>();
+            }
 
             // =========================
             // CATEGORIES
             // =========================
-            var catalogs = await _context.Catalogs
+            var catalogs = await _context.Catalogs.Where(x=>x.IsActive)
                 .AsNoTracking()
                 .OrderBy(c => c.Name)
                 .ToListAsync();
@@ -102,6 +116,7 @@ namespace E_Commerce_Skincare_Beauty_Care.Controllers
                 .OrderBy(x => x)
                 .ToList();
 
+            
 
             // =========================
             // KEEP SELECTED VALUES

@@ -1,74 +1,198 @@
 ﻿@model IEnumerable<Review>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "إدارة تقييمات المنتجات - شذى للمنتجات الطبيعية";
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
 }
 
+<div class="flex flex-col gap-8 pb-12 w-full text-right" dir="rtl">
 
-<h1>Panding</h1>
-<hr />
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-    @foreach (var item in Model.Where(m => !m.IsApproved))
-    {
-    <div class="bg-surface-container-lowest p-6 rounded-lg shadow-[0_8px_30px_rgba(74,69,62,0.05)] flex flex-col justify-between space-y-4">
-        <div>
-            <div class="flex items-center justify-between mb-2">
-                    <span class="font-label-md text-label-md text-secondary">@Html.DisplayFor(modelItem => item.CreatedAt)</span>
-                <div class="flex text-primary">
-                    @for (int i = 1; i <= item.Rating;i++){
-                    <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
-                    }
-                </div>
-            </div>
-                <h3 class="font-body-md text-body-md text-on-surface font-semibold mb-1">@Html.DisplayFor(modelItem => item.Product.Name)</h3>
-                <p class="font-body-md text-body-md text-secondary italic">"@Html.DisplayFor(modelItem => item.Comment)"</p>
-                <p class="font-label-sm text-label-sm text-tertiary mt-4">- @Html.DisplayFor(modelItem => item.User.Name)</p>
+    <!-- =====================================
+         PAGE HEADER
+    ====================================== -->
+    <div class="flex flex-col gap-2 bg-brand-cream/30 p-8 rounded-[2rem] border border-brand-warmLinen shadow-sm mb-2">
+        <div class="flex items-center gap-2 text-brand-lavender font-bold text-xs uppercase tracking-widest">
+            <span class="material-symbols-outlined text-[18px]">rate_review</span>
+            <span>انطباعات العملاء</span>
         </div>
-            <div class="flex gap-3 pt-4 border-t border-surface-variant">
-                <form asp-action="Approve" asp-route-id="@item.Id" method="post" class="flex-1">
-                    <button type="submit" class="w-full bg-primary text-on-primary font-label-md text-label-md py-2 px-4 rounded hover:bg-surface-tint transition-colors duration-200">
-                        Approve
-                    </button>
-                </form>
-                <form asp-action="Delete" asp-route-id="@item.Id" method="post">
-                    <button type="submit" class="w-full border border-outline text-secondary font-label-md text-label-md py-2 px-4 rounded hover:bg-red-500 transition-colors duration-200">Delete</button>
-                </form>
-            </div>
+        <h1 class="font-serif-ar text-3xl md:text-4xl text-stone-900 font-bold mt-1">إدارة تقييمات المنتجات</h1>
+        <p class="text-sm text-stone-600 max-w-2xl font-medium mt-1">
+            مراجعة، اعتماد، وإدارة تقييمات العميلات للمستحضرات للحفاظ على جودة ومصداقية متجرك العضوي.
+        </p>
     </div>
-    }
-</div>
 
-<h1>Approved</h1>
-<hr />
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-    @foreach (var item in Model.Where(m => m.IsApproved))
-    {
-        <div class="bg-surface-container-lowest p-6 rounded-lg shadow-[0_8px_30px_rgba(74,69,62,0.05)] flex flex-col justify-between space-y-4">
-            <div>
-                <div class="flex items-center justify-between mb-2">
-                    <span class="font-label-md text-label-md text-secondary">@Html.DisplayFor(modelItem => item.CreatedAt)</span>
-                    <div class="flex text-primary">
-                        @for (int i = 1; i <= item.Rating; i++)
-                        {
-                            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
-                        }
+    <!-- =====================================
+         PENDING APPROVAL SECTION
+    ====================================== -->
+    <section class="flex flex-col gap-4 mb-4">
+        <div class="flex items-center gap-2 pb-3 border-b border-stone-200">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse"></span>
+            <h2 class="font-serif-ar text-2xl text-stone-900 font-bold">بانتظار الاعتماد والمراجعة</h2>
+            <span class="mr-2 px-3 py-0.5 rounded-md bg-amber-50 text-amber-700 text-xs font-bold border border-amber-200">
+                @Model.Count(m => !m.IsApproved) معلق
+            </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 pt-2">
+            @foreach (var item in Model.Where(m => !m.IsApproved))
+            {
+                var initial = item.User != null && !string.IsNullOrEmpty(item.User.Name)
+                ? item.User.Name.Substring(0, 1).ToUpper()
+                : "ع";
+
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-stone-100 flex flex-col justify-between gap-5 hover:shadow-md transition-shadow">
+
+                    <div class="flex flex-col gap-3">
+
+                        <!-- Header: User & Date -->
+                        <div class="flex items-start justify-between gap-2 mb-1">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-full bg-amber-50 text-amber-700 flex items-center justify-center font-serif-ar text-xl font-bold shrink-0 border border-amber-200">
+                                    @initial
+                                </div>
+                                <div class="flex flex-col">
+                                    <h3 class="text-sm font-bold text-stone-900 line-clamp-1">@Html.DisplayFor(modelItem => item.User.Name)</h3>
+                                    <span class="text-[11px] font-medium text-stone-500 font-mono mt-0.5" dir="ltr">@Html.DisplayFor(modelItem => item.CreatedAt)</span>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-md bg-stone-100 text-stone-500 text-[10px] font-bold shrink-0 border border-stone-200">
+                                قيد المراجعة
+                            </span>
+                        </div>
+
+                        <!-- Product & Rating Info -->
+                        <div class="bg-stone-50 p-4 rounded-2xl border border-stone-100 flex flex-col gap-2 mt-1">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] text-stone-500 font-bold uppercase tracking-widest">المنتج المُقيَّم</span>
+                                <!-- Stars -->
+                                <div class="flex text-amber-400 gap-0.5" dir="ltr">
+                                    @for (int i = 1; i <= 5; i++)
+                                    {
+                                        <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' @(i <= item.Rating ? 1 : 0);">star</span>
+                                    }
+                                </div>
+                            </div>
+                            <h3 class="text-sm font-bold text-brand-sage">@Html.DisplayFor(modelItem => item.Product.Name)</h3>
+                            <p class="text-sm text-stone-600 font-medium leading-relaxed mt-1 italic">
+                                "@Html.DisplayFor(modelItem => item.Comment)"
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="flex items-center gap-2 pt-2 border-t border-stone-50 mt-1">
+                        <form asp-action="Approve" asp-route-id="@item.Id" method="post" class="flex-1 m-0">
+                            <button type="submit" class="w-full flex items-center justify-center gap-1.5 bg-brand-sage text-white text-sm font-bold py-3 rounded-xl hover:bg-brand-darkSage transition-all active:scale-95 shadow-sm">
+                                <span class="material-symbols-outlined text-[18px]">check_circle</span>
+                                اعتماد ونشر
+                            </button>
+                        </form>
+
+                        <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="shrink-0 m-0" onsubmit="return confirm('هل أنتِ متأكدة من رفض وحذف هذا التقييم نهائياً؟');">
+                            <button type="submit" class="w-12 h-12 flex items-center justify-center rounded-xl bg-stone-50 border border-stone-200 hover:bg-rose-50 text-stone-400 hover:text-rose-600 hover:border-rose-200 transition-colors" title="حذف التقييم">
+                                <span class="material-symbols-outlined text-[20px]">delete</span>
+                            </button>
+                        </form>
                     </div>
                 </div>
-                <h3 class="font-body-md text-body-md text-on-surface font-semibold mb-1">@Html.DisplayFor(modelItem => item.Product.Name)</h3>
-                <p class="font-body-md text-body-md text-secondary italic">"@Html.DisplayFor(modelItem => item.Comment)"</p>
-                <p class="font-label-sm text-label-sm text-tertiary mt-4">- @Html.DisplayFor(modelItem => item.User.Name)</p>
-            </div>
-            <div class="flex gap-3 pt-4 border-t border-surface-variant">
-                <form asp-action="Reject" asp-route-id="@item.Id" method="post" class="flex-1">
-                    <button type="submit" class="w-full border border-outline text-secondary font-label-md text-label-md py-2 px-4 rounded hover:bg-surface-container-low transition-colors duration-200">
-                        Reject
-                    </button>
-                </form>
-                <form asp-action="Delete" asp-route-id="@item.Id" method="post">
-                    <button type="submit" class="w-full border border-outline text-secondary font-label-md text-label-md py-2 px-4 rounded hover:bg-red-500 transition-colors duration-200">Delete</button>
-                </form>
-            </div>
+            }
+
+            @if (!Model.Any(m => !m.IsApproved))
+            {
+                <div class="col-span-full py-16 flex flex-col items-center justify-center text-center bg-stone-50/50 rounded-3xl border border-stone-200 border-dashed">
+                    <span class="material-symbols-outlined text-stone-300 text-[48px] mb-3">done_all</span>
+                    <p class="text-lg font-bold text-stone-900 mb-1">لا توجد تقييمات معلقة</p>
+                    <p class="text-sm font-medium text-stone-500">جميع تقييمات المنتجات الحالية تمت مراجعتها بنجاح.</p>
+                </div>
+            }
         </div>
-    }
+    </section>
+
+    <!-- =====================================
+         APPROVED SECTION
+    ====================================== -->
+    <section class="flex flex-col gap-4 mt-8">
+        <div class="flex items-center gap-2 pb-3 border-b border-stone-200">
+            <span class="material-symbols-outlined text-brand-sage text-[24px]">verified</span>
+            <h2 class="font-serif-ar text-2xl text-stone-900 font-bold">التقييمات المنشورة في المتجر</h2>
+            <span class="mr-2 px-3 py-0.5 rounded-md bg-brand-paleSage text-brand-sage text-xs font-bold border border-brand-sage/20">
+                @Model.Count(m => m.IsApproved) تقييم
+            </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 pt-2">
+            @foreach (var item in Model.Where(m => m.IsApproved))
+            {
+                var initial = item.User != null && !string.IsNullOrEmpty(item.User.Name)
+                ? item.User.Name.Substring(0, 1).ToUpper()
+                : "ع";
+
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-brand-sage/20 flex flex-col justify-between gap-5 hover:shadow-md transition-shadow">
+
+                    <div class="flex flex-col gap-3">
+
+                        <!-- Header: User & Date -->
+                        <div class="flex items-start justify-between gap-2 mb-1">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-full bg-brand-paleSage text-brand-sage flex items-center justify-center font-serif-ar text-xl font-bold shrink-0 border border-brand-sage/30">
+                                    @initial
+                                </div>
+                                <div class="flex flex-col">
+                                    <h3 class="text-sm font-bold text-stone-900 line-clamp-1">@Html.DisplayFor(modelItem => item.User.Name)</h3>
+                                    <span class="text-[11px] font-medium text-stone-500 font-mono mt-0.5" dir="ltr">@Html.DisplayFor(modelItem => item.CreatedAt)</span>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-md bg-brand-sage text-white text-[10px] font-bold shrink-0 shadow-sm">
+                                معتمد
+                            </span>
+                        </div>
+
+                        <!-- Product & Rating Info -->
+                        <div class="bg-brand-cream/30 p-4 rounded-2xl border border-brand-warmLinen flex flex-col gap-2 mt-1">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] text-stone-500 font-bold uppercase tracking-widest">المنتج المُقيَّم</span>
+                                <!-- Stars -->
+                                <div class="flex text-amber-400 gap-0.5" dir="ltr">
+                                    @for (int i = 1; i <= 5; i++)
+                                    {
+                                        <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' @(i <= item.Rating ? 1 : 0);">star</span>
+                                    }
+                                </div>
+                            </div>
+                            <h3 class="text-sm font-bold text-brand-sage">@Html.DisplayFor(modelItem => item.Product.Name)</h3>
+                            <p class="text-sm text-stone-600 font-medium leading-relaxed mt-1 italic">
+                                "@Html.DisplayFor(modelItem => item.Comment)"
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="flex items-center gap-2 pt-2 border-t border-stone-50 mt-1">
+                        <form asp-action="Reject" asp-route-id="@item.Id" method="post" class="flex-1 m-0">
+                            <button type="submit" class="w-full flex items-center justify-center gap-1.5 bg-stone-50 border border-stone-200 text-stone-600 text-sm font-bold py-3 rounded-xl hover:bg-stone-100 transition-all active:scale-95 shadow-sm">
+                                <span class="material-symbols-outlined text-[18px]">unpublished</span>
+                                إلغاء النشر (أرشفة)
+                            </button>
+                        </form>
+
+                        <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="shrink-0 m-0" onsubmit="return confirm('هل أنتِ متأكدة من حذف هذا التقييم نهائياً؟');">
+                            <button type="submit" class="w-12 h-12 flex items-center justify-center rounded-xl bg-stone-50 border border-stone-200 hover:bg-rose-50 text-stone-400 hover:text-rose-600 hover:border-rose-200 transition-colors" title="حذف التقييم">
+                                <span class="material-symbols-outlined text-[20px]">delete</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            }
+
+            @if (!Model.Any(m => m.IsApproved))
+            {
+                <div class="col-span-full py-16 flex flex-col items-center justify-center text-center bg-stone-50/50 rounded-3xl border border-stone-200 border-dashed">
+                    <span class="material-symbols-outlined text-stone-300 text-[48px] mb-3">reviews</span>
+                    <p class="text-lg font-bold text-stone-900 mb-1">لا توجد تقييمات منشورة</p>
+                    <p class="text-sm font-medium text-stone-500">لم يتم نشر أي تقييمات لمنتجاتك في المتجر حتى الآن.</p>
+                </div>
+            }
+        </div>
+    </section>
+
 </div>

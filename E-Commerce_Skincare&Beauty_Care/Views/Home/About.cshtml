@@ -1,369 +1,191 @@
 ﻿@{
-    ViewData["Title"] = "About";
-    Layout = "~/Views/Shared/_StorefrontLayout.cshtml";
+    ViewData["Title"] = "قصتنا";
 }
 
-<!-- About Hero -->
-<section class="pt-32 pb-section-gap
-    px-margin-mobile md:px-margin-desktop
-    max-w-container-max-width mx-auto">
+<!-- =====================================
+     HERO: Our Story
+===================================== -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 md:pt-24 md:pb-24">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center min-h-[500px]">
 
-    <div class="grid grid-cols-1 lg:grid-cols-12
-        gap-gutter items-center min-h-[650px]">
+        <!-- Text Content -->
+        <div class="lg:col-span-5 order-2 lg:order-1 flex flex-col justify-center gap-6 text-right lg:pl-10">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-brand-lavender"></span>
+                <span class="text-xs text-brand-lavender uppercase tracking-widest font-bold">
+                    نقاء نباتي، وفعالية مثبتة
+                </span>
+            </div>
 
-        <!-- Text -->
-        <div class="lg:col-span-5
-            order-2 lg:order-1
-            flex flex-col justify-center
-            space-y-6 lg:pr-12">
-
-            <span class="font-label-sm text-label-sm
-                text-secondary uppercase tracking-widest">
-
-                Botanical Purity, Clinical Efficacy
-
-            </span>
-
-
-            <h1 class="font-display-lg-mobile md:font-display-lg
-                text-display-lg-mobile md:text-display-lg
-                text-primary">
-
-                The Art of Radiant Skin.
-
+            <h1 class="font-serif-ar text-4xl lg:text-5xl text-stone-900 font-bold leading-[1.25]">
+                فن الحصول على بشرة مشرقة وطبيعية.
             </h1>
 
-
-            <p class="font-body-lg text-body-lg
-                text-on-surface-variant leading-relaxed">
-
-                Born from a desire to harmonize nature's most potent
-                botanicals with uncompromising clinical science.
-                Lumina Skin is more than a routine; it is a ritual
-                of self-reverence.
-
+            <p class="text-base text-stone-600 leading-relaxed font-medium">
+                وُلدت "شذى" من رغبة عميقة في التناغم بين أقوى مستخلصات الطبيعة النباتية والعلوم السريرية الدقيقة. شذى أورجانيك ليست مجرد روتين للعناية؛ بل هي طقوس لتقدير الذات والجمال الطبيعي.
             </p>
 
-
-            <p class="font-body-md text-body-md
-                text-secondary leading-relaxed">
-
-                Our journey began in a small botanical garden,
-                exploring the delicate balance of flora.
-                Today, that same reverence for nature guides
-                every formula we curate.
-
+            <p class="text-sm text-stone-500 leading-relaxed">
+                بدأت رحلتنا في حديقة نباتية صغيرة، نستكشف فيها التوازن الدقيق للنباتات. واليوم، يوجهنا نفس التقدير للطبيعة في كل تركيبة نصنعها بحرفية في دفعاتنا العضوية المحدودة.
             </p>
-
         </div>
-
 
         <!-- Image -->
         <div class="lg:col-span-7 order-1 lg:order-2">
-
-            <div class="relative w-full
-                aspect-[4/5] lg:aspect-square
-                overflow-hidden rounded-xl
-                shadow-[0_20px_60px_rgba(74,69,62,0.08)]
-                bg-surface-container-low group">
-
+            <div class="relative w-full aspect-[4/5] lg:aspect-square overflow-hidden rounded-[2.5rem] shadow-2xl bg-brand-warmLinen/30 group border-4 border-white">
                 <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFX0tR3oKeudF5-H9XkDfU15BRrd8RPSir36WvtcWAaVXgc2Zs84TGTg2JGSCC9PffHbS2A6akeqMOqen4rmMk3konnPaEfCFQXHcU0rLqPjEIptgmz3SRCaTPme5N7UkLT2j9grFZz5j8o9u-o3FZtSw7xzqpy2o8jjafaM4YBFdSFJ9wpIBQHzsjK_EuDFFTzb16Q35q6hybTmUtCyP5u_oNOZoVMH9nb2pXuXfGruUUQ4kf4452oA"
-                     alt="Lumina Skin Botanical Ingredients"
-                     class="w-full h-full object-cover
-                group-hover:scale-105
-                transition-transform duration-700" />
-
+                     alt="مكونات شذى العضوية والنباتية"
+                     class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out" />
+                <!-- Subtle Scrim for Depth -->
+                <div class="absolute inset-0 bg-brand-sage/5 pointer-events-none"></div>
             </div>
-
         </div>
 
     </div>
-
 </section>
 
+<!-- =====================================
+     VALUES GRID
+===================================== -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[320px]">
 
-
-<!-- Values -->
-<section class="pb-section-gap
-    px-margin-mobile md:px-margin-desktop
-    max-w-container-max-width mx-auto">
-
-    <div class="grid grid-cols-1 md:grid-cols-3
-        gap-gutter auto-rows-[300px]">
-
-
-        <!-- Sustainable -->
-        <div class="md:col-span-2
-            relative overflow-hidden
-            rounded-xl
-            shadow-[0_10px_40px_rgba(74,69,62,0.05)]
-            bg-surface group">
-
+        <!-- Sustainable (Large Card) -->
+        <div class="md:col-span-2 relative overflow-hidden rounded-3xl shadow-sm bg-stone-50 group border border-brand-warmLinen">
             <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwiCC6iyjuMP3Omlm4cIS1IUy1LtiNRZt0aAt-9VReZPu4FM0qRlINdoygavMm006xqnpuVCr_zEG_NsDYtDKk_3xR9GX2_e7BwTF9gF1lByYtXG9jTtY6D0duYM4dDzB8b1WfvZZYGF7pOhnIThFNuEmQcCOXsbHTG0iJsvORfc8ZdR10JMX2x_rzrgz8RLQtmhWIwSL6tREIDy0NEVYdNdBlgZtZRHWAc01USgrrSG-el72x0Zd92w"
-                 alt="Botanical Source"
-                 class="absolute inset-0 w-full h-full
-            object-cover
-            group-hover:scale-[1.03]
-            transition-transform duration-700" />
+                 alt="مصادر نباتية مستدامة"
+                 class="absolute inset-0 w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out" />
 
-            <div class="absolute inset-0
-                bg-gradient-to-t
-                from-black/40 to-transparent">
+            <div class="absolute inset-0 bg-gradient-to-t from-stone-900/80 via-stone-900/20 to-transparent"></div>
+
+            <div class="absolute bottom-0 right-0 p-8 text-white text-right">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 mb-3 rounded-full bg-white/20 backdrop-blur-md text-white text-xs uppercase tracking-widest font-semibold">
+                    <span class="material-symbols-outlined text-[14px]">eco</span> مصادر أخلاقية
+                </div>
+                <h3 class="font-serif-ar text-2xl mb-2 font-bold">استدامة المصادر</h3>
+                <p class="text-sm text-stone-200">متجذرة في الاحترام العميق للأرض والمزارع المتوارثة عبر الأجيال.</p>
             </div>
-
-            <div class="absolute bottom-0 left-0 p-8">
-
-                <h3 class="font-headline-sm text-headline-sm
-                    text-on-primary mb-2">
-                    Sustainable Sourcing
-                </h3>
-
-                <p class="font-body-md text-body-md
-                    text-on-primary/90">
-                    Rooted in respect for the earth.
-                </p>
-
-            </div>
-
         </div>
-
 
         <!-- Clinical Precision -->
-        <div class="rounded-xl
-            shadow-[0_10px_40px_rgba(74,69,62,0.05)]
-            bg-surface-container-low
-            p-8 flex flex-col
-            justify-center items-center text-center">
-
-            <span class="material-symbols-outlined
-                text-primary mb-4 text-4xl">
-                science
-            </span>
-
-            <h3 class="font-headline-sm text-headline-sm
-                text-primary mb-3">
-                Clinical Precision
-            </h3>
-
-            <p class="font-body-md text-body-md text-secondary">
-                Every formula is rigorously tested to ensure efficacy
-                without compromising the skin's natural barrier.
+        <div class="rounded-3xl shadow-sm bg-brand-cream/60 border border-brand-warmLinen p-8 flex flex-col justify-center items-center text-center transition-all hover:bg-brand-cream">
+            <div class="w-16 h-16 rounded-full bg-brand-paleSage text-brand-sage flex items-center justify-center mb-6">
+                <span class="material-symbols-outlined text-[28px]">science</span>
+            </div>
+            <h3 class="font-serif-ar text-xl text-stone-900 mb-3 font-bold">دقة علمية</h3>
+            <p class="text-sm text-stone-600 leading-relaxed">
+                يتم اختبار كل تركيبة بدقة لضمان فعالية عميقة دون المساس بحاجز البشرة الطبيعي.
             </p>
-
         </div>
-
 
         <!-- Cruelty Free -->
-        <div class="rounded-xl
-            shadow-[0_10px_40px_rgba(74,69,62,0.05)]
-            bg-tertiary-fixed
-            p-8 flex flex-col
-            justify-center items-center text-center">
-
-            <span class="material-symbols-outlined
-                text-on-tertiary-fixed-variant
-                mb-4 text-4xl">
-                cruelty_free
-            </span>
-
-            <h3 class="font-headline-sm text-headline-sm
-                text-on-tertiary-fixed-variant mb-3">
-                Cruelty Free
-            </h3>
-
-            <p class="font-body-md text-body-md
-                text-on-surface-variant">
-                Beauty should never come at the cost
-                of another living being.
+        <div class="rounded-3xl shadow-sm bg-brand-softLavender p-8 flex flex-col justify-center items-center text-center transition-all hover:bg-brand-lavender/20 border border-brand-lavender/10">
+            <div class="w-16 h-16 rounded-full bg-white/60 text-brand-lavender flex items-center justify-center mb-6">
+                <span class="material-symbols-outlined text-[28px]">cruelty_free</span>
+            </div>
+            <h3 class="font-serif-ar text-xl text-stone-900 mb-3 font-bold">رفق بالحيوان</h3>
+            <p class="text-sm text-brand-darkLavender leading-relaxed">
+                الجمال النقي لا ينبغي أن يكون على حساب كائن حي آخر. منتجاتنا نباتية 100% وغير مجربة على الحيوانات.
             </p>
-
         </div>
 
-
-        <!-- Texture Image -->
-        <div class="md:col-span-2
-            relative overflow-hidden
-            rounded-xl
-            shadow-[0_10px_40px_rgba(74,69,62,0.05)]
-            bg-surface group">
-
+        <!-- Texture Image (Large Card) -->
+        <div class="md:col-span-2 relative overflow-hidden rounded-3xl shadow-sm bg-stone-50 group border border-brand-warmLinen">
             <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiCPMfuccPMYJMzJHrKXehbDRx0i3YU-A60QtQC3DK4Zz9Mj7LBtZ4A9f4bWqbXdPR6hPxWPzQnnVIXtwCHb9jYfclplJHvyRAmB_jfkpR1DdGdpmHd1j__Un7IJhwLiWGmFc6XsTeAvct2fSe3hMlbN_aKxc0Dv2uBFK1doqiurr3Q4yK-lr0PZ89pH3pPM-NZNXq1IPMuxpktQSQVlNuNF0RF8n3h0dZWH3PgrGaP4v2yfRrOGF-PA"
-                 alt="Product Texture"
-                 class="absolute inset-0 w-full h-full
-            object-cover
-            group-hover:scale-[1.03]
-            transition-transform duration-700" />
-
+                 alt="قوام منتجات شذى"
+                 class="absolute inset-0 w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out" />
         </div>
 
     </div>
-
 </section>
+
 <!-- =========================
      SHARE YOUR STORY
 ========================== -->
-<section class="pb-section-gap
-    px-margin-mobile md:px-margin-desktop
-    max-w-container-max-width mx-auto">
- 
-    <div id="testimonial-form"
-         class="max-w-3xl mx-auto
-        bg-surface-container-low
-        rounded-xl
-        p-8 md:p-12
-        scroll-mt-28">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-32">
+
+    <div id="testimonial-form" class="max-w-3xl mx-auto bg-white rounded-[2.5rem] p-8 md:p-14 shadow-xl border border-brand-warmLinen scroll-mt-28 relative overflow-hidden text-right">
+
+        <!-- Background Aesthetic Elements -->
+        <div class="absolute -left-16 -top-16 w-64 h-64 rounded-full bg-brand-lavender/10 blur-3xl pointer-events-none"></div>
 
         <!-- Header -->
-        <div class="text-center mb-8">
+        <div class="text-center mb-10 relative z-10">
+            <div class="flex items-center justify-center gap-2 mb-3">
+                <span class="material-symbols-outlined text-[18px] text-brand-lavender">forum</span>
+                <p class="text-xs text-brand-lavender uppercase tracking-widest font-bold">
+                    مجتمع شذى
+                </p>
+            </div>
 
-            <p class="font-label-sm text-label-sm
-                text-secondary uppercase
-                tracking-widest mb-3">
-                Lumina Community
-            </p>
-
-            <h2 class="font-headline-md text-headline-md
-                text-primary mb-4">
-                Share Your Story
+            <h2 class="font-serif-ar text-3xl md:text-4xl text-stone-900 mb-4 font-bold">
+                شاركينا قصة طقوسكِ
             </h2>
 
-            <p class="font-body-md text-body-md
-                text-on-surface-variant">
-                Tell us about your Lumina Skin experience.
-                Your story will be reviewed before appearing
-                on our community page.
+            <p class="text-sm text-stone-500 max-w-lg mx-auto leading-relaxed">
+                أخبرينا عن تجربتك مع منتجاتنا. ستتم مراجعة قصتك بعناية قبل الانضمام إلى أرشيف مجتمعنا لتلهم غيرك من النساء.
             </p>
-
         </div>
-
 
         <!-- Success Message -->
         @if (TempData["TestimonialSuccess"] != null)
         {
-            <div id="testimonial-message"
-                 class="mb-6 p-4
-                rounded-lg
-                bg-primary/10
-                text-primary
-                text-center
-                scroll-mt-28">
-
+            <div id="testimonial-message" class="mb-8 p-4 rounded-2xl bg-brand-paleSage text-brand-darkSage flex items-center justify-center gap-3 text-sm font-bold scroll-mt-28 relative z-10 shadow-sm border border-brand-sage/20">
+                <span class="material-symbols-outlined text-[20px]">check_circle</span>
                 @TempData["TestimonialSuccess"]
-
             </div>
         }
 
-
         <!-- Error Message -->
-           @if (TempData["TestimonialError"] != null)
+        @if (TempData["TestimonialError"] != null)
         {
-            <div id="testimonial-message"
-                 class="mb-6 p-4
-                rounded-lg
-                bg-red-50
-                text-red-700
-                text-center
-                scroll-mt-28">
-
+            <div id="testimonial-message" class="mb-8 p-4 rounded-2xl bg-rose-50 text-rose-700 flex items-center justify-center gap-3 text-sm font-bold scroll-mt-28 relative z-10 shadow-sm border border-rose-200">
+                <span class="material-symbols-outlined text-[20px]">error</span>
                 @TempData["TestimonialError"]
-
             </div>
         }
 
         @if (User.Identity != null && User.Identity.IsAuthenticated)
         {
             <!-- Testimonial Form -->
-            <form asp-controller="Community"
-                  asp-action="SubmitTestimonial"
-                  method="post"
-                  class="space-y-6">
-
+            <form asp-controller="Community" asp-action="SubmitTestimonial" method="post" class="space-y-6 relative z-10">
                 @Html.AntiForgeryToken()
 
-
-                <div>
-
-                    <label for="content"
-                           class="block
-                        font-label-sm text-label-sm
-                        text-on-surface-variant
-                        mb-2">
-
-                        YOUR STORY
-
+                <div class="flex flex-col gap-2">
+                    <label for="content" class="text-sm text-stone-900 font-bold">
+                        تجربتكِ الشخصية بالتفصيل
                     </label>
-
-
-                    <textarea id="content"
-                              name="content"
-                              rows="6"
-                              required
-                              placeholder="Tell us about your skincare experience..."
-                              class="w-full
-                    bg-surface
-                    border border-outline
-                    rounded-lg
-                    px-4 py-3
-                    font-body-md text-body-md
-                    text-on-surface
-                    focus:outline-none
-                    focus:border-primary
-                    focus:ring-1
-                    focus:ring-primary
-                    resize-none"></textarea>
-
+                    <textarea id="content" name="content" rows="5" required
+                              placeholder="صفي كيف غيرت تركيباتنا النباتية روتينك اليومي..."
+                              class="w-full bg-stone-50 border border-stone-200 rounded-2xl px-5 py-4 text-sm text-stone-800 focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage resize-none transition-colors shadow-sm"></textarea>
                 </div>
 
-
-                <div class="flex justify-center">
-
-                    <button type="submit"
-                            class="bg-primary
-                        text-on-primary
-                        font-label-md text-label-md
-                        px-8 py-3
-                        rounded-full
-                        hover:opacity-90
-                        transition-opacity">
-
-                        Submit Testimonial
-
+                <div class="flex justify-center pt-4">
+                    <button type="submit" class="bg-brand-sage text-white text-sm font-bold px-10 py-3.5 rounded-full hover:bg-brand-darkSage hover:shadow-lg shadow-brand-sage/30 transition-all active:scale-95 flex items-center gap-2">
+                        <span>إرسال القصة للمراجعة</span>
+                        <span class="material-symbols-outlined text-[18px] rotate-180">send</span>
                     </button>
-
                 </div>
-
             </form>
         }
         else
         {
             <!-- Guest User -->
-            <div class="text-center">
+            <div class="text-center bg-brand-cream/50 p-8 rounded-3xl border border-brand-warmLinen shadow-sm relative z-10">
+                <div class="w-14 h-14 rounded-full bg-white text-brand-sage flex items-center justify-center mx-auto mb-4 shadow-sm border border-stone-100">
+                    <span class="material-symbols-outlined text-[24px]">lock</span>
+                </div>
 
-                <p class="font-body-md text-body-md
-                    text-secondary mb-6">
-                    Sign in to share your experience with
-                    the Lumina community.
+                <p class="text-sm text-stone-600 mb-6 font-medium">
+                    يرجى تسجيل الدخول لتتمكني من مشاركة تجربتكِ القيمة مع مجتمع شذى.
                 </p>
 
-
-                <a asp-area="Identity"
-                   asp-page="/Account/Login"
-                   class="inline-block
-                    bg-primary
-                    text-on-primary
-                    px-8 py-3
-                    rounded-full
-                    font-label-md text-label-md
-                    hover:opacity-90
-                    transition-opacity">
-
-                    Sign In to Share
-
+                <a asp-area="Identity" asp-page="/Account/Login" class="inline-flex items-center gap-2 bg-brand-sage text-white px-8 py-3 rounded-full text-sm font-bold hover:bg-brand-darkSage transition-colors shadow-md">
+                    <span class="material-symbols-outlined text-[18px]">login</span>
+                    تسجيل الدخول للمشاركة
                 </a>
-
             </div>
         }
 
     </div>
-
 </section>

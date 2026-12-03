@@ -1,614 +1,168 @@
 ﻿@model E_Commerce_Skincare_Beauty_Care.ViewModels.ProfileViewModel
 
 @{
-    ViewData["Title"] = "My Profile";
-    Layout = "~/Views/Shared/_StorefrontLayout.cshtml";
-
-    var initial =
-        !string.IsNullOrWhiteSpace(Model.Name)
-            ? Model.Name.Substring(0, 1).ToUpper()
-            : "U";
+    ViewData["Title"] = "ملفي الشخصي - شذى للمنتجات الطبيعية";
+    var initial = !string.IsNullOrWhiteSpace(Model.Name) ? Model.Name.Substring(0, 1).ToUpper() : "ع";
 }
 
-
-<section class="pt-32
-    pb-section-gap
-    px-margin-mobile
-    md:px-margin-desktop
-    max-w-container-max-width
-    mx-auto">
-
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 md:pt-32 pb-24 w-full text-right flex flex-col md:flex-row gap-8 items-start">
 
     <!-- =====================================
-         PAGE HEADER
+         SIDEBAR / MOBILE MENU
     ====================================== -->
-    <div class="mb-12">
+    <aside class="w-full md:w-72 flex flex-col gap-4 shrink-0 md:sticky md:top-32 z-10">
 
-        <p class="font-label-sm
-            text-label-sm
-            text-secondary
-            uppercase
-            tracking-widest
-            mb-3">
-
-            Your Account
-
-        </p>
-
-
-        <h1 class="font-display-lg-mobile
-            md:font-display-lg
-            text-display-lg-mobile
-            md:text-display-lg
-            text-primary
-            mb-4">
-
-            My Profile
-
-        </h1>
-
-
-        <p class="font-body-md
-            text-body-md
-            text-on-surface-variant
-            max-w-2xl">
-
-            Manage your personal information and keep
-            your Lumina Skin account details up to date.
-
-        </p>
-
-    </div>
-
-
-
-    <!-- =====================================
-         SUCCESS MESSAGE
-    ====================================== -->
-    @if (TempData["ProfileSuccess"] != null)
-    {
-        <div class="mb-8
-            flex
-            items-center
-            gap-3
-            bg-primary-fixed
-            text-on-primary-fixed
-            border
-            border-primary/20
-            px-5
-            py-4
-            rounded-xl">
-
-            <span class="material-symbols-outlined">
-                check_circle
-            </span>
-
-            <span class="font-body-md text-body-md">
-                @TempData["ProfileSuccess"]
-            </span>
-
+        <!-- User Summary Card (Desktop Only) -->
+        <div class="hidden md:flex bg-white rounded-3xl p-6 border border-stone-100 shadow-sm mb-2 flex-col items-center text-center">
+            <div class="w-20 h-20 rounded-full bg-brand-paleSage text-brand-sage flex items-center justify-center mb-3 font-serif-ar text-3xl font-bold shadow-sm border border-brand-sage/20">
+                @initial
+            </div>
+            <h2 class="font-serif-ar text-xl text-stone-900 font-bold w-full truncate">@Model.Name</h2>
+            <p class="text-xs text-stone-500 font-medium w-full truncate mt-1" dir="ltr">@Model.Email</p>
         </div>
-    }
 
+        <!-- Navigation Links (Scrollable horizontally on mobile) -->
+        <nav class="flex flex-row md:flex-col overflow-x-auto md:overflow-visible gap-2 md:gap-3 no-scrollbar pb-2 md:pb-0 snap-x snap-mandatory w-full">
+            <a class="snap-center shrink-0 flex items-center justify-center md:justify-start gap-2 p-3 md:p-4 bg-brand-sage text-white font-bold rounded-xl md:rounded-2xl shadow-md transition-all text-sm md:text-base w-fit md:w-full"
+               asp-controller="Profile" asp-action="Index">
+                <span class="material-symbols-outlined text-[20px] md:text-[24px]" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+                ملفي الشخصي
+            </a>
+            <a class="snap-center shrink-0 flex items-center justify-center md:justify-start gap-2 p-3 md:p-4 bg-white text-stone-600 hover:bg-brand-cream hover:text-brand-sage font-bold rounded-xl md:rounded-2xl border border-stone-100 transition-colors text-sm md:text-base w-fit md:w-full"
+               asp-controller="Checkout" asp-action="MyOrders">
+                <span class="material-symbols-outlined text-stone-400 text-[20px] md:text-[24px]">package_2</span>
+                سجل الطلبات
+            </a>
+            <a class="snap-center shrink-0 flex items-center justify-center md:justify-start gap-2 p-3 md:p-4 bg-white text-stone-600 hover:bg-brand-cream hover:text-brand-sage font-bold rounded-xl md:rounded-2xl border border-stone-100 transition-colors text-sm md:text-base w-fit md:w-full"
+               asp-controller="Wishlist" asp-action="Index">
+                <span class="material-symbols-outlined text-stone-400 text-[20px] md:text-[24px]">favorite</span>
+                قائمة الرغبات
+            </a>
+            <a class="snap-center shrink-0 flex items-center justify-center md:justify-start gap-2 p-3 md:p-4 bg-white text-stone-600 hover:bg-brand-cream hover:text-brand-sage font-bold rounded-xl md:rounded-2xl border border-stone-100 transition-colors text-sm md:text-base w-fit md:w-full"
+               asp-controller="MyReviews" asp-action="Index">
+                <span class="material-symbols-outlined text-stone-400 text-[20px] md:text-[24px]" style="font-variation-settings: 'FILL' 1;">rate_review</span>
+                تقييماتي
+            </a>
+        </nav>
+    </aside>
 
+    <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
+    <main class="flex-1 w-full max-w-4xl flex flex-col">
 
-    <div class="grid
-        grid-cols-1
-        lg:grid-cols-[280px_1fr]
-        gap-8">
-
-
-        <!-- =====================================
-             LEFT ACCOUNT PANEL
-        ====================================== -->
-        <aside class="space-y-6">
-
-
-            <!-- User Card -->
-            <div class="bg-surface-container-low
-                rounded-xl
-                p-7
-                text-center
-                shadow-[0_10px_40px_-10px_rgba(74,69,62,0.08)]">
-
-
-                <!-- Initial Avatar -->
-                <div class="w-24
-                    h-24
-                    rounded-full
-                    bg-primary
-                    text-on-primary
-                    flex
-                    items-center
-                    justify-center
-                    mx-auto
-                    mb-5
-                    font-display-lg-mobile
-                    text-display-lg-mobile">
-
-                    @initial
-
-                </div>
-
-
-                <h2 class="font-headline-sm
-                    text-headline-sm
-                    text-on-surface
-                    mb-2">
-
-                    @Model.Name
-
-                </h2>
-
-
-                <p class="text-sm
-                    text-secondary
-                    whitespace-nowrap
-                    overflow-hidden
-                    text-ellipsis"
-                   title="@Model.Email">
-
-                    @Model.Email
-
-                </p>
-
+        <!-- Mobile Header Summary (Visible only on mobile) -->
+        <div class="md:hidden flex items-center gap-4 mb-8 bg-white p-4 rounded-2xl border border-stone-100 shadow-sm">
+            <div class="w-14 h-14 shrink-0 rounded-full bg-brand-paleSage text-brand-sage flex items-center justify-center font-serif-ar text-2xl font-bold border border-brand-sage/20">
+                @initial
             </div>
-
-
-
-            <!-- Account Navigation -->
-            <div class="bg-surface
-                rounded-xl
-                p-4
-                border
-                border-surface-variant
-                shadow-[0_4px_20px_rgba(74,69,62,0.04)]">
-
-
-                <!-- Profile -->
-                <a asp-controller="Profile"
-                   asp-action="Index"
-                   class="flex
-                    items-center
-                    gap-3
-                    px-4
-                    py-3
-                    rounded-lg
-                    bg-primary-fixed
-                    text-primary
-                    font-label-md
-                    text-label-md
-                    font-semibold">
-
-                    <span class="material-symbols-outlined"
-                          style="font-variation-settings:'FILL' 1;">
-                        account_circle
-                    </span>
-
-                    My Profile
-
-                </a>
-
-
-
-                <!-- Wishlist -->
-                <a asp-controller="Wishlist"
-                   asp-action="Index"
-                   class="flex
-                    items-center
-                    gap-3
-                    px-4
-                    py-3
-                    rounded-lg
-                    mt-2
-                    text-on-surface-variant
-                    hover:bg-surface-container-low
-                    hover:text-primary
-                    transition-colors">
-
-                    <span class="material-symbols-outlined">
-                        favorite
-                    </span>
-
-                    <span class="font-label-md text-label-md">
-                        Wishlist
-                    </span>
-
-                </a>
-
-
-
-                <!-- Orders -->
-                <a asp-controller="Checkout"
-                   asp-action="MyOrders"
-                   class="flex
-                    items-center
-                    gap-3
-                    px-4
-                    py-3
-                    rounded-lg
-                    mt-2
-                    text-on-surface-variant
-                    hover:bg-surface-container-low
-                    hover:text-primary
-                    transition-colors">
-
-                    <span class="material-symbols-outlined">
-                        package_2
-                    </span>
-
-                    <span class="font-label-md text-label-md">
-                        My Orders
-                    </span>
-
-                </a>
-
+            <div class="flex flex-col">
+                <h2 class="font-serif-ar text-lg text-stone-900 font-bold truncate">@Model.Name</h2>
+                <p class="text-xs text-stone-500 font-medium truncate" dir="ltr">@Model.Email</p>
             </div>
+        </div>
 
-        </aside>
+        <!-- Page Title -->
+        <header class="mb-6 md:mb-8">
+            <h1 class="font-serif-ar text-2xl md:text-4xl text-stone-900 font-bold mb-2">
+                تعديل البيانات الشخصية
+            </h1>
+            <p class="text-xs md:text-sm text-stone-600 font-medium leading-relaxed">
+                إدارة معلوماتك الشخصية لضمان تجربة تسوق سلسة لمنتجاتك العضوية المفضلة.
+            </p>
+        </header>
 
-
-
-        <!-- =====================================
-             PROFILE FORM
-        ====================================== -->
-        <div class="bg-surface-container-lowest
-            p-8
-            md:p-12
-            rounded-xl
-            shadow-[0_10px_40px_-10px_rgba(74,69,62,0.08)]
-            border
-            border-surface-variant
-            relative
-            overflow-hidden">
-
-
-            <!-- Decorative Background -->
-            <div class="absolute
-                top-0
-                right-0
-                w-64
-                h-64
-                bg-primary-fixed/30
-                rounded-full
-                blur-3xl
-                -mr-20
-                -mt-20
-                pointer-events-none">
+        <!-- Success Message -->
+        @if (TempData["ProfileSuccess"] != null)
+        {
+            <div class="mb-6 p-4 rounded-xl md:rounded-2xl bg-brand-paleSage text-brand-darkSage flex items-center gap-3 text-xs md:text-sm font-bold shadow-sm border border-brand-sage/20">
+                <span class="material-symbols-outlined text-[20px]">check_circle</span>
+                @TempData["ProfileSuccess"]
             </div>
+        }
 
+        <!-- Profile Form -->
+        <div class="bg-brand-cream/30 rounded-[1.5rem] md:rounded-[2rem] p-5 md:p-10 shadow-sm border border-brand-warmLinen relative overflow-hidden">
 
+            <!-- Decorative Background Element -->
+            <div class="absolute top-0 left-0 w-64 h-64 bg-brand-lavender/10 rounded-full blur-3xl -ml-20 -mt-20 pointer-events-none hidden md:block"></div>
 
-            <form asp-controller="Profile"
-                  asp-action="Index"
-                  method="post"
-                  class="relative z-10">
-
+            <form asp-controller="Profile" asp-action="Index" method="post" class="relative z-10 space-y-6 md:space-y-8">
                 @Html.AntiForgeryToken()
 
-
-                <!-- Validation -->
-                <div asp-validation-summary="ModelOnly"
-                     class="text-error
-                    font-body-md
-                    text-body-md
-                    mb-6">
-                </div>
-
-
+                <div asp-validation-summary="ModelOnly" class="text-rose-700 text-sm font-bold mb-6 p-4 bg-rose-50 border border-rose-200 rounded-xl hidden empty:hidden"></div>
 
                 <!-- =====================================
                      PERSONAL DETAILS
                 ====================================== -->
                 <section>
-
-
-                    <div class="flex
-                        items-center
-                        gap-3
-                        border-b
-                        border-outline-variant/30
-                        pb-4
-                        mb-8">
-
-                        <span class="material-symbols-outlined
-                            text-primary">
-                            person
-                        </span>
-
-
-                        <h2 class="font-headline-sm
-                            text-headline-sm
-                            text-on-surface">
-
-                            Personal Details
-
-                        </h2>
-
+                    <div class="flex items-center gap-2 mb-4 md:mb-6 pb-2 md:pb-3 border-b border-stone-200">
+                        <span class="material-symbols-outlined text-brand-lavender text-[20px] md:text-[24px]">person</span>
+                        <h2 class="font-serif-ar text-xl md:text-2xl text-stone-900 font-bold">المعلومات الأساسية</h2>
                     </div>
 
-
-
-                    <div class="grid
-                        grid-cols-1
-                        md:grid-cols-2
-                        gap-8">
-
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
 
                         <!-- Full Name -->
-                        <div class="flex flex-col gap-2">
-
-                            <label asp-for="Name"
-                                   class="font-label-sm
-                                text-label-sm
-                                text-on-surface-variant
-                                uppercase
-                                tracking-widest">
-                            </label>
-
-
-                            <input asp-for="Name"
-                                   class="w-full
-                            bg-transparent
-                            border-0
-                            border-b
-                            border-outline
-                            rounded-none
-                            px-0
-                            py-3
-                            text-on-surface
-                            focus:ring-0
-                            focus:border-primary
-                            transition-colors" />
-
-
-                            <span asp-validation-for="Name"
-                                  class="text-error text-sm">
-                            </span>
-
+                        <div class="flex flex-col gap-1.5 md:gap-2">
+                            <label asp-for="Name" class="text-[10px] md:text-xs text-brand-sage uppercase tracking-widest font-bold">الاسم الكريم</label>
+                            <input asp-for="Name" class="w-full bg-white border border-stone-200 rounded-xl px-4 py-3 text-stone-900 text-sm focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all" placeholder="الاسم الكامل" />
+                            <span asp-validation-for="Name" class="text-rose-500 text-xs font-bold mt-1"></span>
                         </div>
-
-
 
                         <!-- Phone -->
-                        <div class="flex flex-col gap-2">
-
-                            <label asp-for="PhoneNumber"
-                                   class="font-label-sm
-                                text-label-sm
-                                text-on-surface-variant
-                                uppercase
-                                tracking-widest">
-                            </label>
-
-
-                            <input asp-for="PhoneNumber"
-                                   placeholder="+962..."
-                                   class="w-full
-                            bg-transparent
-                            border-0
-                            border-b
-                            border-outline
-                            rounded-none
-                            px-0
-                            py-3
-                            text-on-surface
-                            focus:ring-0
-                            focus:border-primary
-                            transition-colors" />
-
-
-                            <span asp-validation-for="PhoneNumber"
-                                  class="text-error text-sm">
-                            </span>
-
+                        <div class="flex flex-col gap-1.5 md:gap-2">
+                            <label asp-for="PhoneNumber" class="text-[10px] md:text-xs text-brand-sage uppercase tracking-widest font-bold">رقم الهاتف</label>
+                            <input asp-for="PhoneNumber" dir="ltr" placeholder="+962..." class="w-full bg-white border border-stone-200 rounded-xl px-4 py-3 text-stone-900 text-sm text-left focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all" />
+                            <span asp-validation-for="PhoneNumber" class="text-rose-500 text-xs font-bold mt-1"></span>
                         </div>
 
-
-
                         <!-- Email -->
-                        <div class="flex
-                            flex-col
-                            gap-2
-                            md:col-span-2">
-
-                            <label asp-for="Email"
-                                   class="font-label-sm
-                                text-label-sm
-                                text-on-surface-variant
-                                uppercase
-                                tracking-widest">
-                            </label>
-
-
+                        <div class="flex flex-col gap-1.5 md:gap-2 md:col-span-2 mt-2">
+                            <label asp-for="Email" class="text-[10px] md:text-xs text-brand-sage uppercase tracking-widest font-bold">البريد الإلكتروني</label>
                             <div class="relative">
-
-                                <input asp-for="Email"
-                                       readonly
-                                       class="w-full
-                                bg-surface-container-low
-                                border-0
-                                border-b
-                                border-outline-variant
-                                rounded-none
-                                px-3
-                                py-3
-                                pr-12
-                                text-secondary
-                                cursor-not-allowed
-                                focus:ring-0" />
-
-
-                                <span class="material-symbols-outlined
-                                    absolute
-                                    right-3
-                                    top-1/2
-                                    -translate-y-1/2
-                                    text-secondary">
-
-                                    lock
-
-                                </span>
-
+                                <input asp-for="Email" dir="ltr" readonly class="w-full bg-stone-50 border border-stone-200 rounded-xl pl-10 pr-4 py-3 text-stone-500 text-sm text-left cursor-not-allowed focus:outline-none shadow-sm transition-all opacity-80" />
+                                <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none">lock</span>
                             </div>
-
-
-                            <p class="text-sm text-secondary">
-                                Your email is linked to your account
-                                and cannot be changed here.
-                            </p>
-
+                            <p class="text-[10px] md:text-[11px] text-stone-400 mt-1 font-medium">بريدك الإلكتروني مرتبط بحسابك الأساسي ولا يمكن تغييره من هنا.</p>
                         </div>
 
                     </div>
-
                 </section>
-
-
 
                 <!-- =====================================
                      ADDRESS
                 ====================================== -->
-                <section class="mt-12">
-
-
-                    <div class="flex
-                        items-center
-                        gap-3
-                        border-b
-                        border-outline-variant/30
-                        pb-4
-                        mb-8">
-
-                        <span class="material-symbols-outlined
-                            text-primary">
-                            location_on
-                        </span>
-
-
-                        <h2 class="font-headline-sm
-                            text-headline-sm
-                            text-on-surface">
-
-                            Shipping Address
-
-                        </h2>
-
+                <section>
+                    <div class="flex items-center gap-2 mb-4 md:mb-6 pb-2 md:pb-3 border-b border-stone-200">
+                        <span class="material-symbols-outlined text-brand-lavender text-[20px] md:text-[24px]">location_on</span>
+                        <h2 class="font-serif-ar text-xl md:text-2xl text-stone-900 font-bold">عنوان التوصيل</h2>
                     </div>
 
-
-
-                    <div class="flex flex-col gap-2">
-
-                        <label asp-for="Address"
-                               class="font-label-sm
-                            text-label-sm
-                            text-on-surface-variant
-                            uppercase
-                            tracking-widest">
-                        </label>
-
-
-                        <input asp-for="Address"
-                               placeholder="Enter your address"
-                               class="w-full
-                        bg-transparent
-                        border-0
-                        border-b
-                        border-outline
-                        rounded-none
-                        px-0
-                        py-3
-                        text-on-surface
-                        focus:ring-0
-                        focus:border-primary
-                        transition-colors" />
-
-
-                        <span asp-validation-for="Address"
-                              class="text-error text-sm">
-                        </span>
-
+                    <div class="flex flex-col gap-1.5 md:gap-2">
+                        <label asp-for="Address" class="text-[10px] md:text-xs text-brand-sage uppercase tracking-widest font-bold">العنوان التفصيلي</label>
+                        <input asp-for="Address" placeholder="المدينة، الشارع، البناية، رقم الشقة..." class="w-full bg-white border border-stone-200 rounded-xl px-4 py-3 text-stone-900 text-sm focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all" />
+                        <span asp-validation-for="Address" class="text-rose-500 text-xs font-bold mt-1"></span>
                     </div>
-
                 </section>
-
-
 
                 <!-- =====================================
                      ACTIONS
                 ====================================== -->
-                <div class="pt-10
-                    mt-10
-                    border-t
-                    border-outline-variant/30
-                    flex
-                    flex-col-reverse
-                    sm:flex-row
-                    justify-end
-                    gap-4">
-
-
-                    <!-- Cancel -->
-                    <a asp-controller="Home"
-                       asp-action="Index"
-                       class="inline-flex
-                        items-center
-                        justify-center
-                        px-7
-                        py-3
-                        rounded-full
-                        font-label-md
-                        text-label-md
-                        text-on-surface
-                        border
-                        border-outline
-                        hover:bg-surface-variant
-                        transition-colors">
-
-                        Cancel
-
+                <div class="pt-2 md:pt-4 flex flex-col-reverse sm:flex-row justify-end gap-3 w-full">
+                    <a asp-controller="Home" asp-action="Index" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-full text-sm font-bold text-stone-500 border border-stone-200 bg-white hover:bg-stone-50 transition-colors">
+                        إلغاء
                     </a>
-
-
-
-                    <!-- Save -->
-                    <button type="submit"
-                            class="inline-flex
-                        items-center
-                        justify-center
-                        gap-2
-                        px-8
-                        py-3
-                        rounded-full
-                        font-label-md
-                        text-label-md
-                        text-on-primary
-                        bg-primary
-                        hover:opacity-90
-                        transition-opacity">
-
-                        <span class="material-symbols-outlined text-lg">
-                            save
-                        </span>
-
-                        Save Changes
-
+                    <button type="submit" class="w-full sm:w-auto bg-brand-sage text-white text-sm font-bold px-8 py-3.5 rounded-full hover:bg-brand-darkSage shadow-md transition-all active:scale-95 flex items-center justify-center gap-2">
+                        <span>حفظ التعديلات</span>
+                        <span class="material-symbols-outlined text-[18px]">save</span>
                     </button>
-
                 </div>
-
             </form>
-
         </div>
-
-    </div>
-
-</section>
-
+    </main>
+</div>
 
 @section Scripts {
-
     <partial name="_ValidationScriptsPartial" />
-
 }

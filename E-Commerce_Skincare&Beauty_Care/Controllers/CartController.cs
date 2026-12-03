@@ -1,5 +1,6 @@
 ﻿using E_Commerce_Skincare_Beauty_Care.Data;
 using E_Commerce_Skincare_Beauty_Care.Extensions;
+using E_Commerce_Skincare_Beauty_Care.Models;
 using E_Commerce_Skincare_Beauty_Care.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -51,7 +52,7 @@ namespace E_Commerce_Skincare_Beauty_Care.Controllers
                 }
                 else
                 {
-                    TempData["ErrorMessage"] = $"Cannot add more. Maximum available stock is {product.StockQuantity}.";
+                    TempData["Error"] = $"Cannot add more. Maximum available stock is {product.StockQuantity}.";
                     return RedirectToAction("Index");
                 }
             }
@@ -68,13 +69,13 @@ namespace E_Commerce_Skincare_Beauty_Care.Controllers
                     ProductName = product.Name,
                     Price = product.Price,
                     Quantity = initialQuantity,
-                    StockQuantity = product.StockQuantity, // <-- تم ربط المخزون هنا
+                    StockQuantity = product.StockQuantity,
                     ImageUrl = imageUrl
                 });
             }
 
             HttpContext.Session.SetObjectAsJson(CartSessionKey, cart);
-            TempData["SuccessMessage"] = $"{product.Name} added to your cart!";
+            TempData["Success"] = $"{product.Name} added to your cart!";
 
             return RedirectToAction("Index");
         }
@@ -102,7 +103,7 @@ namespace E_Commerce_Skincare_Beauty_Care.Controllers
                         }
                         else
                         {
-                            TempData["ErrorMessage"] = $"Maximum available quantity for {product.Name} is {product.StockQuantity}.";
+                            TempData["Error"] = $"Maximum available quantity for {product.Name} is {product.StockQuantity}.";
                         }
                     }
                     else if (actionType == "decrease")
@@ -153,7 +154,7 @@ namespace E_Commerce_Skincare_Beauty_Care.Controllers
             var cart = HttpContext.Session.GetObjectFromJson<ShoppingCart>(CartSessionKey);
             if (cart == null || !cart.Items.Any())
             {
-                TempData["ErrorMessage"] = "Your cart is empty.";
+                TempData["Error"] = "Your cart is empty.";
                 return RedirectToAction("Index");
             }
 

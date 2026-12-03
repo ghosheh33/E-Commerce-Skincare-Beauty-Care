@@ -2,6 +2,8 @@
 using Microsoft.EntityFrameworkCore;
 using E_Commerce_Skincare_Beauty_Care.Data;
 using E_Commerce_Skincare_Beauty_Care.Models;
+using E_Commerce_Skincare_Beauty_Care.Services;
+using Microsoft.AspNetCore.Identity.UI.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 //var connectionString = builder.Configuration.GetConnectionString("ApplicationDbContextConnection") ?? throw new InvalidOperationException("Connection string 'ApplicationDbContextConnection' not found.");
@@ -15,9 +17,12 @@ builder.Services.AddSession(options => {
     options.Cookie.HttpOnly = true;
     options.Cookie.IsEssential = true;
 });
+builder.Services.AddScoped<ISiteSettingsService, SiteSettingsService>();
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseSqlServer(connectionString));
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString(
+            "ApplicationDbContextConnection")));
 
 builder.Services.AddDefaultIdentity<ApplicationUser>(options => {
     options.SignIn.RequireConfirmedAccount = false;
@@ -32,6 +37,8 @@ builder.Services.AddDefaultIdentity<ApplicationUser>(options => {
 
 builder.Services.AddControllersWithViews();
 builder.Services.AddRazorPages();
+
+builder.Services.AddTransient<IEmailSender, EmailSender>();
 
 var app = builder.Build();
 
@@ -50,11 +57,8 @@ app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
 app.UseSession();
-app.UseSession();
 
-app.MapControllerRoute(
-    name: "areas",
-    pattern: "{area:exists}/{controller=Dashboard}/{action=Index}/{id?}");
+app.UseStatusCodePagesWithReExecute("/Home/Error/{0}");
 
 app.MapControllerRoute(
     name: "default",
@@ -74,5 +78,4 @@ using (var scope = app.Services.CreateScope())
     }
 }
 
-app.Run();
 app.Run();

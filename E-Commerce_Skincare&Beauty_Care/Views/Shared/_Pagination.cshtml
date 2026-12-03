@@ -1,0 +1,79 @@
+﻿@model E_Commerce_Skincare_Beauty_Care.Models.IPagedList
+
+@{
+    int startItem = Model.TotalCount == 0 ? 0 : ((Model.PageIndex - 1) * Model.PageSize) + 1;
+    int endItem = Math.Min(Model.PageIndex * Model.PageSize, Model.TotalCount);
+
+    int startPage = Math.Max(1, Model.PageIndex - 2);
+    int endPage = Math.Min(Model.TotalPages, Model.PageIndex + 2);
+}
+
+<!-- تمت إضافة p-6 و bg-stone-50/50 هنا لإبعاد الأزرار عن الحواف وإعطائها مساحة تنفس -->
+<div class="p-6 mt-auto border-t border-stone-100 bg-stone-50/50 flex flex-col sm:flex-row flex-wrap items-center justify-between gap-4 w-full">
+
+    <!-- معلومات العداد -->
+    <div class="text-stone-500 text-sm font-medium text-center sm:text-right w-full sm:w-auto">
+        عرض <span class="font-bold text-brand-sage font-mono mx-1">@startItem</span>
+        إلى <span class="font-bold text-brand-sage font-mono mx-1">@endItem</span>
+        من أصل <span class="font-bold text-stone-900 font-mono mx-1">@Model.TotalCount</span> عنصر
+    </div>
+
+    <!-- أزرار التنقل -->
+    <div class="flex items-center justify-center gap-2 w-full sm:w-auto" dir="rtl">
+
+        <!-- زر الصفحة السابقة (RTL) -->
+        <a asp-all-route-data="@Context.Request.Query.ToDictionary(q => q.Key, q => q.Value.ToString())"
+           asp-route-pageNumber="@(Model.PageIndex - 1)"
+           class="w-10 h-10 flex items-center justify-center border border-stone-200 rounded-full text-stone-500 hover:bg-brand-paleSage hover:text-brand-sage hover:border-brand-sage transition-all active:scale-95 @(!Model.HasPreviousPage ? "pointer-events-none opacity-40 bg-stone-100" : "bg-white shadow-sm")">
+            <span class="material-symbols-outlined text-[20px]">chevron_right</span>
+        </a>
+
+        <!-- الصفحة الأولى و النقاط -->
+        @if (startPage > 1)
+        {
+            <a asp-all-route-data="@Context.Request.Query.ToDictionary(q => q.Key, q => q.Value.ToString())"
+               asp-route-pageNumber="1"
+               class="w-10 h-10 flex items-center justify-center border border-stone-200 bg-white text-stone-600 rounded-full hover:bg-brand-paleSage hover:text-brand-sage transition-all font-bold text-sm font-mono shadow-sm">1</a>
+
+            @if (startPage > 2)
+            {
+                <span class="text-stone-400 px-1 font-bold">...</span>
+            }
+        }
+
+        <!-- أرقام الصفحات حول الصفحة الحالية -->
+        @for (int i = startPage; i <= endPage; i++)
+        {
+            if (i == Model.PageIndex)
+            {
+                <span class="w-10 h-10 flex items-center justify-center bg-brand-sage text-white border border-brand-sage rounded-full font-bold text-sm shadow-md font-mono">@i</span>
+            }
+            else
+            {
+                <a asp-all-route-data="@Context.Request.Query.ToDictionary(q => q.Key, q => q.Value.ToString())"
+                   asp-route-pageNumber="@i"
+                   class="w-10 h-10 flex items-center justify-center border border-stone-200 bg-white text-stone-600 rounded-full hover:bg-brand-paleSage hover:text-brand-sage transition-all font-bold text-sm font-mono shadow-sm">@i</a>
+            }
+        }
+
+        <!-- الصفحة الأخيرة و النقاط -->
+        @if (endPage < Model.TotalPages)
+        {
+            @if (endPage < Model.TotalPages - 1)
+            {
+                <span class="text-stone-400 px-1 font-bold">...</span>
+            }
+            <a asp-all-route-data="@Context.Request.Query.ToDictionary(q => q.Key, q => q.Value.ToString())"
+               asp-route-pageNumber="@Model.TotalPages"
+               class="w-10 h-10 flex items-center justify-center border border-stone-200 bg-white text-stone-600 rounded-full hover:bg-brand-paleSage hover:text-brand-sage transition-all font-bold text-sm font-mono shadow-sm">@Model.TotalPages</a>
+        }
+
+        <!-- زر الصفحة التالية (RTL) -->
+        <a asp-all-route-data="@Context.Request.Query.ToDictionary(q => q.Key, q => q.Value.ToString())"
+           asp-route-pageNumber="@(Model.PageIndex + 1)"
+           class="w-10 h-10 flex items-center justify-center border border-stone-200 rounded-full text-stone-500 hover:bg-brand-paleSage hover:text-brand-sage hover:border-brand-sage transition-all active:scale-95 @(!Model.HasNextPage ? "pointer-events-none opacity-40 bg-stone-100" : "bg-white shadow-sm")">
+            <span class="material-symbols-outlined text-[20px]">chevron_left</span>
+        </a>
+
+    </div>
+</div>

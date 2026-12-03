@@ -1,95 +1,240 @@
 ﻿@model IEnumerable<Order>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "لوحة متابعة الطلبيات - شذى للمنتجات الطبيعية";
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
 }
 
 @Html.AntiForgeryToken()
 
-<!-- Page Header & Actions -->
-<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-6">
-    <div>
-        <h1 class="font-headline-md text-headline-md text-primary mb-2">Orders Management</h1>
-        <p class="font-body-md text-body-md text-secondary">Manage State, User, and Orders details.</p>
-    </div>
-   
-</div>
+<div class="flex flex-col w-full gap-8 pb-12 text-right" dir="rtl">
 
-<!-- Filters & Search Bar -->
-<div class="bg-surface-container-lowest rounded-xl ambient-shadow p-6 mb-8 flex flex-col md:flex-row gap-4 items-center justify-between">
-    <div class="relative w-full md:w-96">
-        <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-secondary">search</span>
+    <!-- ترويسة الصفحة -->
+    <div class="flex flex-col gap-4 bg-brand-cream/30 p-6 md:p-8 rounded-[2rem] border border-brand-warmLinen shadow-sm mb-2">
+        <div class="flex items-center gap-2 text-brand-lavender font-bold text-xs uppercase tracking-widest">
+            <span class="material-symbols-outlined text-[18px]">view_kanban</span>
+            <span>إدارة المبيعات والعمليات</span>
+        </div>
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="flex flex-col">
+                <h1 class="font-serif-ar text-3xl md:text-4xl text-stone-900 font-bold tracking-tight mt-1">لوحة متابعة الطلبيات</h1>
+                <p class="text-sm text-stone-600 max-w-2xl font-medium mt-2">
+                    قومي بسحب وإفلات بطاقات الطلبات بين الأعمدة لتحديث حالتها بكل سهولة، ومتابعة سير عمليات التجهيز. (مرري أفقياً لرؤية باقي الحالات على الهاتف)
+                </p>
+            </div>
 
-        <input id="searchInput" class="w-full pl-12 pr-4 py-3 bg-surface border border-tertiary-fixed-dim rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-body-md transition-colors placeholder:text-secondary-fixed-dim"
-               name="searchString" value="@ViewData["CurrentFilter"]" placeholder="Search Orders..." type="text">
-    </div>
-    <div class="flex gap-4 w-full md:w-auto overflow-x-auto pb-2 md:pb-0">
-        <select class="px-4 py-3 bg-surface border border-tertiary-fixed-dim rounded-lg focus:outline-none focus:border-primary font-body-md text-body-md text-on-surface min-w-[150px]">
-            <option value="">Status</option>
-            <option value="in_stock">Processing</option>
-            <option value="low_stock">Completed</option>
-            <option value="out_of_stock">Cancelled</option>
-        </select>
-    </div>
-</div>
-
-<section class="space-y-6">
-    <div class="bg-surface-container-lowest rounded-lg shadow-[0_8px_30px_rgba(74,69,62,0.05)] overflow-hidden">
-        <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
-                <thead>
-                    <tr class="bg-surface-container-low border-b border-surface-variant">
-                        <th class="py-4 px-6 font-label-sm text-label-sm text-secondary uppercase tracking-wider">Order ID</th>
-                        <th class="py-4 px-6 font-label-sm text-label-sm text-secondary uppercase tracking-wider">User Name</th>
-                        <th class="py-4 px-6 font-label-sm text-label-sm text-secondary uppercase tracking-wider">Order Date</th>
-                        <th class="py-4 px-6 font-label-sm text-label-sm text-secondary uppercase tracking-wider">@Html.DisplayNameFor(model => model.State)</th>
-                        <th class="py-4 px-6 font-label-sm text-label-sm text-secondary uppercase tracking-wider">Payment Method</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-surface-variant">
-                    @foreach (var item in Model)
-                    {
-                        <tr class="hover:bg-surface-container-low transition-colors duration-200">
-                            <td class="py-4 px-6 font-body-md text-body-md text-on-surface font-medium"><a asp-action="Details" >@Html.DisplayFor(modelItem => item.Id)</a></td>
-                            <td class="py-4 px-6 font-body-md text-body-md text-secondary">@Html.DisplayFor(modelItem => item.User.Name)</td>
-                            <td class="py-4 px-6 font-body-md text-body-md text-secondary">@Html.DisplayFor(modelItem => item.OrderDate)</td>
-                            <td class="py-4 px-6">
-                               <select data-order-id="@item.Id" onchange="updateOrderState(this)" class="bg-surface border-tertiary text-on-surface font-label-md text-label-md rounded focus:ring-primary focus:border-primary block w-full p-2">
-                                    <option value="Processing" selected="@(item.State == "Processing")">padding</option>
-                                    <option value="Completed" selected="@(item.State == "Completed")">Completed</option>
-                                    <option value="Cancelled" selected="@(item.State == "Cancelled")">Cancelled</option>
-                                </select>
-                            </td>
-                            <td class="py-4 px-6 font-body-md text-body-md text-secondary">@Html.DisplayFor(modelItem => item.PaymentMethod)</td>
-                            
-
-                        </tr>
-
-                    }
-                </tbody>
-            </table>
+            <!-- شريط البحث -->
+            <div class="relative w-full lg:w-96 shrink-0">
+                <span class="material-symbols-outlined absolute right-4 text-stone-400 text-[20px] pointer-events-none top-1/2 -translate-y-1/2">search</span>
+                <input id="searchInput" type="text" name="searchString" value="@ViewData["CurrentFilter"]"
+                       class="w-full h-12 pr-12 pl-4 rounded-xl bg-white border border-stone-200 text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage transition-all shadow-sm"
+                       placeholder="البحث برقم الطلب، أو اسم العميل..." />
+            </div>
         </div>
     </div>
-</section>
+
+    <!--
+        لوحة كانبان (Kanban Board)
+        * الهاتف: Horizontal Scroll (Snap)
+        * الكمبيوتر: Grid 3 Columns
+    -->
+    <div class="flex lg:grid lg:grid-cols-3 gap-6 items-start mt-2 overflow-x-auto lg:overflow-x-visible snap-x snap-mandatory pb-6 no-scrollbar w-full">
+
+        <!-- العمود الأول: قيد التجهيز -->
+        <div class="kanban-column flex flex-col shrink-0 w-[85vw] sm:w-[320px] lg:w-full snap-center bg-amber-50/50 rounded-3xl border border-amber-100 shadow-sm overflow-hidden transition-colors" data-state="Processing">
+            <div class="p-5 border-b border-amber-100/80 bg-amber-50/80 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-amber-600 text-[20px]">sync</span>
+                    <h3 class="font-bold text-amber-900 text-lg">قيد التجهيز</h3>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-md bg-amber-200/50 text-amber-800 text-xs font-bold shadow-sm">
+                    @Model.Count(o => o.State == "Processing")
+                </span>
+            </div>
+            <div class="kanban-cards-container p-4 min-h-[300px] flex flex-col gap-4">
+                @foreach (var item in Model.Where(o => o.State == "Processing"))
+                {
+                    <partial name="_KanbanCard" model="item" />
+                }
+            </div>
+        </div>
+
+        <!-- العمود الثاني: مكتمل -->
+        <div class="kanban-column flex flex-col shrink-0 w-[85vw] sm:w-[320px] lg:w-full snap-center bg-brand-paleSage/30 rounded-3xl border border-brand-sage/20 shadow-sm overflow-hidden transition-colors" data-state="Completed">
+            <div class="p-5 border-b border-brand-sage/20 bg-brand-paleSage/50 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-brand-sage text-[20px]">check_circle</span>
+                    <h3 class="font-bold text-brand-darkSage text-lg">مكتمل</h3>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-md bg-brand-sage/20 text-brand-darkSage text-xs font-bold shadow-sm">
+                    @Model.Count(o => o.State == "Completed")
+                </span>
+            </div>
+            <div class="kanban-cards-container p-4 min-h-[300px] flex flex-col gap-4">
+                @foreach (var item in Model.Where(o => o.State == "Completed"))
+                {
+                    <partial name="_KanbanCard" model="item" />
+                }
+            </div>
+        </div>
+
+        <!-- العمود الثالث: ملغى -->
+        <div class="kanban-column flex flex-col shrink-0 w-[85vw] sm:w-[320px] lg:w-full snap-center bg-rose-50/50 rounded-3xl border border-rose-100 shadow-sm overflow-hidden transition-colors" data-state="Cancelled">
+            <div class="p-5 border-b border-rose-100/80 bg-rose-50/80 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-rose-600 text-[20px]">cancel</span>
+                    <h3 class="font-bold text-rose-900 text-lg">ملغى</h3>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-md bg-rose-200/50 text-rose-800 text-xs font-bold shadow-sm">
+                    @Model.Count(o => o.State == "Cancelled")
+                </span>
+            </div>
+            <div class="kanban-cards-container p-4 min-h-[300px] flex flex-col gap-4">
+                @foreach (var item in Model.Where(o => o.State == "Cancelled"))
+                {
+                    <partial name="_KanbanCard" model="item" />
+                }
+            </div>
+        </div>
+
+    </div>
+</div>
 
 @section Scripts {
     <script>
-        async function updateOrderState(selectElement) {
-            // جلب رقم الطلب والحالة الجديدة من القائمة المنسدلة
-            const orderId = selectElement.getAttribute('data-order-id');
-            const newState = selectElement.value;
+        const searchInput = document.getElementById('searchInput');
+        let timeout = null;
+        const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value;
 
-            // جلب رمز الحماية (AntiForgeryToken)
-            const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+        // 1. نظام البحث
+        if (searchInput) {
+            searchInput.addEventListener('input', function () {
+                clearTimeout(timeout);
+                let query = this.value;
+                timeout = setTimeout(() => {
+                    window.location.href = `/Orders?searchString=${encodeURIComponent(query)}`;
+                }, 600);
+            });
+            const len = searchInput.value.length;
+            if (len > 0) {
+                searchInput.focus();
+                searchInput.setSelectionRange(len, len);
+            }
+        }
+
+        // ==========================================
+        // 2. نظام النقل عبر الأزرار (للشاشات الصغيرة)
+        // ==========================================
+
+        // فتح وإغلاق القائمة المنسدلة للنقل
+        window.toggleMoveMenu = function (orderId) {
+            // إغلاق كل القوائم المفتوحة أولاً
+            document.querySelectorAll('[id^="move-menu-"]').forEach(menu => {
+                if (menu.id !== `move-menu-${orderId}`) menu.classList.add('hidden');
+            });
+
+            const menu = document.getElementById(`move-menu-${orderId}`);
+            if (menu) menu.classList.toggle('hidden');
+        };
+
+        // إغلاق القوائم عند النقر خارجها
+        document.addEventListener('click', function (e) {
+            if (!e.target.closest('.relative')) {
+                document.querySelectorAll('[id^="move-menu-"]').forEach(menu => {
+                    menu.classList.add('hidden');
+                });
+            }
+        });
+
+        // دالة نقل البطاقة عند اختيار الحالة الجديدة
+        window.moveCardViaClick = async function (orderId, newState) {
+            // إخفاء القائمة
+            document.getElementById(`move-menu-${orderId}`).classList.add('hidden');
+
+            // تحديث قاعدة البيانات
+            const success = await updateOrderStateAjax(orderId, newState, token);
+
+            if (success) {
+                // بدلاً من نقل عناصر الـ HTML يدويًا وتحديث الأرقام (مما قد يسبب فوضى في الواجهة)،
+                // أسهل وأضمن طريقة هي إعادة تحميل الصفحة بلطف لترتيب البطاقات حسب الحالة الجديدة.
+                setTimeout(() => {
+                    window.location.reload();
+                }, 500);
+            }
+        };
+
+        // ==========================================
+        // 3. نظام السحب والإفلات (للشاشات الكبيرة)
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.kanban-card');
+            const columns = document.querySelectorAll('.kanban-column');
+
+            let draggedCard = null;
+            let sourceContainer = null;
+
+            cards.forEach(card => {
+                card.addEventListener('dragstart', (e) => {
+                    draggedCard = card;
+                    sourceContainer = card.parentElement;
+                    setTimeout(() => { card.classList.add('opacity-40', 'scale-95', 'rotate-2'); }, 0);
+                });
+
+                card.addEventListener('dragend', () => {
+                    if (draggedCard) draggedCard.classList.remove('opacity-40', 'scale-95', 'rotate-2');
+                    draggedCard = null;
+                    sourceContainer = null;
+                    columns.forEach(col => col.classList.remove('ring-2', 'ring-brand-sage', 'bg-stone-50/50'));
+                });
+            });
+
+            columns.forEach(column => {
+                const cardContainer = column.querySelector('.kanban-cards-container');
+
+                column.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    if (draggedCard && sourceContainer !== cardContainer) {
+                        column.classList.add('ring-2', 'ring-brand-sage', 'bg-stone-50/50');
+                    }
+                });
+
+                column.addEventListener('dragleave', () => {
+                    column.classList.remove('ring-2', 'ring-brand-sage', 'bg-stone-50/50');
+                });
+
+                column.addEventListener('drop', async (e) => {
+                    e.preventDefault();
+                    column.classList.remove('ring-2', 'ring-brand-sage', 'bg-stone-50/50');
+
+                    if (draggedCard && sourceContainer !== cardContainer) {
+                        cardContainer.appendChild(draggedCard);
+                        const orderId = draggedCard.getAttribute('data-order-id');
+                        const newState = column.getAttribute('data-state');
+
+                        const success = await updateOrderStateAjax(orderId, newState, token);
+                        if (!success) {
+                            sourceContainer.appendChild(draggedCard);
+                        } else {
+                            setTimeout(() => { window.location.reload(); }, 500);
+                        }
+                    }
+                });
+            });
+        });
+
+        // ==========================================
+        // دالة الـ AJAX المشتركة للتحديث
+        // ==========================================
+        async function updateOrderStateAjax(orderId, newState, token) {
+            if (!token) {
+                console.error("Anti-forgery token is missing!");
+                return false;
+            }
 
             try {
-                // إرسال الطلب إلى الكنترولر (تأكد أن اسم الكنترولر هو Orders)
                 const response = await fetch('/Orders/UpdateState', {
                     method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
                     body: new URLSearchParams({
                         'id': orderId,
                         'state': newState,
@@ -100,13 +245,21 @@
                 const result = await response.json();
 
                 if (result.success) {
-                    console.log('Status updated successfully :', result.message);
+                    if (typeof Toast !== 'undefined') {
+                        Toast.fire({
+                            icon: 'success', title: 'تم تحديث حالة الطلب',
+                            iconColor: '#3B593D', background: '#EBF0EB', color: '#273C28'
+                        });
+                    }
+                    return true;
                 } else {
-                    alert('Status update failed: ' + result.message);
+                    if (typeof Toast !== 'undefined') Toast.fire({ icon: 'error', title: 'فشل التحديث: ' + result.message });
+                    return false;
                 }
             } catch (error) {
-                console.error('An error occurred :', error);
-                alert('Unable to connect to the server.');
+                console.error('خطأ في الاتصال:', error);
+                if (typeof Toast !== 'undefined') Toast.fire({ icon: 'error', title: 'تعذر الاتصال بالخادم.' });
+                return false;
             }
         }
     </script>

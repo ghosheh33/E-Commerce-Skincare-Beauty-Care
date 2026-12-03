@@ -1,229 +1,528 @@
-﻿<!DOCTYPE html>
-<html class="light" lang="en">
+﻿@inject ISiteSettingsService SettingsService
+@{
+    var settings = await SettingsService.GetSettingsAsync();
+}
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
 <head>
     <meta charset="utf-8">
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <!-- تخصيص عنوان الصفحة ديناميكياً -->
-    <title>@ViewData["Title"] - Lumina Skin</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>@ViewData["Title"] - @settings?.SiteName</title>
+    <meta name="description" content="@settings?.MetaDescription" />
 
-    <!-- Scripts & Fonts -->
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    @if (settings != null)
+    {
+        string robots = (settings.AllowIndexing ? "index" : "noindex") + ", " + (settings.AllowFollowing ? "follow" : "nofollow");
+        <meta name="robots" content="@robots" />
+    }
+    @if (!string.IsNullOrEmpty(settings?.CanonicalUrl))
+    {
+        <link rel="canonical" href="@settings.CanonicalUrl" />
+    }
+
     <link href="https://fonts.googleapis.com" rel="preconnect">
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-    
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    
-    <!-- Tailwind Config -->
-    <script id="tailwind-config">
+    @if (!string.IsNullOrEmpty(settings?.Favicon))
+    {
+        <link rel="icon" href="@settings.Favicon" type="image/x-icon" />
+    }
+
+    <meta property="og:title" content="@settings?.OgTitle" />
+    <meta property="og:description" content="@settings?.OgDescription" />
+    @if (!string.IsNullOrEmpty(settings?.OgImage))
+    {
+        <meta property="og:image" content="@settings.OgImage" />
+    }
+    <meta property="og:type" content="website" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="@settings?.TwitterTitle" />
+    <meta name="twitter:description" content="@settings?.TwitterDescription" />
+    @if (!string.IsNullOrEmpty(settings?.TwitterImage))
+    {
+        <meta name="twitter:image" content="@settings.TwitterImage" />
+    }
+    @if (!string.IsNullOrEmpty(settings?.GoogleVerification))
+    {
+        <meta name="google-site-verification" content="@settings.GoogleVerification" />
+    }
+    @if (!string.IsNullOrEmpty(settings?.BingVerification))
+    {
+        <meta name="msvalidate.01" content="@settings.BingVerification" />
+    }
+
+    @if (settings != null && !string.IsNullOrEmpty(settings.GoogleTagManagerId))
+    {
+        <script>
+            (function (w, d, s, l, i) {
+                w[l] = w[l] || []; w[l].push({
+                    'gtm.start':
+                        new Date().getTime(), event: 'gtm.js'
+                }); var f = d.getElementsByTagName(s)[0],
+                    j = d.createElement(s), dl = l != '&l' ? '&l=' + l : ''; j.async = true; j.src =
+                        'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+            })(window, document, 'script', 'lName', '@settings.GoogleTagManagerId');
+        </script>
+    }
+
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+    <script>
         tailwind.config = {
-            darkMode: "class",
             theme: {
                 extend: {
-                    "colors": {
-                        "outline": "#747872",
-                        "on-tertiary-fixed-variant": "#484742",
-                        "on-tertiary-container": "#fffbff",
-                        "inverse-primary": "#bbcbb8",
-                        "tertiary": "#5e5c57",
-                        "on-tertiary": "#ffffff",
-                        "on-background": "#1c1b1b",
-                        "on-secondary-fixed-variant": "#474744",
-                        "surface-container-high": "#eae7e7",
-                        "surface": "#fcf9f8",
-                        "inverse-surface": "#313030",
-                        "primary-container": "#6a7868",
-                        "on-surface-variant": "#444842",
-                        "on-tertiary-fixed": "#1c1c18",
-                        "on-secondary-container": "#636360",
-                        "outline-variant": "#c4c8c0",
-                        "on-surface": "#1c1b1b",
-                        "on-primary-container": "#f7fff2",
-                        "secondary-fixed-dim": "#c8c6c3",
-                        "primary-fixed": "#d7e7d3",
-                        "on-secondary-fixed": "#1b1c1a",
-                        "surface-dim": "#dcd9d9",
-                        "on-error-container": "#93000a",
-                        "secondary-fixed": "#e4e2de",
-                        "surface-container": "#f0eded",
-                        "primary-fixed-dim": "#bbcbb8",
-                        "error": "#ba1a1a",
-                        "inverse-on-surface": "#f3f0ef",
-                        "surface-bright": "#fcf9f8",
-                        "on-primary-fixed-variant": "#3c4a3c",
-                        "surface-container-low": "#f6f3f2",
-                        "tertiary-fixed-dim": "#c9c6c0",
-                        "background": "#fcf9f8",
-                        "surface-variant": "#e5e2e1",
-                        "error-container": "#ffdad6",
-                        "tertiary-fixed": "#e6e2dc",
-                        "on-primary": "#ffffff",
-                        "surface-container-lowest": "#ffffff",
-                        "on-secondary": "#ffffff",
-                        "on-primary-fixed": "#121f12",
-                        "secondary-container": "#e1dfdc",
-                        "primary": "#516050",
-                        "tertiary-container": "#76746f",
-                        "secondary": "#5e5e5c",
-                        "surface-tint": "#546253",
-                        "surface-container-highest": "#e5e2e1",
-                        "on-error": "#ffffff"
+                    colors: {
+                        brand: {
+                            sage: '#8A9A86',
+                            darkSage: '#6B7A67',
+                            lightSage: '#557A57',
+                            paleSage: '#EBF0EB',
+                            lavender: '#7E6398',
+                            darkLavender: '#604877',
+                            softLavender: '#F2EDF8',
+                            cream: '#FBF9F5',
+                            warmLinen: '#F4EFE6',
+                            goldAccent: '#C9A86A'
+                        }
                     },
-                    "borderRadius": {
-                        "DEFAULT": "0.25rem",
-                        "lg": "0.5rem",
-                        "xl": "0.75rem",
-                        "full": "9999px"
-                    },
-                    "spacing": {
-                        "gutter": "24px",
-                        "margin-mobile": "20px",
-                        "container-max-width": "1280px",
-                        "section-gap": "120px",
-                        "unit": "8px",
-                        "margin-desktop": "64px"
-                    },
-                    "fontFamily": {
-                        "body-md": ["Inter"],
-                        "label-sm": ["Inter"],
-                        "label-md": ["Inter"],
-                        "display-lg": ["Playfair Display"],
-                        "display-lg-mobile": ["Playfair Display"],
-                        "headline-sm": ["Playfair Display"],
-                        "headline-md": ["Playfair Display"],
-                        "body-lg": ["Inter"]
-                    },
-                    "fontSize": {
-                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
-                        "label-sm": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.08em", "fontWeight": "600" }],
-                        "label-md": ["14px", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "500" }],
-                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600" }],
-                        "display-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "600" }],
-                        "headline-sm": ["24px", { "lineHeight": "1.3", "fontWeight": "500" }],
-                        "headline-md": ["32px", { "lineHeight": "1.2", "fontWeight": "500" }],
-                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                        serif: ['Amiri', 'serif']
                     }
                 }
             }
         }
     </script>
-    <style>
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-        }
 
-            .material-symbols-outlined[style*="FILL' 1"] {
-                font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-            }
-
-        html {
+    <style data-purpose="typography">
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #FBF9F5;
+            color: #2D3748;
+            overflow-x: hidden;
             scroll-behavior: smooth;
         }
 
-        body {
-            background-color: theme('colors.background');
-            color: theme('colors.on-background');
+        .font-serif-ar {
+            font-family: 'Amiri', serif;
+        }
+    </style>
+
+    <style data-purpose="component-styling">
+        .luxury-shadow {
+            box-shadow: 0 10px 30px -10px rgba(59, 89, 61, 0.08);
+        }
+
+        .luxury-card-hover {
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+            .luxury-card-hover:hover {
+                transform: translateY(-6px);
+                box-shadow: 0 20px 35px -10px rgba(59, 89, 61, 0.16);
+            }
+
+        .badge-blur {
+            backdrop-filter: blur(12px);
+            background-color: rgba(255, 255, 255, 0.85);
+        }
+
+        ::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+    <style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
         }
     </style>
 </head>
-<body class="font-body-md text-body-md antialiased overflow-x-hidden pt-20">
+<body class="bg-brand-cream text-stone-800 antialiased selection:bg-brand-lavender selection:text-white flex flex-col min-h-screen">
+    @if (settings != null && !string.IsNullOrEmpty(settings.GoogleTagManagerId))
+    {
+        <noscript>
+            <iframe src="https://www.googletagmanager.com/ns.html?id=@settings.GoogleTagManagerId"
+                    height="0" width="0" style="display:none;visibility:hidden"></iframe>
+        </noscript>
+    }
 
-    <!-- TopNavBar (Shared Component) -->
-    <header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-container-high/80 backdrop-blur-md shadow-[0_4px_20px_rgba(74,69,62,0.05)]">
-        <div class="flex justify-between items-center h-20 px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto">
+    <div class="bg-brand-sage text-white text-xs md:text-sm py-2 px-4 font-medium text-center" data-purpose="announcement-bar">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
+        <span>🌿 توصيل سريع لكافة محافظات الأردن | شحن مجاني للطلبات فوق @settings?.FreeShippingMinimum د.أ</span>
+    </div>
 
-            <!-- Center: Brand Logo -->
-            <div class="flex-1 flex justify-center md:justify-center justify-start">
-                <a class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg tracking-tighter text-primary dark:text-inverse-primary hover:opacity-80 transition-opacity duration-200" href="/">
-                    LUMINA SKIN
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-brand-warmLinen luxury-shadow">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 md:h-24">
+
+                <button id="mobile-menu-btn" class="lg:hidden p-2 text-stone-600 hover:text-brand-sage transition-colors focus:outline-none">
+                    <span class="material-symbols-outlined text-[28px]">menu</span>
+                </button>
+
+                <a asp-controller="Home" asp-action="Index" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 md:w-16 md:h-16 rounded-full overflow-hidden border-2 border-brand-sage/20 p-1 group-hover:border-brand-sage transition duration-300">
+                        @if (!string.IsNullOrEmpty(settings?.SiteLogo))
+                        {
+                            <img alt="شعار @settings.SiteName" class="w-full h-full object-cover rounded-full" src="@settings.SiteLogo">
+                        }
+                    </div>
+                    <div class="flex flex-col hidden sm:flex">
+                        <span class="font-serif-ar text-2xl md:text-3xl font-bold text-brand-sage tracking-wide leading-none">@(settings?.SiteName?.Split(' ').FirstOrDefault())</span>
+                        <span class="text-[11px] md:text-xs text-brand-lavender font-semibold tracking-wider mt-1">للمنتجات الطبيعية العضوية</span>
+                    </div>
                 </a>
-            </div>
-            
-            <!-- Left: Search -->
-            <div class="hidden md:flex flex-1 items-center gap-2 text-secondary dark:text-secondary-fixed-dim hover:opacity-80 transition-opacity duration-200 cursor-pointer">
-                <span class="material-symbols-outlined" data-icon="search">search</span>
-                <span class="font-label-md text-label-md">Search</span>
-            </div>
-           
-            <!-- Right: Actions & Nav -->
-            <div class="flex-1 flex justify-end items-center gap-6">
-                <nav class="hidden md:flex gap-6 items-center">
-                    <a class="font-label-md text-label-md text-secondary dark:text-secondary-fixed-dim hover:text-primary transition-colors duration-200"
-                       asp-area="" asp-controller="Shop" asp-action="Index">Shop</a>
-                    <a class="font-label-md text-label-md text-secondary dark:text-secondary-fixed-dim hover:text-primary transition-colors duration-200"
-                       asp-area="" asp-controller="Home" asp-action="About">About</a>
-                    <a class="font-label-md text-label-md text-secondary dark:text-secondary-fixed-dim hover:text-primary transition-colors duration-200" href="#">Treatments</a>
-                    <a class="font-label-md text-label-md text-secondary dark:text-secondary-fixed-dim hover:text-primary transition-colors duration-200" href="#">Journal</a>
+
+                @{
+                    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+                    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+
+                    string GetActiveClasses(string controller, string action)
+                    {
+                        if (string.Equals(currentController, controller, StringComparison.OrdinalIgnoreCase) &&
+                        string.Equals(currentAction, action, StringComparison.OrdinalIgnoreCase))
+                        {
+                            return "text-brand-sage font-bold border-b-2 border-brand-sage pb-1";
+                        }
+                        return "hover:text-brand-sage transition-colors pb-1 border-b-2 border-transparent hover:border-brand-sage/30";
+                    }
+                }
+
+                <nav class="hidden lg:flex items-center gap-8 font-medium text-stone-700 text-sm">
+                    <a asp-controller="Home" asp-action="Index" class="@GetActiveClasses("Home", "Index")">الرئيسية</a>
+                    <a asp-controller="Store" asp-action="Index" class="@GetActiveClasses("Store", "Index")">المتجر</a>
+                    <a asp-controller="Catalog" asp-action="Index" class="@GetActiveClasses("Catalog", "Index")">الأقسام</a>
+                    <a asp-controller="Home" asp-action="About" class="@GetActiveClasses("Home", "About")">عن شذى</a>
                 </nav>
-                <div class="flex items-center gap-4">
-                    <a asp-controller="wishlist" asp-action="Index" class="text-secondary dark:text-secondary-fixed-dim hover:text-primary transition-colors duration-200"><span class="material-symbols-outlined">favorite</span></a>
-                    <a asp-controller="cart" asp-action="Index" class="text-secondary dark:text-secondary-fixed-dim hover:text-primary transition-colors duration-200"><span class="material-symbols-outlined">shopping_bag</span></a>
-                    <a class="hidden whitespace-nowrap md:block font-label-md text-label-md text-on-primary bg-primary px-5 py-2 rounded-full hover:opacity-80 transition-opacity" href="#">Sign In</a>
+
+                <div class="flex items-center gap-2 md:gap-5">
+
+                    @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("Admin"))
+                    {
+                        <a asp-controller="Admin" asp-action="Index" aria-label="لوحة التحكم" class="hidden sm:flex p-2 text-stone-600 hover:text-brand-sage rounded-full hover:bg-brand-paleSage/60 transition" title="لوحة التحكم">
+                            <span class="material-symbols-outlined text-[20px]">admin_panel_settings</span>
+                        </a>
+                    }
+
+                    <a asp-controller="Store" asp-action="Index" aria-label="بحث في المتجر" class="p-2 text-stone-600 hover:text-brand-sage rounded-full hover:bg-brand-paleSage/60 transition">
+                        <span class="material-symbols-outlined text-[20px]">search</span>
+                    </a>
+
+                    <a asp-controller="Wishlist" asp-action="Index" aria-label="قائمة الرغبات" class="hidden sm:flex p-2 text-stone-600 hover:text-brand-lavender rounded-full hover:bg-brand-softLavender/60 transition">
+                        <span class="material-symbols-outlined text-[20px]">favorite</span>
+                    </a>
+
+                    @if (User.Identity != null && User.Identity.IsAuthenticated)
+                    {
+                        @await Component.InvokeAsync("Notifications")
+
+                        <a asp-controller="Profile" asp-action="Index" aria-label="حسابي" class="hidden sm:flex p-2 text-stone-600 hover:text-brand-sage rounded-full hover:bg-brand-paleSage/60 transition">
+                            <span class="material-symbols-outlined text-[20px]">person</span>
+                        </a>
+                        <form asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="/" method="post" class="hidden lg:block m-0">
+                            <button type="submit" aria-label="تسجيل الخروج" class="p-2 text-stone-600 hover:text-red-500 rounded-full hover:bg-red-50 transition">
+                                <span class="material-symbols-outlined text-[20px]">logout</span>
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <a asp-area="Identity" asp-page="/Account/Login" aria-label="تسجيل الدخول" class="hidden sm:flex p-2 text-stone-600 hover:text-brand-sage rounded-full hover:bg-brand-paleSage/60 transition">
+                            <span class="material-symbols-outlined text-[20px]">login</span>
+                        </a>
+                    }
+
+                    <a asp-controller="Cart" asp-action="Index" class="relative flex items-center gap-1 bg-brand-paleSage hover:bg-brand-sage hover:text-white text-brand-sage px-3 py-2 rounded-full font-semibold text-xs md:text-sm transition-all duration-300">
+                        <span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+                        <span class="hidden md:inline pr-1">السلة</span>
+                    </a>
+
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- Main Content Wrapper -->
-    <main>
+    <div id="mobile-menu-overlay" class="fixed inset-0 bg-black/50 z-[60] hidden transition-opacity opacity-0 backdrop-blur-sm"></div>
+
+    <div id="mobile-menu-panel" class="fixed top-0 right-0 h-full w-[280px] bg-white z-[70] transform translate-x-full transition-transform duration-300 shadow-2xl flex flex-col">
+        <div class="p-6 border-b border-stone-100 flex items-center justify-between">
+            <h2 class="font-serif-ar text-2xl font-bold text-brand-sage">القائمة</h2>
+            <button id="close-menu-btn" class="p-2 text-stone-400 hover:text-rose-500 transition-colors">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+        <nav class="flex flex-col p-4 gap-2 flex-1 overflow-y-auto">
+            <a asp-controller="Home" asp-action="Index" class="flex items-center gap-3 p-3 rounded-xl text-stone-700 hover:bg-stone-50 hover:text-brand-sage font-bold">
+                <span class="material-symbols-outlined">home</span> الرئيسية
+            </a>
+            <a asp-controller="Store" asp-action="Index" class="flex items-center gap-3 p-3 rounded-xl text-stone-700 hover:bg-stone-50 hover:text-brand-sage font-bold">
+                <span class="material-symbols-outlined">storefront</span> المتجر
+            </a>
+            <a asp-controller="Catalog" asp-action="Index" class="flex items-center gap-3 p-3 rounded-xl text-stone-700 hover:bg-stone-50 hover:text-brand-sage font-bold">
+                <span class="material-symbols-outlined">category</span> الأقسام
+            </a>
+            <a asp-controller="Home" asp-action="About" class="flex items-center gap-3 p-3 rounded-xl text-stone-700 hover:bg-stone-50 hover:text-brand-sage font-bold">
+                <span class="material-symbols-outlined">info</span> عن شذى
+            </a>
+
+            <div class="h-px bg-stone-100 my-4 w-full"></div>
+
+            @if (User.Identity != null && User.Identity.IsAuthenticated)
+            {
+                <a asp-controller="Profile" asp-action="Index" class="flex items-center gap-3 p-3 rounded-xl text-stone-700 hover:bg-stone-50 hover:text-brand-sage font-bold">
+                    <span class="material-symbols-outlined">person</span> حسابي
+                </a>
+                <a asp-controller="Wishlist" asp-action="Index" class="flex items-center gap-3 p-3 rounded-xl text-stone-700 hover:bg-stone-50 hover:text-brand-sage font-bold">
+                    <span class="material-symbols-outlined">favorite</span> قائمة الرغبات
+                </a>
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-controller="Admin" asp-action="Index" class="flex items-center gap-3 p-3 rounded-xl text-stone-700 hover:bg-stone-50 hover:text-brand-sage font-bold">
+                        <span class="material-symbols-outlined">admin_panel_settings</span> لوحة التحكم
+                    </a>
+                }
+                <form asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="/" method="post" class="mt-2">
+                    <button type="submit" class="w-full flex items-center gap-3 p-3 rounded-xl text-rose-600 hover:bg-rose-50 font-bold">
+                        <span class="material-symbols-outlined">logout</span> تسجيل الخروج
+                    </button>
+                </form>
+            }
+            else
+            {
+                <a asp-area="Identity" asp-page="/Account/Login" class="flex items-center gap-3 p-3 rounded-xl bg-brand-sage text-white hover:bg-brand-darkSage font-bold justify-center mt-4">
+                    <span class="material-symbols-outlined">login</span> تسجيل الدخول
+                </a>
+            }
+        </nav>
+        <div class="p-6 border-t border-stone-100 flex justify-center">
+            <a aria-label="طلب عبر واتساب مباشرة" href="https://wa.me/@settings?.SupportPhone" rel="noopener noreferrer" target="_blank" class="flex items-center gap-2 text-stone-600 hover:text-emerald-500 font-bold">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" width="24" height="24" />
+                تواصل معنا
+            </a>
+        </div>
+    </div>
+
+    <main class="flex-1 w-full flex flex-col">
         @RenderBody()
-        <!-- ملاحظة: إذا كنت تستخدم بيئة PHP الخالصة، يمكنك استخدام include للمحتوى هنا -->
     </main>
 
-    <!-- Footer (Shared Component) -->
-    <footer class="w-full bg-secondary-fixed dark:bg-surface-container-highest">
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-section-gap px-margin-mobile md:px-margin-desktop py-section-gap max-w-container-max-width mx-auto">
-            <!-- Brand Column -->
-            <div class="flex flex-col gap-4">
-                <span class="font-display-lg text-display-lg text-primary">LUMINA SKIN</span>
-                <p class="font-body-md text-body-md text-on-secondary-fixed-variant dark:text-on-surface-variant">Purity in every drop. Discover calm, radiant skin with our carefully curated botanical blends.</p>
-            </div>
-            <!-- Links Column 1 -->
-            <div class="flex flex-col gap-4">
-                <h4 class="font-label-sm text-label-sm text-on-secondary-fixed-variant dark:text-on-surface-variant uppercase tracking-wider">Explore</h4>
-                <a class="font-body-md text-body-md text-on-secondary-fixed-variant dark:text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Shop</a>
-                <a class="font-body-md text-body-md text-on-secondary-fixed-variant dark:text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">About</a>
-                <a class="font-body-md text-body-md text-on-secondary-fixed-variant dark:text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Contact</a>
-            </div>
-            <!-- Links Column 2 -->
-            <div class="flex flex-col gap-4">
-                <h4 class="font-label-sm text-label-sm text-on-secondary-fixed-variant dark:text-on-surface-variant uppercase tracking-wider">Customer Care</h4>
-                <a class="font-body-md text-body-md text-on-secondary-fixed-variant dark:text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Shipping</a>
-                <a class="font-body-md text-body-md text-on-secondary-fixed-variant dark:text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Sustainability</a>
-                <a class="font-body-md text-body-md text-on-secondary-fixed-variant dark:text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Privacy</a>
-            </div>
-            <!-- Newsletter / Footer CTA -->
-            <div class="flex flex-col gap-4">
-                <h4 class="font-label-sm text-label-sm text-on-secondary-fixed-variant dark:text-on-surface-variant uppercase tracking-wider">Join Our Community</h4>
-                <p class="font-body-md text-body-md text-on-secondary-fixed-variant dark:text-on-surface-variant">Sign up for updates on new rituals and exclusive offers.</p>
-                <div class="flex mt-2">
-                    <input class="bg-surface text-on-surface border border-outline rounded-l-md px-4 py-2 flex-1 focus:outline-none focus:border-primary font-body-md text-body-md" placeholder="Email Address" type="email">
-                    <button class="bg-primary text-on-primary px-4 py-2 rounded-r-md font-label-md text-label-md hover:opacity-90 transition-opacity">
-                        <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
-                    </button>
+    <footer class="bg-stone-900 text-stone-300 pt-16 pb-8 border-t-4 border-brand-sage mt-auto" data-purpose="main-footer" id="footer">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-stone-800">
+
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-14 h-14 rounded-full overflow-hidden border-2 border-brand-sage p-0.5 bg-white">
+                            @if (!string.IsNullOrEmpty(settings?.SiteLogo))
+                            {
+                                <img alt="شعار @settings.SiteName" class="w-full h-full object-cover rounded-full" src="@settings.SiteLogo">
+                            }
+                        </div>
+                        <div>
+                            <h3 class="font-serif-ar text-2xl font-bold text-white">@settings?.SiteName</h3>
+                            <p class="text-xs text-brand-lavender">للمنتجات الطبيعية والعضوية</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-stone-400 leading-relaxed max-w-sm">
+                        نبتكر بحرفية وخبرة منتجات عضوية طازجة ترتكز على خلاصات الألوفيرا واللافندر لتقديم تجربة عناية استثنائية ونقية لبشرتكِ.
+                    </p>
+                    <div class="text-xs text-stone-400 space-y-1">
+                        <p>📍 المقر: (@settings?.Location)</p>
+                        <p>📱 رقم التواصل: <span>@settings?.SupportPhone</span></p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2 space-y-3">
+                    <h4 class="text-white font-bold text-sm border-r-2 border-brand-sage pr-2">أقسام المتجر</h4>
+                    <ul class="space-y-2 text-xs text-stone-400">
+                        <li><a asp-controller="Home" asp-action="Index" class="hover:text-white transition">الرئيسية</a></li>
+                        <li><a asp-controller="Store" asp-action="Index" class="hover:text-white transition">جميع المنتجات</a></li>
+                        <li><a asp-controller="Catalog" asp-action="Index" class="hover:text-white transition">تصفح الأقسام</a></li>
+                        <li><a asp-controller="Home" asp-action="About" class="hover:text-white transition">قصتنا</a></li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-2 space-y-3">
+                    <h4 class="text-white font-bold text-sm border-r-2 border-brand-lavender pr-2">خدمة العملاء</h4>
+                    <ul class="space-y-2 text-xs text-stone-400">
+                        <li><a asp-controller="home" asp-action="ShippingPolicy" class="hover:text-white transition">سياسة الشحن والتوصيل</a></li>
+                        <li><a asp-controller="home" asp-action="TermsAndConditions" class="hover:text-white transition">الشروط والاحكام</a></li>
+                        <li><a asp-controller="Home" asp-action="Privacy" class="hover:text-white transition">سياسة الخصوصية</a></li>
+                        <li><a asp-controller="home" asp-action="ReturnPolicy" class="hover:text-white transition">سياسة الاسترجاع</a></li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-4 space-y-4">
+                    <h4 class="text-white font-bold text-sm border-r-2 border-brand-goldAccent pr-2">تابعي جديدنا وتواصلي معنا</h4>
+                    <p class="text-xs text-stone-400">تابعي حساباتنا الرسمية لنصائح العناية اليومية وعروض الموسم الحصرية:</p>
+                    <div class="flex flex-col gap-2.5 text-xs">
+                        @if (settings != null && !string.IsNullOrEmpty(settings.Instagram))
+                        {
+                            <a class="flex items-center gap-3 bg-stone-800/80 hover:bg-stone-800 p-2.5 rounded-xl transition text-stone-300 hover:text-white" href="@settings.Instagram" rel="noopener noreferrer" target="_blank">
+                                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Instagram_icon.png/1280px-Instagram_icon.png" alt="Instagram" width="20" height="20" />
+                                <span class="text-pink-400 font-bold">إنستغرام: @settings.Instagram.Split('/').LastOrDefault()</span>
+                            </a>
+                        }
+                        @if (settings != null && !string.IsNullOrEmpty(settings.Facebook))
+                        {
+                            <a class="flex items-center gap-3 bg-stone-800/80 hover:bg-stone-800 p-2.5 rounded-xl transition text-stone-300 hover:text-white" href="@settings.Facebook" rel="noopener noreferrer" target="_blank">
+                                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Facebook_Logo_2023.png/1280px-Facebook_Logo_2023.png" alt="Facebook" width="20" height="20" />
+                                <span class="text-blue-400 font-bold">فيسبوك:</span>
+                                <span>@settings.Facebook.Split('/')[4]</span>
+                            </a>
+                        }
+                        @if (settings != null && !string.IsNullOrEmpty(settings.Youtube))
+                        {
+                            <a class="flex items-center gap-3 bg-stone-800/80 hover:bg-stone-800 p-2.5 rounded-xl transition text-stone-300 hover:text-white" href="@settings.Youtube" rel="noopener noreferrer" target="_blank">
+                                <img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="Youtube" width="20" height="20" />
+                                <span class="text-red-500 font-bold">يوتيوب:</span>
+                                <span>@settings.Youtube.Split('/').LastOrDefault()</span>
+                            </a>
+                        }
+                        @if (settings != null && !string.IsNullOrEmpty(settings.Tiktok))
+                        {
+                            <a class="flex items-center gap-3 bg-stone-800/80 hover:bg-stone-800 p-2.5 rounded-xl transition text-stone-300 hover:text-white" href="@settings.Tiktok" rel="noopener noreferrer" target="_blank">
+                                <img src="https://iconape.com/wp-content/files/fd/121669/svg/tiktok-logo-tik-tok-logo-icon-png-svg.png" alt="Tiktok" width="20" height="20" />
+                                <span class="text-stone-300 font-bold">تيك توك:</span>
+                                <span>@settings.Tiktok.Split('/').LastOrDefault()</span>
+                            </a>
+                        }
+                    </div>
+
+                    <div class="pt-2">
+                        <span class="text-[11px] text-stone-500 block mb-2">وسائل الدفع المعتمدة:</span>
+                        <div class="flex flex-wrap gap-2 text-[11px] font-semibold text-stone-300">
+                            <span class="bg-stone-800 px-2.5 py-1 rounded border border-stone-700">الدفع عند الاستلام (COD)</span>
+                            <span class="bg-stone-800 px-2.5 py-1 rounded border border-stone-700">كليك CliQ</span>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
-        <!-- Copyright Bottom -->
-        <div class="border-t border-outline-variant/30 px-margin-mobile md:px-margin-desktop py-6">
-            <div class="max-w-container-max-width mx-auto flex justify-between items-center flex-col md:flex-row gap-4">
-                <span class="font-body-md text-body-md text-on-secondary-fixed-variant dark:text-on-surface-variant text-sm">© 2024 Lumina Skin. All rights reserved.</span>
-                <div class="flex gap-4">
-                    <a class="text-on-secondary-fixed-variant hover:text-primary transition-colors" href="#">Instagram</a>
-                    <a class="text-on-secondary-fixed-variant hover:text-primary transition-colors" href="#">TikTok</a>
-                </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-500 gap-3 text-center">
+                <p>© 2026 @settings?.SiteName - @settings?.Location - جميع الحقوق محفوظة.</p>
+                <p class="text-stone-600">منتجات طبيعية يدوية الصنع بنقاء 100% مستخلصة من الألوفيرا واللافندر.</p>
             </div>
         </div>
     </footer>
 
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-   
-    <!-- Page Specific Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+    <script>
+        const Toast = Swal.mixin({
+            toast: true,
+            position: 'top-end',
+            showConfirmButton: false,
+            timer: 3000,
+            timerProgressBar: true,
+            background: '#FBF9F5',
+            color: '#2D3748',
+            iconColor: '#3B593D',
+            customClass: {
+                popup: 'rounded-xl shadow-lg border border-brand-warmLinen mt-4 ml-4 bg-white/90 backdrop-blur-md font-sans',
+                title: 'font-medium text-sm',
+            },
+            didOpen: (toast) => {
+                toast.addEventListener('mouseenter', Swal.stopTimer)
+                toast.addEventListener('mouseleave', Swal.resumeTimer)
+            }
+        });
+
+        function toggleNotifications() {
+            const popup = document.getElementById('notifications-popup');
+            if (popup) popup.classList.toggle('hidden');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const closeMenuBtn = document.getElementById('close-menu-btn');
+            const mobileMenuPanel = document.getElementById('mobile-menu-panel');
+            const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+
+            function openMobileMenu() {
+                mobileMenuOverlay.classList.remove('hidden');
+                setTimeout(() => mobileMenuOverlay.classList.remove('opacity-0'), 10);
+                mobileMenuPanel.classList.remove('translate-x-full');
+            }
+
+            function closeMobileMenu() {
+                mobileMenuPanel.classList.add('translate-x-full');
+                mobileMenuOverlay.classList.add('opacity-0');
+                setTimeout(() => mobileMenuOverlay.classList.add('hidden'), 300);
+            }
+
+            if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openMobileMenu);
+            if (closeMenuBtn) closeMenuBtn.addEventListener('click', closeMobileMenu);
+            if (mobileMenuOverlay) mobileMenuOverlay.addEventListener('click', closeMobileMenu);
+        });
+
+        document.addEventListener('click', function (event) {
+            const wrapper = document.getElementById('notifications-wrapper');
+            const popup = document.getElementById('notifications-popup');
+
+            if (wrapper && !wrapper.contains(event.target)) {
+                if (popup && !popup.classList.contains('hidden')) {
+                    popup.classList.add('hidden');
+                }
+            }
+        });
+    </script>
+
+    @if (TempData["Success"] != null)
+    {
+        <script>
+            Toast.fire({
+                icon: 'success',
+                title: '@TempData["Success"]',
+                iconColor: '#3B593D',
+                background: '#EBF0EB',
+                color: '#273C28'
+            });
+        </script>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <script>
+            Toast.fire({
+                icon: 'error',
+                title: '@TempData["Error"]',
+                iconColor: '#dc2626',
+                background: '#fef2f2',
+                color: '#991b1b'
+            });
+        </script>
+    }
+
+    @if (TempData["Info"] != null)
+    {
+        <script>
+            Toast.fire({
+                icon: 'info',
+                title: '@TempData["Info"]',
+                iconColor: '#7E6398',
+                background: '#F2EDF8',
+                color: '#604877'
+            });
+        </script>
+    }
+
     @await RenderSectionAsync("Scripts", required: false)
+
 </body>
 </html>

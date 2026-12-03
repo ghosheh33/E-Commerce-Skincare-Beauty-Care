@@ -1,0 +1,145 @@
+﻿@inject ISiteSettingsService SettingsService
+@{
+    var settings = await SettingsService.GetSettingsAsync();
+    ViewData["Title"] = "الشروط والأحكام";
+ }
+@if (string.IsNullOrEmpty(settings.TermsAndConditions))
+{
+<div class="bg-brand-cream/30 min-h-screen pt-24 md:pt-32 pb-24" dir="rtl">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- =====================================
+             PAGE HEADER
+        ====================================== -->
+        <div class="text-center mb-12">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-paleSage text-brand-sage mb-6 shadow-sm border border-brand-sage/20">
+                <span class="material-symbols-outlined text-[32px]">gavel</span>
+            </div>
+            <h1 class="font-serif-ar text-3xl md:text-5xl text-stone-900 font-bold mb-4">
+                الشروط والأحكام
+            </h1>
+            <p class="text-stone-500 text-sm md:text-base max-w-2xl mx-auto leading-relaxed font-medium">
+                مرحباً بكِ في "@settings.SiteName". تحكم هذه الشروط والأحكام استخدامكِ لمتجرنا الإلكتروني وعمليات الشراء التي تقومين بها. يرجى قراءتها بعناية قبل إتمام أي طلب.
+            </p>
+        </div>
+
+        <!-- =====================================
+             CONTENT CARD
+        ====================================== -->
+        <div class="bg-white rounded-[2rem] md:rounded-[3rem] p-6 md:p-12 lg:p-16 shadow-[0_10px_40px_-10px_rgba(59,89,61,0.08)] border border-stone-100 relative overflow-hidden">
+            
+            <!-- Decorative Elements -->
+            <div class="absolute top-0 left-0 w-64 h-64 bg-brand-lavender/5 rounded-full blur-3xl -ml-20 -mt-20 pointer-events-none"></div>
+            <div class="absolute bottom-0 right-0 w-64 h-64 bg-brand-paleSage/30 rounded-full blur-3xl -mr-20 -mb-20 pointer-events-none"></div>
+
+            <div class="relative z-10 space-y-10 text-stone-700">
+                
+                <!-- Section 1 -->
+                <section>
+                    <h2 class="flex items-center gap-2 font-serif-ar text-xl md:text-2xl font-bold text-stone-900 mb-4 pb-2 border-b border-stone-100">
+                        <span class="material-symbols-outlined text-brand-sage">verified_user</span>
+                        1. قبول الشروط
+                    </h2>
+                    <p class="text-sm leading-relaxed mb-3 font-medium text-stone-600">
+                        باستخدامكِ لهذا الموقع وإنشاء حساب أو إتمام عملية شراء، فإنكِ توافقين صراحةً على الالتزام بجميع الشروط والأحكام المذكورة هنا. إذا كنتِ لا توافقين على أي جزء من هذه الشروط، يرجى التوقف عن استخدام خدمات المتجر.
+                    </p>
+                </section>
+
+                <!-- Section 2 -->
+                <section>
+                    <h2 class="flex items-center gap-2 font-serif-ar text-xl md:text-2xl font-bold text-stone-900 mb-4 pb-2 border-b border-stone-100">
+                        <span class="material-symbols-outlined text-brand-sage">spa</span>
+                        2. المنتجات وإخلاء المسؤولية الطبية
+                    </h2>
+                    <ul class="list-disc list-inside text-sm leading-relaxed space-y-2 text-stone-600 font-medium mr-2">
+                        <li>جميع منتجات "@settings.SiteName.Split(' ')[0]" مصنوعة من مكونات طبيعية وعضوية، ومع ذلك، قد تختلف النتائج من شخص لآخر بناءً على طبيعة البشرة.</li>
+                        <li>المعلومات المذكورة في وصف المنتجات هي لأغراض العناية التجميلية فقط، و<strong class="text-rose-600">لا تعتبر بديلاً عن الاستشارة الطبية المتخصصة</strong> في حال وجود أمراض جلدية.</li>
+                        <li>يُنصح دائماً بإجراء "اختبار الحساسية" على جزء صغير من الجلد قبل الاستخدام الكامل لأي منتج جديد.</li>
+                    </ul>
+                </section>
+
+                <!-- Section 3 -->
+                <section>
+                    <h2 class="flex items-center gap-2 font-serif-ar text-xl md:text-2xl font-bold text-stone-900 mb-4 pb-2 border-b border-stone-100">
+                        <span class="material-symbols-outlined text-brand-sage">credit_card</span>
+                        3. الأسعار وعمليات الدفع
+                    </h2>
+                    <p class="text-sm leading-relaxed mb-3 font-medium text-stone-600">
+                        نحتفظ بالحق في تعديل أسعار المنتجات في أي وقت دون إشعار مسبق. ومع ذلك، سيتم محاسبتكِ بالسعر الذي كان معروضاً وقت إتمامكِ للطلب. جميع المدفوعات الإلكترونية تتم عبر بوابات مشفرة وآمنة، ويجب أن تكون المعلومات المقدمة للدفع صحيحة ودقيقة.
+                    </p>
+                </section>
+
+                <!-- Section 4 -->
+                <section>
+                    <h2 class="flex items-center gap-2 font-serif-ar text-xl md:text-2xl font-bold text-stone-900 mb-4 pb-2 border-b border-stone-100">
+                        <span class="material-symbols-outlined text-brand-sage">local_shipping</span>
+                        4. الشحن والتوصيل
+                    </h2>
+                    <ul class="list-disc list-inside text-sm leading-relaxed space-y-2 text-stone-600 font-medium mr-2">
+                        <li>نقوم بتجهيز وشحن الطلبات خلال 24-48 ساعة عمل من تاريخ تأكيد الطلب.</li>
+                        <li>أوقات التوصيل تعتمد على شركة الشحن وموقعك الجغرافي، ولا نتحمل المسؤولية عن أي تأخير خارج عن إرادتنا ناتج عن ظروف قاهرة.</li>
+                        <li>يرجى التأكد من كتابة العنوان التفصيلي بدقة لتجنب أي تأخير في استلام مستحضراتكِ.</li>
+                    </ul>
+                </section>
+
+                <!-- Section 5 -->
+                <section>
+                    <h2 class="flex items-center gap-2 font-serif-ar text-xl md:text-2xl font-bold text-stone-900 mb-4 pb-2 border-b border-stone-100">
+                        <span class="material-symbols-outlined text-brand-sage">assignment_return</span>
+                        5. سياسة الاستبدال والاسترجاع
+                    </h2>
+                    <p class="text-sm leading-relaxed font-medium text-stone-600 mb-2">
+                        نظراً لطبيعة منتجات العناية بالبشرة ولأسباب صحية، فإننا نقبل استرجاع أو استبدال المنتجات فقط في الحالات التالية:
+                    </p>
+                    <ul class="list-disc list-inside text-sm leading-relaxed space-y-2 text-stone-600 font-medium mr-2">
+                        <li>استلام منتج تالف أو مختلف عن المنتج الذي قمتِ بطلبه.</li>
+                        <li>يجب الإبلاغ عن المشكلة خلال 3 أيام من تاريخ استلام الطلب.</li>
+                        <li>يجب أن يكون المنتج غير مستخدم، في حالته الأصلية، ومغلفاً بغلافه الأصلي.</li>
+                    </ul>
+                </section>
+
+                <!-- Section 6 -->
+                <section>
+                    <h2 class="flex items-center gap-2 font-serif-ar text-xl md:text-2xl font-bold text-stone-900 mb-4 pb-2 border-b border-stone-100">
+                        <span class="material-symbols-outlined text-brand-sage">copyright</span>
+                        6. حقوق الملكية الفكرية
+                    </h2>
+                    <p class="text-sm leading-relaxed font-medium text-stone-600">
+                            جميع المحتويات المعروضة على هذا الموقع من صور، نصوص، شعارات، وتصاميم هي ملكية حصرية لمتجر "@settings.SiteName". يُمنع منعاً باتاً نسخ، توزيع، أو استخدام أي من هذه المحتويات لأغراض تجارية دون الحصول على إذن كتابي مسبق.
+                    </p>
+                </section>
+                
+                <!-- Contact Section -->
+                <section class="bg-brand-cream/40 rounded-2xl p-6 md:p-8 border border-brand-warmLinen mt-8 text-center sm:text-right">
+                    <h3 class="font-serif-ar text-lg font-bold text-stone-900 mb-2">للاستفسارات القانونية والدعم</h3>
+                    <p class="text-sm text-stone-600 font-medium mb-4">
+                        إذا كانت لديكِ أي أسئلة حول هذه الشروط، يسعدنا تواصلكِ معنا.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-start">
+                        <a href="mailto:@settings.SupportEmail" class="inline-flex items-center justify-center gap-2 bg-white border border-stone-200 text-stone-700 px-6 py-3 rounded-xl text-sm font-bold hover:border-brand-sage hover:text-brand-sage transition-colors shadow-sm">
+                            <span class="material-symbols-outlined text-[18px]">mail</span>
+                                @settings.SupportEmail
+                        </a>
+                        <a href="https://wa.me/@settings.SupportPhone" target="_blank" class="inline-flex items-center justify-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-700 px-6 py-3 rounded-xl text-sm font-bold hover:bg-emerald-100 transition-colors shadow-sm">
+                            <span class="material-symbols-outlined text-[18px]">support_agent</span>
+                            التواصل مع الدعم الفني
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+
+        <div class="text-center mt-8">
+            <p class="text-xs text-stone-400 font-medium">آخر تحديث: @DateTime.Now.ToString("dd MMMM yyyy")</p>
+        </div>
+
+    </div>
+</div>
+}
+else
+{
+    <pre class="m-10 p-4 bg-gray-50 rounded-lg text-sm font-mono whitespace-pre-wrap break-words shadow-sm border border-gray-200">
+        @settings.TermsAndConditions
+        </pre>
+}

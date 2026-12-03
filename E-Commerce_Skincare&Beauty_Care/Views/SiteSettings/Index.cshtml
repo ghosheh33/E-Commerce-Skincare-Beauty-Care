@@ -1,0 +1,331 @@
+﻿@model E_Commerce_Skincare_Beauty_Care.Models.SiteSettings
+
+@{
+    ViewData["Title"] = "إعدادات النظام الشاملة - شذى للمنتجات الطبيعية";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="flex flex-col gap-8 pb-12 w-full text-right" dir="rtl">
+
+    <!-- =====================================
+         ترويسة الصفحة (Page Header)
+    ====================================== -->
+    <div class="flex flex-col gap-2 bg-brand-cream/30 p-8 rounded-[2rem] border border-brand-warmLinen shadow-sm mb-2 relative overflow-hidden">
+        <div class="absolute -left-10 -top-10 text-brand-sage/5 pointer-events-none">
+            <span class="material-symbols-outlined text-[200px]">settings_suggest</span>
+        </div>
+
+        <div class="flex items-center gap-2 text-brand-lavender font-bold text-xs uppercase tracking-widest relative z-10">
+            <span class="material-symbols-outlined text-[18px]">admin_panel_settings</span>
+            <span>لوحة التحكم الرئيسية</span>
+        </div>
+        <h1 class="font-serif-ar text-3xl md:text-4xl text-stone-900 font-bold mt-1 relative z-10">إعدادات النظام الشاملة</h1>
+        <p class="text-sm text-stone-600 max-w-2xl font-medium mt-1 relative z-10">
+            إدارة كافة تفضيلات المتجر، الضرائب، خيارات الشحن، الربط مع منصات التواصل، والتحسينات الخاصة بمحركات البحث (SEO).
+        </p>
+    </div>
+
+    <!-- =====================================
+         نموذج الإعدادات (Settings Form)
+    ====================================== -->
+    <form asp-action="Index" method="post" enctype="multipart/form-data" class="space-y-8">
+
+        <div asp-validation-summary="All" class="text-rose-700 text-sm font-bold mb-6 p-4 bg-rose-50 border border-rose-200 rounded-xl hidden empty:hidden"></div>
+
+        <!-- حقل الـ ID مخفي لتحديث السجل الموجود -->
+        <input type="hidden" asp-for="Id" />
+
+        <!-- 1. إعدادات المتجر الأساسية -->
+        <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-stone-100">
+            <div class="flex items-center justify-between border-b border-stone-100 pb-4 mb-6">
+                <h3 class="font-serif-ar text-xl text-stone-900 font-bold flex items-center gap-2">
+                    <span class="material-symbols-outlined text-brand-sage">storefront</span>
+                    البيانات الأساسية للمتجر
+                </h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="flex flex-col gap-2">
+                    <label asp-for="SiteName" class="text-xs text-brand-sage uppercase tracking-widest font-bold">اسم المتجر / الموقع</label>
+                    <input asp-for="SiteName" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-900 text-sm focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all" />
+                    <span asp-validation-for="SiteName" class="text-rose-500 text-xs font-bold mt-1"></span>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label asp-for="Currency" class="text-xs text-brand-sage uppercase tracking-widest font-bold">العملة الافتراضية</label>
+                    <input asp-for="Currency" dir="ltr" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-900 text-sm text-left focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all font-mono font-bold" />
+                    <span asp-validation-for="Currency" class="text-rose-500 text-xs font-bold mt-1"></span>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label asp-for="Location" class="text-xs text-brand-sage uppercase tracking-widest font-bold">الموقع الجغرافي / العنوان</label>
+                    <input asp-for="Location" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-900 text-sm focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all" />
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label asp-for="MianProduct" class="text-xs text-brand-sage uppercase tracking-widest font-bold">معرّف المنتج الرئيسي (للعرض بالرئيسية)</label>
+                    
+                    <select asp-for="MianProduct" asp-items="ViewBag.ProductsId" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-900 text-sm text-left focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all font-mono">
+                        <option value="0">أخفاء المنتج</option>
+                    </select>
+
+                </div>
+
+                <!-- ملفات الصور مع خاصية المعاينة -->
+                <div class="flex flex-col gap-2">
+                    <label class="text-xs text-brand-sage uppercase tracking-widest font-bold">شعار الموقع (Logo)</label>
+                    @if (Model != null && !string.IsNullOrEmpty(Model.SiteLogo))
+                    {
+                        <div class="mb-2">
+                            <img src="@Model.SiteLogo" alt="Current Logo" class="h-12 object-contain bg-stone-100 p-2 rounded-xl border border-stone-200" />
+                        </div>
+                    }
+                    <input name="SiteLogoFile" type="file" accept="image/*" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-2.5 text-stone-600 text-sm file:mr-0 file:ml-4 file:py-1 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-brand-paleSage file:text-brand-sage hover:file:bg-brand-sage/20 transition-all cursor-pointer" dir="ltr" />
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label class="text-xs text-brand-sage uppercase tracking-widest font-bold">أيقونة المتصفح (Favicon)</label>
+                    @if (Model != null && !string.IsNullOrEmpty(Model.Favicon))
+                    {
+                        <div class="mb-2">
+                            <img src="@Model.Favicon" alt="Current Favicon" class="h-8 object-contain bg-stone-100 p-2 rounded-xl border border-stone-200" />
+                        </div>
+                    }
+                    <input name="FaviconFile" type="file" accept="image/*" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-2.5 text-stone-600 text-sm file:mr-0 file:ml-4 file:py-1 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-brand-paleSage file:text-brand-sage hover:file:bg-brand-sage/20 transition-all cursor-pointer" dir="ltr" />
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- 2. معلومات التواصل -->
+            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-stone-100 h-fit">
+                <h3 class="font-serif-ar text-xl text-stone-900 font-bold mb-6 border-b border-stone-100 pb-4 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-brand-sage">headset_mic</span>
+                    معلومات الدعم والتواصل
+                </h3>
+                <div class="flex flex-col gap-6">
+                    <div class="flex flex-col gap-2">
+                        <label asp-for="SupportPhone" class="text-xs text-brand-sage uppercase tracking-widest font-bold">رقم هاتف الدعم</label>
+                        <input asp-for="SupportPhone" dir="ltr" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-900 text-sm text-left focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all" />
+                        <span asp-validation-for="SupportPhone" class="text-rose-500 text-xs font-bold mt-1"></span>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label asp-for="SupportEmail" class="text-xs text-brand-sage uppercase tracking-widest font-bold">البريد الإلكتروني للدعم</label>
+                        <input asp-for="SupportEmail" dir="ltr" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-900 text-sm text-left focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all" />
+                        <span asp-validation-for="SupportEmail" class="text-rose-500 text-xs font-bold mt-1"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. الضرائب والشحن -->
+            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-stone-100 h-fit">
+                <h3 class="font-serif-ar text-xl text-stone-900 font-bold mb-6 border-b border-stone-100 pb-4 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-brand-sage">local_shipping</span>
+                    الضرائب والشحن
+                </h3>
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="flex flex-col gap-2">
+                        <label asp-for="Tax" class="text-xs text-brand-sage uppercase tracking-widest font-bold">الضريبة (%)</label>
+                        <input asp-for="Tax" type="number" step="0.01" dir="ltr" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-900 text-sm text-left font-mono font-bold focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all" />
+                        <span asp-validation-for="Tax" class="text-rose-500 text-xs font-bold mt-1"></span>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label asp-for="ShippingFee" class="text-xs text-brand-sage uppercase tracking-widest font-bold">رسوم الشحن</label>
+                        <input asp-for="ShippingFee" type="number" step="0.01" dir="ltr" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-900 text-sm text-left font-mono font-bold focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all" />
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label asp-for="FreeShippingMinimum" class="text-xs text-brand-sage uppercase tracking-widest font-bold">حد الشحن المجاني</label>
+                        <input asp-for="FreeShippingMinimum" type="number" step="0.01" dir="ltr" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-900 text-sm text-left font-mono font-bold focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all" />
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label asp-for="MinimumOrderAmount" class="text-xs text-brand-sage uppercase tracking-widest font-bold">الحد الأدنى للطلب</label>
+                        <input asp-for="MinimumOrderAmount" type="number" step="0.01" dir="ltr" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-900 text-sm text-left font-mono font-bold focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. منصات التواصل الاجتماعي -->
+        <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-stone-100">
+            <h3 class="font-serif-ar text-xl text-stone-900 font-bold mb-6 border-b border-stone-100 pb-4 flex items-center gap-2">
+                <span class="material-symbols-outlined text-brand-sage">campaign</span>
+                روابط التواصل الاجتماعي
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="flex flex-col gap-2">
+                    <label asp-for="Instagram" class="text-xs text-brand-sage uppercase tracking-widest font-bold">إنستغرام (Instagram)</label>
+                    <input asp-for="Instagram" dir="ltr" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-600 text-sm text-left focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all" />
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label asp-for="Facebook" class="text-xs text-brand-sage uppercase tracking-widest font-bold">فيسبوك (Facebook)</label>
+                    <input asp-for="Facebook" dir="ltr" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-600 text-sm text-left focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all" />
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label asp-for="Tiktok" class="text-xs text-brand-sage uppercase tracking-widest font-bold">تيك توك (TikTok)</label>
+                    <input asp-for="Tiktok" dir="ltr" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-600 text-sm text-left focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all" />
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label asp-for="Youtube" class="text-xs text-brand-sage uppercase tracking-widest font-bold">يوتيوب (YouTube)</label>
+                    <input asp-for="Youtube" dir="ltr" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-600 text-sm text-left focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all" />
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. الصفحات القانونية والسياسات -->
+        <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-stone-100">
+            <h3 class="font-serif-ar text-xl text-stone-900 font-bold mb-6 border-b border-stone-100 pb-4 flex items-center gap-2">
+                <span class="material-symbols-outlined text-brand-sage">article</span>
+                الصفحات والسياسات المكتوبة
+            </h3>
+            <div class="grid grid-cols-1 gap-6">
+                <div class="flex flex-col gap-2">
+                    <label asp-for="AboutUs" class="text-xs text-brand-sage uppercase tracking-widest font-bold">من نحن (About Us)</label>
+                    <textarea asp-for="AboutUs" rows="4" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-900 text-sm focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all"></textarea>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label asp-for="PrivacyPolicy" class="text-xs text-brand-sage uppercase tracking-widest font-bold">سياسة الخصوصية (Privacy Policy)</label>
+                    <textarea asp-for="PrivacyPolicy" rows="3" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-900 text-sm focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all"></textarea>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label asp-for="TermsAndConditions" class="text-xs text-brand-sage uppercase tracking-widest font-bold">الشروط والأحكام (Terms & Conditions)</label>
+                    <textarea asp-for="TermsAndConditions" rows="3" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-900 text-sm focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all"></textarea>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="flex flex-col gap-2">
+                        <label asp-for="ShippingPolicy" class="text-xs text-brand-sage uppercase tracking-widest font-bold">سياسة الشحن</label>
+                        <textarea asp-for="ShippingPolicy" rows="3" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-900 text-sm focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all"></textarea>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label asp-for="ReturnPolicy" class="text-xs text-brand-sage uppercase tracking-widest font-bold">سياسة الاسترجاع</label>
+                        <textarea asp-for="ReturnPolicy" rows="3" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-900 text-sm focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. تحسين محركات البحث والتحليلات (SEO & Analytics) -->
+        <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-stone-100">
+
+            <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between border-b border-stone-100 pb-4 mb-6 gap-4">
+                <h3 class="font-serif-ar text-xl text-stone-900 font-bold flex items-center gap-2">
+                    <span class="material-symbols-outlined text-brand-sage">search_insights</span>
+                    تحسين محركات البحث والتحليلات (SEO)
+                </h3>
+                <div class="flex flex-wrap items-center gap-6">
+                    <!-- Toggle Indexing -->
+                    <div class="flex items-center gap-3">
+                        <label for="IndexingSwitch" class="font-bold text-stone-700 text-sm cursor-pointer">سماح بالفهرسة (Indexing)</label>
+                        <label class="relative inline-flex cursor-pointer items-center shrink-0">
+                            <input type="checkbox" asp-for="AllowIndexing" class="peer sr-only" id="IndexingSwitch" />
+                            <div class="peer h-6 w-11 rounded-full bg-stone-200 transition-colors after:absolute after:top-[2px] after:right-[2px] after:h-5 after:w-5 after:rounded-full after:bg-white after:transition-all after:content-[''] peer-checked:bg-brand-sage peer-checked:after:-translate-x-full shadow-inner"></div>
+                        </label>
+                    </div>
+                    <!-- Toggle Following -->
+                    <div class="flex items-center gap-3">
+                        <label for="FollowingSwitch" class="font-bold text-stone-700 text-sm cursor-pointer">سماح بالتتبع (Following)</label>
+                        <label class="relative inline-flex cursor-pointer items-center shrink-0">
+                            <input type="checkbox" asp-for="AllowFollowing" class="peer sr-only" id="FollowingSwitch" />
+                            <div class="peer h-6 w-11 rounded-full bg-stone-200 transition-colors after:absolute after:top-[2px] after:right-[2px] after:h-5 after:w-5 after:rounded-full after:bg-white after:transition-all after:content-[''] peer-checked:bg-brand-sage peer-checked:after:-translate-x-full shadow-inner"></div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+                <!-- Meta -->
+                <div class="flex flex-col gap-2">
+                    <label asp-for="MetaTitle" class="text-xs text-brand-sage uppercase tracking-widest font-bold">العنوان الوصفي (Meta Title)</label>
+                    <input asp-for="MetaTitle" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-900 text-sm focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all" />
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label asp-for="MetaDescription" class="text-xs text-brand-sage uppercase tracking-widest font-bold">الوصف (Meta Description)</label>
+                    <input asp-for="MetaDescription" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-900 text-sm focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all" />
+                </div>
+
+                <div class="col-span-1 md:col-span-2 border-t border-stone-100 pt-4 mt-2"></div>
+
+                <!-- OG (Facebook/WhatsApp) -->
+                <div class="flex flex-col gap-2">
+                    <label asp-for="OgTitle" class="text-xs text-brand-sage uppercase tracking-widest font-bold">عنوان المشاركة (OG Title)</label>
+                    <input asp-for="OgTitle" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-900 text-sm focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all" />
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label asp-for="OgDescription" class="text-xs text-brand-sage uppercase tracking-widest font-bold">وصف المشاركة (OG Description)</label>
+                    <input asp-for="OgDescription" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-900 text-sm focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all" />
+                </div>
+                <div class="flex flex-col gap-2 md:col-span-2">
+                    <label class="text-xs text-brand-sage uppercase tracking-widest font-bold">صورة المشاركة (OG Image)</label>
+                    @if (Model != null && !string.IsNullOrEmpty(Model.OgImage))
+                    {
+                        <div class="mb-2">
+                            <img src="@Model.OgImage" alt="Current OG Image" class="h-16 object-contain bg-stone-100 p-2 rounded-xl border border-stone-200" />
+                        </div>
+                    }
+                    <input name="OgImageFile" type="file" accept="image/*" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-2.5 text-stone-600 text-sm file:mr-0 file:ml-4 file:py-1 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-brand-paleSage file:text-brand-sage hover:file:bg-brand-sage/20 transition-all cursor-pointer" dir="ltr" />
+                </div>
+
+                <div class="col-span-1 md:col-span-2 border-t border-stone-100 pt-4 mt-2"></div>
+
+                <!-- Twitter -->
+                <div class="flex flex-col gap-2">
+                    <label asp-for="TwitterTitle" class="text-xs text-brand-sage uppercase tracking-widest font-bold">عنوان تويتر (Twitter Title)</label>
+                    <input asp-for="TwitterTitle" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-900 text-sm focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all" />
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label asp-for="TwitterDescription" class="text-xs text-brand-sage uppercase tracking-widest font-bold">وصف تويتر (Twitter Description)</label>
+                    <input asp-for="TwitterDescription" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-900 text-sm focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all" />
+                </div>
+                <div class="flex flex-col gap-2 md:col-span-2">
+                    <label class="text-xs text-brand-sage uppercase tracking-widest font-bold">صورة تويتر (Twitter Image)</label>
+                    @if (Model != null && !string.IsNullOrEmpty(Model.TwitterImage))
+                    {
+                        <div class="mb-2">
+                            <img src="@Model.TwitterImage" alt="Current Twitter Image" class="h-16 object-contain bg-stone-100 p-2 rounded-xl border border-stone-200" />
+                        </div>
+                    }
+                    <input name="TwitterImageFile" type="file" accept="image/*" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-2.5 text-stone-600 text-sm file:mr-0 file:ml-4 file:py-1 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-brand-paleSage file:text-brand-sage hover:file:bg-brand-sage/20 transition-all cursor-pointer" dir="ltr" />
+                </div>
+
+                <div class="col-span-1 md:col-span-2 border-t border-stone-100 pt-4 mt-2"></div>
+
+                <!-- Verifications & Analytics -->
+                <div class="flex flex-col gap-2">
+                    <label asp-for="GoogleVerification" class="text-xs text-brand-sage uppercase tracking-widest font-bold">تفعيل جوجل (Google Verification)</label>
+                    <input asp-for="GoogleVerification" dir="ltr" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-600 text-sm text-left font-mono focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all" />
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label asp-for="BingVerification" class="text-xs text-brand-sage uppercase tracking-widest font-bold">تفعيل بينج (Bing Verification)</label>
+                    <input asp-for="BingVerification" dir="ltr" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-600 text-sm text-left font-mono focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all" />
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label asp-for="GoogleAnalyticsId" class="text-xs text-brand-sage uppercase tracking-widest font-bold">كود إحصائيات جوجل (Google Analytics ID)</label>
+                    <input asp-for="GoogleAnalyticsId" dir="ltr" placeholder="G-XXXXXXXXXX" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-600 text-sm text-left font-mono focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all" />
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label asp-for="GoogleTagManagerId" class="text-xs text-brand-sage uppercase tracking-widest font-bold">كود مدير العلامات (Google Tag Manager ID)</label>
+                    <input asp-for="GoogleTagManagerId" dir="ltr" placeholder="GTM-XXXXXXX" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-600 text-sm text-left font-mono focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all" />
+                </div>
+                <div class="flex flex-col gap-2 md:col-span-2">
+                    <label asp-for="CanonicalUrl" class="text-xs text-brand-sage uppercase tracking-widest font-bold">الرابط الأساسي للموقع (Canonical URL)</label>
+                    <input asp-for="CanonicalUrl" dir="ltr" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-600 text-sm text-left focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all" />
+                </div>
+            </div>
+        </div>
+
+        <!-- =====================================
+             شريط الحفظ والإلغاء الثابت أسفل الشاشة
+        ====================================== -->
+        <div class="sticky bottom-4 z-50 flex flex-col sm:flex-row items-center justify-end gap-3 p-4 bg-white/80 backdrop-blur-md border border-stone-200 rounded-full shadow-lg mt-8">
+            <a href="javascript:window.history.back()" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3 rounded-full text-sm font-bold text-stone-600 hover:bg-stone-100 transition-colors">
+                إلغاء التعديلات
+            </a>
+            <button type="submit" class="w-full sm:w-auto bg-brand-sage text-white text-sm font-bold px-12 py-3 rounded-full hover:bg-brand-darkSage shadow-md transition-all active:scale-95 flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined text-[20px]">save</span>
+                <span>حفظ كافة التغييرات</span>
+            </button>
+        </div>
+
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

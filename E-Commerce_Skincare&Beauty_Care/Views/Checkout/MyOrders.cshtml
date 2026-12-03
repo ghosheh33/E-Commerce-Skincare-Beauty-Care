@@ -1,141 +1,91 @@
 ﻿@model IEnumerable<Order>
+@inject ISiteSettingsService SettingsService
 @{
-    ViewData["Title"] = "My Orders";
-    Layout = "~/Views/Shared/_StorefrontLayout.cshtml";
-
+    ViewData["Title"] = "طلباتي";
+    var settings = await SettingsService.GetSettingsAsync();
+    var initial = !string.IsNullOrWhiteSpace(ViewBag.UserName) ? ViewBag.UserName.Substring(0, 1).ToUpper() : "ع";
 }
 
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@100..900&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 md:pt-32 pb-24 w-full text-right flex flex-col md:flex-row gap-8 items-start">
 
-<script id="tailwind-config">
-    tailwind.config = {
-        darkMode: "class",
-        theme: {
-            extend: {
-                "colors": {
-                    "secondary-container": "#e1dfdc",
-                    "surface-container-low": "#f6f3f2",
-                    "on-background": "#1c1b1b",
-                    "surface-variant": "#e5e2e1",
-                    "surface-container-highest": "#e5e2e1",
-                    "error-container": "#ffdad6",
-                    "on-primary-container": "#f7fff2",
-                    "on-error": "#ffffff",
-                    "primary-fixed": "#d7e7d3",
-                    "primary-container": "#6a7868",
-                    "on-secondary": "#ffffff",
-                    "on-tertiary-fixed": "#1c1c18",
-                    "on-secondary-fixed-variant": "#474744",
-                    "on-surface-variant": "#444842",
-                    "on-secondary-fixed": "#1b1c1a",
-                    "primary": "#516050",
-                    "primary-fixed-dim": "#bbcbb8",
-                    "surface-container": "#f0eded",
-                    "surface-tint": "#546253",
-                    "on-surface": "#1c1b1b",
-                    "secondary": "#5e5e5c",
-                    "on-error-container": "#93000a",
-                    "surface-dim": "#dcd9d9",
-                    "on-tertiary-container": "#fffbff",
-                    "error": "#ba1a1a",
-                    "inverse-on-surface": "#f3f0ef",
-                    "background": "#fcf9f8",
-                    "tertiary-fixed-dim": "#c9c6c0",
-                    "inverse-primary": "#bbcbb8",
-                    "outline": "#747872",
-                    "on-primary": "#ffffff",
-                    "secondary-fixed-dim": "#c8c6c3",
-                    "surface": "#fcf9f8",
-                    "surface-container-high": "#eae7e7",
-                    "surface-container-lowest": "#ffffff",
-                    "outline-variant": "#c4c8c0",
-                    "inverse-surface": "#313030",
-                    "surface-bright": "#fcf9f8",
-                    "on-primary-fixed-variant": "#3c4a3c",
-                    "on-tertiary": "#ffffff",
-                    "on-secondary-container": "#636360",
-                    "secondary-fixed": "#e4e2de",
-                    "tertiary": "#5e5c57",
-                    "on-tertiary-fixed-variant": "#484742",
-                    "on-primary-fixed": "#121f12",
-                    "tertiary-container": "#76746f",
-                    "tertiary-fixed": "#e6e2dc"
-                },
-                "borderRadius": {
-                    "DEFAULT": "0.25rem",
-                    "lg": "0.5rem",
-                    "xl": "0.75rem",
-                    "full": "9999px"
-                },
-                "spacing": {
-                    "gutter": "24px",
-                    "unit": "8px",
-                    "margin-mobile": "20px",
-                    "section-gap": "120px",
-                    "margin-desktop": "64px",
-                    "container-max-width": "1280px"
-                },
-                "fontFamily": {
-                    "display-lg-mobile": ["Playfair Display"],
-                    "display-lg": ["Playfair Display"],
-                    "body-lg": ["Inter"],
-                    "label-md": ["Inter"],
-                    "label-sm": ["Inter"],
-                    "body-md": ["Inter"],
-                    "headline-sm": ["Playfair Display"],
-                    "headline-md": ["Playfair Display"]
-                }
-            }
-        }
-    }
-</script>
+    <!-- =====================================
+         SIDEBAR / MOBILE MENU
+    ====================================== -->
+    <aside class="w-full md:w-72 flex flex-col gap-4 shrink-0 md:sticky md:top-32 z-10">
 
-<div class="flex flex-1 pt-8 pb-section-gap max-w-container-max-width mx-auto w-full px-margin-mobile md:px-margin-desktop gap-gutter">
-
-    <!-- SideNavBar -->
-    <aside class="hidden md:flex h-[calc(100vh-120px)] w-64 rounded-r-xl bg-surface-container-low shadow-[10px_0_30px_rgba(74,69,62,0.03)] sticky top-28 flex-col p-gutter space-y-unit shrink-0">
-        <div class="mb-8">
-            <h2 class="font-display-lg text-2xl text-primary mb-2">Your Sanctuary</h2>
-            <p class="font-body-md text-sm text-secondary">Manage your routine</p>
+        <!-- User Summary Card (Desktop Only) -->
+        <div class="hidden md:flex bg-white rounded-3xl p-6 border border-stone-100 shadow-sm mb-2 flex-col items-center text-center">
+            <div class="w-20 h-20 rounded-full bg-brand-paleSage text-brand-sage flex items-center justify-center mb-3 font-serif-ar text-3xl font-bold shadow-sm border border-brand-sage/20">
+                @initial
+            </div>
+            <h2 class="font-serif-ar text-xl text-stone-900 font-bold w-full truncate">@ViewBag.UserName</h2>
+            <p class="text-xs text-stone-500 font-medium w-full truncate mt-1" dir="ltr">@ViewBag.UserEmail</p>
         </div>
-        <nav class="flex flex-col gap-2 text-sm">
-            <a class="flex items-center gap-3 p-3 bg-primary-fixed text-primary font-semibold rounded-lg"
+
+        <!-- Navigation Links (Scrollable horizontally on mobile) -->
+        <nav class="flex flex-row md:flex-col overflow-x-auto md:overflow-visible gap-2 md:gap-3 no-scrollbar pb-2 md:pb-0 snap-x snap-mandatory w-full">
+            <a class="snap-center shrink-0 flex items-center justify-center md:justify-start gap-2 p-3 md:p-4 bg-white text-stone-600 hover:bg-brand-cream hover:text-brand-sage font-bold rounded-xl md:rounded-2xl border border-stone-100 transition-colors text-sm md:text-base w-fit md:w-full"
+               asp-controller="Profile" asp-action="Index">
+                <span class="material-symbols-outlined text-[20px] md:text-[24px]" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+                ملفي الشخصي
+            </a>
+            <a class="snap-center shrink-0 flex items-center justify-center md:justify-start gap-2 p-3 md:p-4 bg-brand-sage text-white font-bold rounded-xl md:rounded-2xl shadow-md transition-all text-sm md:text-base w-fit md:w-full"
                asp-controller="Checkout" asp-action="MyOrders">
-                <span class="material-symbols-outlined">package_2</span>
-                My Orders
+                <span class="material-symbols-outlined text-[20px] md:text-[24px]">package_2</span>
+                سجل الطلبات
             </a>
-            <a class="flex items-center gap-3 p-3 text-secondary hover:bg-surface-variant/50 rounded-lg transition-colors"
+            <a class="snap-center shrink-0 flex items-center justify-center md:justify-start gap-2 p-3 md:p-4 bg-white text-stone-600 hover:bg-brand-cream hover:text-brand-sage font-bold rounded-xl md:rounded-2xl border border-stone-100 transition-colors text-sm md:text-base w-fit md:w-full"
                asp-controller="Wishlist" asp-action="Index">
-                <span class="material-symbols-outlined">favorite</span>
-                My Wishlist
+                <span class="material-symbols-outlined text-stone-400 text-[20px] md:text-[24px]">favorite</span>
+                قائمة الرغبات
             </a>
-            <a class="flex items-center gap-3 p-3 text-secondary hover:bg-surface-variant/50 rounded-lg transition-colors"
+            <a class="snap-center shrink-0 flex items-center justify-center md:justify-start gap-2 p-3 md:p-4 bg-white text-stone-600 hover:bg-brand-cream hover:text-brand-sage font-bold rounded-xl md:rounded-2xl border border-stone-100 transition-colors text-sm md:text-base w-fit md:w-full"
                asp-controller="MyReviews" asp-action="Index">
-                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">rate_review</span>
-                My Reviews
+                <span class="material-symbols-outlined text-stone-400 text-[20px] md:text-[24px]" style="font-variation-settings: 'FILL' 1;">rate_review</span>
+                تقييماتي
             </a>
         </nav>
     </aside>
 
-    <!-- Dashboard Canvas -->
-    <main class="flex-1 flex flex-col gap-8">
-        <!-- Header -->
-        <header class="mb-4">
-            <h1 class="font-headline-md text-3xl text-on-background mb-2">Welcome back, @(ViewBag.UserName ?? "Customer")</h1>
-            <p class="font-body-md text-secondary">Here is a summary of your recent purchases and skincare journey.</p>
+    <!-- =====================================
+         Dashboard Canvas (المحتوى الرئيسي)
+    ====================================== -->
+    <main class="flex-1 flex flex-col w-full max-w-4xl">
+
+        <!-- Mobile Header Summary (Visible only on mobile) -->
+        <div class="md:hidden flex items-center gap-4 mb-6 bg-white p-4 rounded-2xl border border-stone-100 shadow-sm">
+            <div class="w-14 h-14 shrink-0 rounded-full bg-brand-paleSage text-brand-sage flex items-center justify-center font-serif-ar text-2xl font-bold border border-brand-sage/20">
+                @initial
+            </div>
+            <div class="flex flex-col">
+                <h2 class="font-serif-ar text-lg text-stone-900 font-bold truncate">@ViewBag.UserName</h2>
+                <p class="text-xs text-stone-500 font-medium truncate" dir="ltr">@ViewBag.UserEmail</p>
+            </div>
+        </div>
+
+        <!-- Desktop Intro Header -->
+        <header class="mb-6 md:mb-8 bg-brand-cream/40 p-6 md:p-8 rounded-[1.5rem] md:rounded-[2rem] border border-brand-warmLinen shadow-sm">
+            <h1 class="font-serif-ar text-2xl md:text-4xl text-stone-900 font-bold mb-2">
+                أهلاً بكِ، @(ViewBag.UserName ?? "عميلتنا العزيزة")
+            </h1>
+            <p class="text-xs md:text-sm text-stone-600 font-medium">إليكِ ملخص بمشترياتك السابقة ورحلتكِ نحو بشرة صحية ومشرقة.</p>
         </header>
 
         <!-- Orders List -->
-        <div class="flex flex-col gap-6">
+        <div class="flex flex-col gap-4 md:gap-6">
             @if (Model == null || !Model.Any())
             {
-                <div class="bg-surface rounded-xl p-8 text-center border border-surface-variant">
-                    <span class="material-symbols-outlined text-4xl text-secondary mb-2">shopping_bag</span>
-                    <h3 class="font-headline-sm text-xl mb-2">No orders found</h3>
-                    <p class="text-secondary text-sm mb-4">You haven't placed any orders yet.</p>
-                    <a asp-controller="Home" asp-action="Index" class="px-6 py-2 bg-primary text-on-primary rounded-lg text-sm inline-block">Start Shopping</a>
+                <!-- Empty State -->
+                <div class="bg-white rounded-[1.5rem] md:rounded-[2rem] p-8 md:p-12 text-center border border-stone-100 shadow-sm flex flex-col items-center justify-center">
+                    <div class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-brand-cream/50 flex items-center justify-center text-brand-lavender mb-4 md:mb-5 shadow-sm border border-brand-warmLinen">
+                        <span class="material-symbols-outlined text-[28px] md:text-[36px]">shopping_bag</span>
+                    </div>
+                    <h3 class="font-serif-ar text-xl md:text-2xl font-bold text-stone-900 mb-2">لا توجد طلبات حتى الآن</h3>
+                    <p class="text-stone-500 text-xs md:text-sm mb-6 md:mb-8 font-medium max-w-sm">لم تقومي بإجراء أي طلبات سابقة. ابدئي رحلة العناية الخاصة بكِ الآن!</p>
+                    <a asp-controller="Home" asp-action="Index" class="w-full sm:w-auto bg-brand-sage hover:bg-brand-darkSage text-white font-bold py-3.5 px-10 rounded-full transition-all shadow-md active:scale-95 flex items-center justify-center gap-2">
+                        <span>تسوقي الآن</span>
+                        <span class="material-symbols-outlined text-[18px] rotate-180">east</span>
+                    </a>
                 </div>
             }
             else
@@ -146,60 +96,92 @@
                     var imageUrl = firstItem?.Product?.Images?.FirstOrDefault()?.ImageUrl ?? "/images/default.jpg";
                     var extraCount = (order.OrderItems?.Count() ?? 0) - 1;
 
-                    <div class="bg-surface rounded-xl p-6 md:p-8 shadow-[0_8px_30px_rgba(74,69,62,0.04)] flex flex-col gap-6 border border-surface-variant/40">
+                    <div class="bg-white rounded-2xl md:rounded-3xl p-4 md:p-8 shadow-sm flex flex-col gap-4 md:gap-6 border border-stone-100 luxury-card-hover">
 
                         <!-- Order Header Info -->
-                        <div class="flex justify-between items-start border-b border-surface-variant pb-4">
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-stone-100 pb-4 md:pb-5">
                             <div>
-                                <p class="font-label-sm text-xs text-secondary uppercase tracking-widest mb-1">Order #LS-@order.Id</p>
-                                <p class="font-body-md text-sm text-on-surface">Placed on @order.OrderDate.ToString("MMMM dd, yyyy")</p>
+                                <p class="text-[10px] md:text-[11px] text-brand-lavender font-bold uppercase tracking-widest mb-1.5 flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-[14px]">receipt_long</span>
+                                    رقم الطلب #@order.Id
+                                </p>
+                                <p class="text-xs md:text-sm text-stone-900 font-bold">تم الطلب في @order.OrderDate.ToString("dd MMMM, yyyy")</p>
                             </div>
 
                             <!-- State Badge -->
-                            @if (order.State?.ToLower() == "processing" || order.State?.ToLower() == "shipped")
+                            @if (order.State?.ToLower() == "processing" || order.State?.ToLower() == "shipped" || order.State == "قيد التنفيذ")
                             {
-                                <div class="bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-xs px-3 py-1.5 rounded-full inline-flex items-center gap-1 font-medium">
-                                    <span class="material-symbols-outlined text-[16px]">local_shipping</span>
+                                <div class="bg-amber-50 text-amber-700 font-bold text-[10px] md:text-xs px-3 md:px-3.5 py-1.5 rounded-lg inline-flex items-center gap-1.5 border border-amber-200 shrink-0">
+                                    <span class="material-symbols-outlined text-[14px] md:text-[16px]">local_shipping</span>
                                     @order.State
                                 </div>
                             }
                             else
                             {
-                                <div class="bg-surface-container-high text-secondary font-label-sm text-xs px-3 py-1.5 rounded-full inline-flex items-center gap-1 font-medium">
-                                    <span class="material-symbols-outlined text-[16px]">check_circle</span>
+                                <div class="bg-brand-paleSage text-brand-sage font-bold text-[10px] md:text-xs px-3 md:px-3.5 py-1.5 rounded-lg inline-flex items-center gap-1.5 border border-brand-sage/20 shrink-0">
+                                    <span class="material-symbols-outlined text-[14px] md:text-[16px]">check_circle</span>
                                     @order.State
                                 </div>
                             }
                         </div>
 
                         <!-- Main Item Preview -->
-                        <div class="flex gap-6 items-center">
-                            <div class="w-24 h-24 rounded-lg bg-surface-variant overflow-hidden shrink-0 border border-outline-variant/30">
-                                <img class="w-full h-full object-cover" src="@imageUrl" alt="@(firstItem?.Product?.Name ?? "Product Image")">
+                        <div class="flex flex-col sm:flex-row gap-4 items-start sm:items-center w-full">
+                            <!-- Image -->
+                            <div class="flex gap-4 w-full sm:w-auto">
+                                <div class="w-20 h-20 md:w-24 md:h-24 rounded-2xl bg-stone-50 overflow-hidden shrink-0 border border-stone-100 shadow-sm p-1">
+                                    <img class="w-full h-full object-cover rounded-xl" src="@imageUrl" alt="@(firstItem?.Product?.Name ?? "صورة المنتج")">
+                                </div>
+                                <!-- Title & Count (Mobile friendly) -->
+                                <div class="flex-1 flex flex-col justify-center sm:hidden">
+                                    <h3 class="font-serif-ar text-base text-stone-900 font-bold mb-1 line-clamp-2">@(firstItem?.Product?.Name ?? "منتج طبيعي")</h3>
+                                    <p class="text-xs text-stone-500 font-bold flex items-center flex-wrap gap-1.5">
+                                        <span class="bg-stone-100 text-stone-600 px-2 py-0.5 rounded-md">الكمية: @firstItem?.Quantity</span>
+                                        <span class="text-brand-sage">@firstItem?.PriceAtPurchase.ToString("0.00") @settings?.Currency</span>
+                                    </p>
+                                </div>
                             </div>
-                            <div class="flex-1">
-                                <h3 class="font-headline-sm text-xl text-on-surface mb-1">@(firstItem?.Product?.Name ?? "Product")</h3>
-                                <p class="font-body-md text-sm text-secondary">
-                                    @firstItem?.Quantity x • $@firstItem?.PriceAtPurchase.ToString("F2")
-                                    @if (extraCount > 0)
-                                    {
-                                        <span class="ml-2 text-xs bg-surface-container-high px-2 py-0.5 rounded-full">+@extraCount more item(s)</span>
-                                    }
+
+                            <!-- Title & Count (Desktop friendly) -->
+                            <div class="flex-1 hidden sm:block">
+                                <h3 class="font-serif-ar text-lg md:text-xl text-stone-900 font-bold mb-2">@(firstItem?.Product?.Name ?? "منتج طبيعي")</h3>
+                                <p class="text-xs md:text-sm text-stone-500 font-bold flex items-center flex-wrap gap-2">
+                                    <span class="bg-stone-100 text-stone-600 px-2 py-0.5 rounded-md">الكمية: @firstItem?.Quantity</span>
+                                    <span class="text-brand-sage">@firstItem?.PriceAtPurchase.ToString("0.00") @settings?.Currency</span>
                                 </p>
                             </div>
-                            <div class="text-right">
-                                <p class="font-headline-sm text-xl text-on-surface">$@order.TotalAmount.ToString("F2")</p>
+
+                            <!-- Extra Items Badge -->
+                            @if (extraCount > 0)
+                            {
+                                <div class="sm:hidden w-full text-right">
+                                    <span class="text-[10px] bg-brand-softLavender text-brand-darkLavender font-bold px-2 py-1 rounded-md inline-block">
+                                        +@extraCount منتج إضافي
+                                    </span>
+                                </div>
+                            }
+
+                            <!-- Total & Desktop Extra Badge -->
+                            <div class="flex flex-row sm:flex-col items-center sm:items-end justify-between w-full sm:w-auto gap-2 bg-brand-cream/30 p-3 md:p-4 rounded-xl md:rounded-2xl border border-brand-warmLinen mt-2 sm:mt-0">
+                                @if (extraCount > 0)
+                                {
+                                    <span class="hidden sm:block text-[11px] bg-brand-softLavender text-brand-darkLavender font-bold px-2 py-1 rounded-md mb-2">
+                                        +@extraCount منتج إضافي
+                                    </span>
+                                }
+                                <div class="text-right sm:text-left">
+                                    <span class="block text-[10px] md:text-xs text-stone-500 font-medium mb-0.5 md:mb-1">الإجمالي</span>
+                                    <p class="font-bold text-xl md:text-2xl text-brand-sage leading-none">@order.TotalAmount.ToString("0.00") <span class="text-xs md:text-sm">@settings?.Currency</span></p>
+                                </div>
                             </div>
                         </div>
 
                         <!-- Action Buttons -->
-                        <div class="flex justify-end gap-4 pt-4 border-t border-surface-variant/30">
-                            <a asp-controller="Checkout" asp-action="Invoice" asp-route-id="@order.Id" class="px-6 py-3 bg-primary text-on-primary rounded-lg font-label-md text-xs hover:bg-surface-tint transition-colors duration-200">
-                                View Invoice
+                        <div class="flex justify-end gap-3 pt-3 md:pt-4 border-t border-stone-100 mt-1 md:mt-2">
+                            <a asp-controller="Checkout" asp-action="Invoice" asp-route-id="@order.Id" class="w-full sm:w-auto px-6 py-3 md:py-2.5 bg-brand-cream/80 text-brand-sage border border-brand-sage/20 rounded-xl md:rounded-full font-bold text-xs md:text-sm hover:bg-brand-sage hover:text-white transition-colors duration-200 flex items-center justify-center gap-2 shadow-sm">
+                                <span class="material-symbols-outlined text-[16px] md:text-[18px]">receipt_long</span>
+                                عرض الفاتورة
                             </a>
-                            @* <a asp-controller="Checkout" asp-action="Confirmation" asp-route-id="@order.Id" class="px-6 py-3 bg-primary text-on-primary rounded-lg font-label-md text-xs hover:bg-surface-tint transition-colors duration-200">
-                                View Full Details
-                            </a> *@
                         </div>
                     </div>
                 }

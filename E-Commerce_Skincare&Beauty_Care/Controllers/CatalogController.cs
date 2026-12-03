@@ -18,32 +18,12 @@ namespace E_Commerce_Skincare_Beauty_Care.Controllers
         [HttpGet("")]
         public async Task<IActionResult> Index()
         {
-            var catalogs = await _context.Catalogs
+            var catalogs = await _context.Catalogs.Where(x=>x.IsActive)
                 .AsNoTracking()
                 .OrderBy(c => c.Name)
                 .ToListAsync();
 
             return View(catalogs);
-        }
-
-        // GET: /categories/3
-        [HttpGet("{id:int}")]
-        public async Task<IActionResult> Details(int id)
-        {
-            var catalog = await _context.Catalogs
-                .AsNoTracking()
-                .Include(c => c.Products.Where(p => p.IsActive))
-                    .ThenInclude(p => p.Images)
-                .Include(c => c.Products.Where(p => p.IsActive))
-                    .ThenInclude(p => p.Reviews)
-                .FirstOrDefaultAsync(c => c.Id == id);
-
-            if (catalog == null)
-            {
-                return NotFound();
-            }
-
-            return View(catalog);
         }
     }
 }

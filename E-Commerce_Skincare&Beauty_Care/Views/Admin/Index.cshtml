@@ -1,156 +1,207 @@
-﻿@{
-    ViewData["Title"] = "Index";
+﻿@model IEnumerable<E_Commerce_Skincare_Beauty_Care.Models.Order>
+@{
+    ViewData["Title"] = "لوحة التحكم - شذى للمنتجات الطبيعية";
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
 }
-<main class="flex-1 flex flex-col min-w-0 bg-surface-container-lowest">
-    <!-- Top App Bar (Mobile) -->
-    <header class="md:hidden flex justify-between items-center h-20 px-margin-mobile border-b border-surface-variant bg-surface sticky top-0 z-50">
-        <button class="text-on-surface">
-            <span class="material-symbols-outlined">menu</span>
-        </button>
-        <h1 class="font-display-lg-mobile text-headline-sm text-primary">LUMINA</h1>
-        <div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-primary font-bold">A</div>
-    </header>
-    <div class="p-margin-mobile md:p-gutter lg:p-margin-desktop max-w-container-max-width mx-auto w-full flex-1 flex flex-col gap-8">
-        <!-- Page Header -->
-        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-            <div>
-                <h2 class="font-headline-md text-headline-md text-on-surface">Dashboard Overview</h2>
-                <p class="text-secondary mt-1">Welcome back. Here's what's happening today.</p>
+
+<!-- Main Dashboard Container -->
+<div class="flex flex-col gap-8 pb-12 w-full text-right" dir="rtl">
+
+    <!-- =====================================
+         PAGE HEADER & ACTIONS
+    ====================================== -->
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 bg-brand-cream/30 p-8 rounded-[2rem] border border-brand-warmLinen shadow-sm">
+
+        <div class="flex flex-col gap-2">
+            <div class="flex items-center gap-2 text-brand-lavender font-bold text-xs uppercase tracking-widest">
+                <span class="material-symbols-outlined text-[18px]">grid_view</span>
+                <span>مركز البيانات</span>
             </div>
-            <div class="flex gap-3">
-                <button class="px-4 py-2 rounded-full border border-outline text-on-surface font-label-md text-label-md hover:bg-surface-variant transition-colors flex items-center gap-2">
-                    <span class="material-symbols-outlined text-[18px]">calendar_today</span>
-                    Last 30 Days
-                </button>
-                <button href="data:text/csv;charset=utf-8,Name,Age,Department%0AJohn,28,Engineering%0AJane,34,Marketing"
-                        download="data.csv"
-                        class="px-4 py-2 rounded-full bg-primary text-on-primary font-label-md text-label-md hover:opacity-90 transition-opacity flex items-center gap-2">
-                    <span class="material-symbols-outlined text-[18px]">download</span>
-                    Export
-                </button>
-            </div>
+            <h1 class="font-serif-ar text-3xl md:text-4xl text-stone-900 font-bold leading-tight mt-1">
+                نظرة عامة على المتجر
+            </h1>
+            <p class="text-sm text-stone-600 max-w-2xl font-medium mt-1">
+                مرحباً بك مجدداً. إليك ملخص لأهم الأنشطة والعمليات التي تحدث اليوم في متجرك العضوي.
+            </p>
         </div>
-        <!-- Stats Grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
-            <!-- Stat Card 1 -->
-            <div class="bg-surface rounded-xl p-6 ambient-shadow flex flex-col gap-4 border border-surface-variant/50">
-                <div class="flex justify-between items-start">
-                    <div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center text-primary">
-                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
-                    </div>
-                    <span class="text-primary font-label-md text-label-md flex items-center gap-1">
-                        <span class="material-symbols-outlined text-[16px]">arrow_upward</span> 100%
-                    </span>
-                </div>
-                <div>
-                    <p class="font-label-sm text-label-sm text-secondary uppercase tracking-wider mb-1">Total Users</p>
-                    <h3 class="font-headline-md text-headline-sm text-on-surface">2</h3>
-                </div>
-            </div>
-            <!-- Stat Card 2 -->
-            <div class="bg-surface rounded-xl p-6 ambient-shadow flex flex-col gap-4 border border-surface-variant/50">
-                <div class="flex justify-between items-start">
-                    <div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center text-primary">
-                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
-                    </div>
-                    <span class="text-secondary font-label-md text-label-md flex items-center gap-1">
-                        <span class="material-symbols-outlined text-[16px]">horizontal_rule</span> 0%
-                    </span>
-                </div>
-                <div>
-                    <p class="font-label-sm text-label-sm text-secondary uppercase tracking-wider mb-1">Total Products</p>
-                    <h3 class="font-headline-md text-headline-sm text-on-surface">15</h3>
-                </div>
-            </div>
-            <!-- Stat Card 3 -->
-            <div class="bg-surface rounded-xl p-6 ambient-shadow flex flex-col gap-4 border border-surface-variant/50">
-                <div class="flex justify-between items-start">
-                    <div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center text-primary">
-                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">category</span>
-                    </div>
-                </div>
-                <div>
-                    <p class="font-label-sm text-label-sm text-secondary uppercase tracking-wider mb-1">Total Categories</p>
-                    <h3 class="font-headline-md text-headline-sm text-on-surface">8</h3>
-                </div>
-            </div>
-            <!-- Stat Card 4 -->
-            <div class="bg-surface rounded-xl p-6 ambient-shadow flex flex-col gap-4 border border-surface-variant/50">
-                <div class="flex justify-between items-start">
-                    <div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center text-primary">
-                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shopping_bag</span>
-                    </div>
-                    <span class="text-primary font-label-md text-label-md flex items-center gap-1">
-                        <span class="material-symbols-outlined text-[16px]">arrow_upward</span> 8%
-                    </span>
-                </div>
-                <div>
-                    <p class="font-label-sm text-label-sm text-secondary uppercase tracking-wider mb-1">Total Orders</p>
-                    <h3 class="font-headline-md text-headline-sm text-on-surface">5</h3>
-                </div>
-            </div>
-        </div>
-        <!-- Charts Section -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
-            <!-- Line Chart -->
-           
-            <!-- Bar Chart -->
-          
-        </div>
-        <!-- Recent Orders Table -->
-        <div class="bg-surface rounded-xl ambient-shadow border border-surface-variant/50 overflow-hidden">
-            <div class="p-6 border-b border-surface-variant flex justify-between items-center">
-                <h3 class="font-headline-sm text-[20px] text-on-surface">Recent Orders</h3>
-                <button asp-controller="Orders" asp-action="index" class="text-primary font-label-md text-label-md hover:underline">View All</button>
-            </div>
-            <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
-                    <thead>
-                        <tr class="bg-surface-container-low border-b border-surface-variant">
-                            <th class="py-4 px-6 font-label-sm text-label-sm text-secondary uppercase tracking-wider">Order ID</th>
-                            <th class="py-4 px-6 font-label-sm text-label-sm text-secondary uppercase tracking-wider">User Name</th>
-                            <th class="py-4 px-6 font-label-sm text-label-sm text-secondary uppercase tracking-wider">Price</th>
-                            <th class="py-4 px-6 font-label-sm text-label-sm text-secondary uppercase tracking-wider">Status</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-surface-variant">
-                        <tr class="hover:bg-surface-variant/30 transition-colors">
-                            <td class="py-4 px-6 font-label-md text-label-md text-on-surface">#1</td>
-                            <td class="py-4 px-6 text-on-surface">Mahmoud</td>
-                            <td class="py-4 px-6 text-on-surface font-medium">124.00</td>
-                            <td class="py-4 px-6">
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-container/20 text-primary">Completed</span>
-                            </td>
-                        </tr>
-                        <tr class="hover:bg-surface-variant/30 transition-colors">
-                            <td class="py-4 px-6 font-label-md text-label-md text-on-surface">#2</td>
-                            <td class="py-4 px-6 text-on-surface">Ali</td>
-                            <td class="py-4 px-6 text-on-surface font-medium">89.50</td>
-                            <td class="py-4 px-6">
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-container/20 text-primary">Completed</span>
-                            </td>
-                        </tr>
-                        <tr class="hover:bg-surface-variant/30 transition-colors">
-                            <td class="py-4 px-6 font-label-md text-label-md text-on-surface">#3</td>
-                            <td class="py-4 px-6 text-on-surface">Mahmoud</td>
-                            <td class="py-4 px-6 text-on-surface font-medium">210.00</td>
-                            <td class="py-4 px-6">
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary-container text-secondary">Processing</span>
-                            </td>
-                        </tr>
-                        <tr class="hover:bg-surface-variant/30 transition-colors">
-                            <td class="py-4 px-6 font-label-md text-label-md text-on-surface">#5</td>
-                            <td class="py-4 px-6 text-on-surface">Ali</td>
-                            <td class="py-4 px-6 text-on-surface font-medium">45.00</td>
-                            <td class="py-4 px-6">
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-error-container text-on-error-container">Pending</span>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+
+        <div class="flex items-center gap-3">
+            <button class="flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-stone-200 text-stone-600 font-bold text-sm hover:bg-stone-50 hover:text-brand-sage transition-colors shadow-sm bg-white active:scale-95">
+                <span class="material-symbols-outlined text-[18px]">calendar_today</span>
+                <span>آخر 30 يوم</span>
+            </button>
+            <a href="#"
+               class="flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-brand-sage text-white font-bold text-sm hover:bg-brand-darkSage transition-all active:scale-95 shadow-md">
+                <span class="material-symbols-outlined text-[18px]">download</span>
+                <span>تصدير البيانات</span>
+            </a>
         </div>
     </div>
-</main>
 
+    <!-- =====================================
+         STATS GRID (Dynamic from ViewBag)
+    ====================================== -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- Stat Card 1: Revenue (الإيرادات) -->
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-stone-100 flex flex-col gap-4 luxury-card-hover group">
+            <div class="flex justify-between items-start">
+                <div class="w-12 h-12 rounded-2xl bg-brand-paleSage text-brand-sage flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined text-[24px]">payments</span>
+                </div>
+            </div>
+            <div class="flex flex-col mt-2">
+                <p class="text-xs text-stone-500 font-bold mb-1">إجمالي الإيرادات</p>
+                <div class="flex items-baseline gap-1">
+                    <h3 class="font-serif-ar text-3xl text-stone-900 font-bold">@ViewBag.TotalRevenue.ToString("0.00")</h3>
+                    <span class="text-sm font-bold text-brand-sage">د.أ</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stat Card 2: Orders (الطلبات) -->
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-stone-100 flex flex-col gap-4 luxury-card-hover group">
+            <div class="flex justify-between items-start">
+                <div class="w-12 h-12 rounded-2xl bg-brand-sage text-white flex items-center justify-center group-hover:scale-110 transition-transform shadow-md">
+                    <span class="material-symbols-outlined text-[24px]">shopping_bag</span>
+                </div>
+            </div>
+            <div class="flex flex-col mt-2">
+                <p class="text-xs text-stone-500 font-bold mb-1">إجمالي الطلبيات</p>
+                <h3 class="font-serif-ar text-3xl text-stone-900 font-bold">@ViewBag.TotalOrders</h3>
+            </div>
+        </div>
+
+        <!-- Stat Card 3: Products (المنتجات) -->
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-stone-100 flex flex-col gap-4 luxury-card-hover group">
+            <div class="flex justify-between items-start">
+                <div class="w-12 h-12 rounded-2xl bg-stone-100 text-stone-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined text-[24px]">spa</span>
+                </div>
+            </div>
+            <div class="flex flex-col mt-2">
+                <p class="text-xs text-stone-500 font-bold mb-1">المنتجات المعروضة</p>
+                <h3 class="font-serif-ar text-3xl text-stone-900 font-bold">@ViewBag.TotalProducts</h3>
+            </div>
+        </div>
+
+        <!-- Stat Card 4: Users (العملاء) -->
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-stone-100 flex flex-col gap-4 luxury-card-hover group">
+            <div class="flex justify-between items-start">
+                <div class="w-12 h-12 rounded-2xl bg-brand-softLavender text-brand-darkLavender flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined text-[24px]">group</span>
+                </div>
+            </div>
+            <div class="flex flex-col mt-2">
+                <p class="text-xs text-stone-500 font-bold mb-1">إجمالي العملاء</p>
+                <h3 class="font-serif-ar text-3xl text-stone-900 font-bold">@ViewBag.TotalUsers</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- =====================================
+         RECENT ORDERS TABLE (Dynamic from Model)
+    ====================================== -->
+    <div class="bg-white rounded-[2rem] shadow-sm border border-stone-100 overflow-hidden">
+
+        <!-- Table Header -->
+        <div class="p-6 border-b border-stone-100 flex justify-between items-center bg-stone-50/50">
+            <h3 class="font-serif-ar text-2xl text-stone-900 font-bold flex items-center gap-2">
+                <span class="material-symbols-outlined text-brand-sage text-[26px]">receipt_long</span>
+                أحدث الطلبيات
+            </h3>
+            <a asp-controller="Orders" asp-action="Index" class="text-sm font-bold text-brand-sage hover:text-brand-darkSage hover:underline transition-colors flex items-center gap-1">
+                عرض الكل <span class="material-symbols-outlined text-[16px] rotate-180">arrow_forward</span>
+            </a>
+        </div>
+
+        <!-- Table Data -->
+        <div class="overflow-x-auto">
+            <table class="w-full text-right border-collapse">
+                <thead>
+                    <tr class="bg-stone-50 border-b border-stone-100">
+                        <th class="py-4 px-6 text-xs text-stone-500 font-bold uppercase tracking-widest whitespace-nowrap">رقم الطلب</th>
+                        <th class="py-4 px-6 text-xs text-stone-500 font-bold uppercase tracking-widest whitespace-nowrap">اسم العميل</th>
+                        <th class="py-4 px-6 text-xs text-stone-500 font-bold uppercase tracking-widest whitespace-nowrap">منطقة الشحن</th>
+                        <th class="py-4 px-6 text-xs text-stone-500 font-bold uppercase tracking-widest whitespace-nowrap">القيمة الإجمالية</th>
+                        <th class="py-4 px-6 text-xs text-stone-500 font-bold uppercase tracking-widest whitespace-nowrap text-center">حالة التجهيز</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-stone-100 text-sm">
+
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var order in Model)
+                        {
+                            // تجهيز ألوان وأيقونات الحالة
+                            string stateColor = order.State switch
+                            {
+                                "Completed" => "bg-brand-paleSage text-brand-sage border-brand-sage/20",
+                                "Processing" => "bg-amber-50 text-amber-700 border-amber-200",
+                                "Cancelled" => "bg-rose-50 text-rose-700 border-rose-200",
+                                _ => "bg-stone-100 text-stone-600 border-stone-200"
+                            };
+
+                            string stateText = order.State switch
+                            {
+                                "Completed" => "مكتمل",
+                                "Processing" => "قيد التجهيز",
+                                "Cancelled" => "ملغى",
+                                _ => "قيد الانتظار"
+                            };
+
+                            string stateIcon = order.State switch
+                            {
+                                "Completed" => "check_circle",
+                                "Processing" => "sync",
+                                "Cancelled" => "cancel",
+                                _ => "hourglass_empty"
+                            };
+
+                            <!-- صف الطلب (يمكن الضغط عليه للذهاب للتفاصيل) -->
+                            <tr class="hover:bg-stone-50/80 transition-colors group cursor-pointer" onclick="window.location.href='/Orders/Details/@order.Id'">
+                                <td class="py-4 px-6 font-mono font-bold text-brand-sage whitespace-nowrap" dir="ltr">@order.Id.ToString("D3")</td>
+
+                                <td class="py-4 px-6 text-stone-800 font-bold whitespace-nowrap">
+                                    @(order.User?.Name ?? order.User?.UserName ?? "عميل غير محدد")
+                                </td>
+
+                                <td class="py-4 px-6 text-stone-600 font-medium whitespace-nowrap">
+                                    <div class="flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-[16px] text-stone-400">location_on</span>
+                                        @(order.Delivery?.Name ?? "المنطقة غير محددة")
+                                    </div>
+                                </td>
+
+                                <td class="py-4 px-6 text-stone-900 font-bold text-base whitespace-nowrap">
+                                    @order.TotalAmount.ToString("0.00") <span class="text-xs text-stone-500 font-sans">د.أ</span>
+                                </td>
+
+                                <td class="py-4 px-6 text-center whitespace-nowrap">
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-[11px] font-bold border shadow-sm @stateColor">
+                                        <span class="material-symbols-outlined text-[14px]">@stateIcon</span>
+                                        @stateText
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="py-12 text-center">
+                                <div class="flex flex-col items-center justify-center">
+                                    <span class="material-symbols-outlined text-stone-300 text-[48px] mb-3">receipt_long</span>
+                                    <p class="text-lg font-bold text-stone-900 mb-1">لا توجد طلبات بعد</p>
+                                    <p class="text-sm font-medium text-stone-500">لم يتم تسجيل أي طلبات في المتجر حتى الآن.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

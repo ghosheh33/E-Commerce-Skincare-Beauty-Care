@@ -50,10 +50,11 @@ namespace E_Commerce_Skincare_Beauty_Care.Controllers
                 .OrderByDescending(t => t.CreatedAt)
                 .Take(2)
                 .ToListAsync();
-
-
+            var id=_context.SiteSettings.FirstOrDefault()?.MianProduct;
+            var product = await _context.Products.Include(p => p.Images).FirstOrDefaultAsync(p => p.Id == id);
+            
             var viewModel = new HomeViewModel
-            {
+            {   product = product,
                 FeaturedProducts = featuredProducts,
                 Categories = categories,
                 Testimonials = testimonials
@@ -75,6 +76,18 @@ namespace E_Commerce_Skincare_Beauty_Care.Controllers
 
 
         public IActionResult Privacy()
+        {
+            return View();
+        }
+        public IActionResult TermsAndConditions()
+        {
+            return View();
+        }
+        public IActionResult ShippingPolicy()
+        {
+            return View();
+        }
+        public IActionResult ReturnPolicy()
         {
             return View();
         }

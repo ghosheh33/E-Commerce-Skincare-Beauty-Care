@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace E_Commerce_Skincare_Beauty_Care.Controllers
 {
-    [Authorize] // حماية الكنترولر كاملاً لضمان عدم دخوله إلا بعد تسجيل الدخول
+    [Authorize]
     public class MyReviewsController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -28,6 +28,9 @@ namespace E_Commerce_Skincare_Beauty_Care.Controllers
             var user = await _userManager.GetUserAsync(User);
             if (user == null) return Challenge();
 
+            ViewBag.UserName = user?.Name ?? "مستخدم";
+            ViewBag.UserEmail = user?.Email ?? "";
+
             ViewData["Products"] = await _context.Orders
                 .Where(o => o.UserId == user.Id)
                 .SelectMany(o => o.OrderItems)
@@ -37,7 +40,7 @@ namespace E_Commerce_Skincare_Beauty_Care.Controllers
 
             var userReviews = await _context.Reviews
                 .Include(r => r.Product)
-                    .ThenInclude(p => p.Images) // جلب الصور المرتبطة بالمنتج
+                    .ThenInclude(p => p.Images)
                 .Where(r => r.UserId == user.Id)
                 .OrderByDescending(r => r.CreatedAt)
                 .ToListAsync();
@@ -68,7 +71,7 @@ namespace E_Commerce_Skincare_Beauty_Care.Controllers
                 _context.Reviews.Add(review);
                 await _context.SaveChangesAsync();
 
-                TempData["SuccessMessage"] = "Thank you! Your review has been submitted for approval.";
+                TempData["Success"] = "Thank you! Your review has been submitted for approval.";
             }
 
             return RedirectToAction(nameof(Index));

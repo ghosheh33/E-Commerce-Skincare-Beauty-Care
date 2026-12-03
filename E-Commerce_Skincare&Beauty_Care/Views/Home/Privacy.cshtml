@@ -1,6 +1,147 @@
-﻿@{
-    ViewData["Title"] = "Privacy Policy";
+﻿@inject ISiteSettingsService SettingsService
+@{
+    var settings = await SettingsService.GetSettingsAsync();
+    ViewData["Title"] = "سياسة الخصوصية";
 }
-<h1>@ViewData["Title"]</h1>
+@if (string.IsNullOrEmpty(settings.PrivacyPolicy))
+{
+    <div class="bg-brand-cream/30 min-h-screen pt-24 md:pt-32 pb-24" dir="rtl">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
 
-<p>Use this page to detail your site's privacy policy.</p>
+        <!-- =====================================
+             PAGE HEADER
+        ====================================== -->
+        <div class="text-center mb-12">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-paleSage text-brand-sage mb-6 shadow-sm border border-brand-sage/20">
+                <span class="material-symbols-outlined text-[32px]">shield_person</span>
+            </div>
+            <h1 class="font-serif-ar text-3xl md:text-5xl text-stone-900 font-bold mb-4">
+                سياسة الخصوصية
+            </h1>
+            <p class="text-stone-500 text-sm md:text-base max-w-2xl mx-auto leading-relaxed font-medium">
+                    في "@settings.SiteName"، نولي أهمية قصوى لحماية بياناتكِ الشخصية واحترام خصوصيتكِ. تشرح هذه السياسة كيف نقوم بجمع، استخدام، وحماية معلوماتكِ عند زيارة متجرنا.
+            </p>
+        </div>
+
+        <!-- =====================================
+             CONTENT CARD
+        ====================================== -->
+        <div class="bg-white rounded-[2rem] md:rounded-[3rem] p-6 md:p-12 lg:p-16 shadow-[0_10px_40px_-10px_rgba(59,89,61,0.08)] border border-stone-100 relative overflow-hidden">
+
+            <!-- Decorative Elements -->
+            <div class="absolute top-0 right-0 w-64 h-64 bg-brand-lavender/5 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
+            <div class="absolute bottom-0 left-0 w-64 h-64 bg-brand-paleSage/30 rounded-full blur-3xl -ml-20 -mb-20 pointer-events-none"></div>
+
+            <div class="relative z-10 space-y-10 text-stone-700">
+
+                <!-- Section 1 -->
+                <section>
+                    <h2 class="flex items-center gap-2 font-serif-ar text-xl md:text-2xl font-bold text-stone-900 mb-4 pb-2 border-b border-stone-100">
+                        <span class="material-symbols-outlined text-brand-sage">data_exploration</span>
+                        1. المعلومات التي نجمعها
+                    </h2>
+                    <p class="text-sm leading-relaxed mb-3 font-medium text-stone-600">
+                        عندما تقومين بإنشاء حساب، أو إجراء عملية شراء، أو التسجيل في نشرتنا البريدية، فإننا نقوم بجمع معلوماتكِ الأساسية لضمان تقديم خدمة تليق بكِ، وتشمل:
+                    </p>
+                    <ul class="list-disc list-inside text-sm leading-relaxed space-y-2 text-stone-600 font-medium mr-2">
+                        <li><strong class="text-stone-800">المعلومات الشخصية:</strong> الاسم، البريد الإلكتروني، ورقم الهاتف.</li>
+                        <li><strong class="text-stone-800">معلومات التوصيل:</strong> العنوان التفصيلي، المدينة، والرمز البريدي.</li>
+                    </ul>
+                </section>
+
+                <!-- Section 2 -->
+                <section>
+                    <h2 class="flex items-center gap-2 font-serif-ar text-xl md:text-2xl font-bold text-stone-900 mb-4 pb-2 border-b border-stone-100">
+                        <span class="material-symbols-outlined text-brand-sage">settings_heart</span>
+                        2. كيف نستخدم معلوماتكِ؟
+                    </h2>
+                    <p class="text-sm leading-relaxed mb-3 font-medium text-stone-600">
+                        الهدف الأساسي من جمع البيانات هو جعل تجربتكِ في "@settings.SiteName.Split(' ')[0]" أكثر سلاسة وراحة. نحن نستخدم هذه البيانات في:
+                    </p>
+                    <ul class="list-disc list-inside text-sm leading-relaxed space-y-2 text-stone-600 font-medium mr-2">
+                        <li>معالجة طلباتكِ وإيصال مستحضرات العناية إلى باب منزلكِ.</li>
+                        <li>إرسال إشعارات حول حالة الطلب وتحديثات الشحن.</li>
+                        <li>التواصل معكِ للرد على استفساراتكِ أو معالجة أي مشكلة قد تواجهينها.</li>
+                        <li>إرسال العروض الحصرية والنصائح الجمالية (فقط إذا اشتركتِ في النشرة البريدية).</li>
+                    </ul>
+                </section>
+
+                <!-- Section 3 -->
+                <section>
+                    <h2 class="flex items-center gap-2 font-serif-ar text-xl md:text-2xl font-bold text-stone-900 mb-4 pb-2 border-b border-stone-100">
+                        <span class="material-symbols-outlined text-brand-sage">lock</span>
+                        3. حماية بياناتكِ
+                    </h2>
+                    <p class="text-sm leading-relaxed font-medium text-stone-600">
+                        نحن نتخذ كافة التدابير الأمنية والتقنية لحماية بياناتكِ الشخصية من الوصول غير المصرح به، أو التعديل، أو الإفصاح. متجرنا مزود بشهادة أمان (SSL) لتشفير كافة البيانات الحساسة (مثل كلمات المرور)، ولا نقوم بتخزين أي بيانات لبطاقات الائتمان على خوادمنا بل تتم معالجتها عبر بوابات دفع آمنة ومعتمدة.
+                    </p>
+                </section>
+
+                <!-- Section 4 -->
+                <section>
+                    <h2 class="flex items-center gap-2 font-serif-ar text-xl md:text-2xl font-bold text-stone-900 mb-4 pb-2 border-b border-stone-100">
+                        <span class="material-symbols-outlined text-brand-sage">share</span>
+                        4. مشاركة المعلومات مع أطراف ثالثة
+                    </h2>
+                    <p class="text-sm leading-relaxed font-medium text-stone-600">
+                        خصوصيتكِ أمانة. نحن <strong class="text-rose-600">لا نقوم ببيع، أو تأجير، أو المتاجرة</strong> ببياناتكِ الشخصية لأي جهة خارجية. نقتصر في مشاركة بعض المعلومات الأساسية فقط مع الشركاء الموثوقين الذين يساعدوننا في تشغيل المتجر، مثل:
+                        <span class="bg-stone-100 px-2 py-0.5 rounded text-stone-800">شركات الشحن والتوصيل</span> لمعرفة عنوانكِ، و<span class="bg-stone-100 px-2 py-0.5 rounded text-stone-800">بوابات الدفع الإلكتروني</span> لإتمام عمليات الشراء بأمان.
+                    </p>
+                </section>
+
+                <!-- Section 5 
+                <section>
+                    <h2 class="flex items-center gap-2 font-serif-ar text-xl md:text-2xl font-bold text-stone-900 mb-4 pb-2 border-b border-stone-100">
+                        <span class="material-symbols-outlined text-brand-sage">cookie</span>
+                        5. ملفات تعريف الارتباط (Cookies)
+                    </h2>
+                    <p class="text-sm leading-relaxed font-medium text-stone-600">
+                        يستخدم متجرنا ملفات تعريف الارتباط لتحسين تجربة تصفحكِ، وحفظ سلة المشتريات الخاصة بكِ، وفهم كيفية تفاعلكِ مع صفحاتنا لتقديم محتوى يتناسب مع اهتماماتكِ. يمكنكِ تعطيل هذه الملفات من إعدادات المتصفح الخاص بكِ، ولكن قد يؤثر ذلك على عمل بعض ميزات المتجر.
+                    </p>
+                </section>-->
+
+                <!-- Section 6 -->
+                <section>
+                    <h2 class="flex items-center gap-2 font-serif-ar text-xl md:text-2xl font-bold text-stone-900 mb-4 pb-2 border-b border-stone-100">
+                        <span class="material-symbols-outlined text-brand-sage">gavel</span>
+                        6. حقوقكِ القانونية
+                    </h2>
+                    <p class="text-sm leading-relaxed font-medium text-stone-600">
+                        يحق لكِ في أي وقت الوصول إلى بياناتكِ الشخصية، تعديلها من خلال صفحة "ملفي الشخصي"، أو طلب حذف حسابكِ وبياناتكِ نهائياً من أنظمتنا عبر التواصل مع فريق الدعم الفني الخاص بنا.
+                    </p>
+                </section>
+
+                <!-- Contact Section -->
+                <section class="bg-brand-cream/40 rounded-2xl p-6 md:p-8 border border-brand-warmLinen mt-8 text-center sm:text-right">
+                    <h3 class="font-serif-ar text-lg font-bold text-stone-900 mb-2">هل لديكِ أي استفسارات حول الخصوصية؟</h3>
+                    <p class="text-sm text-stone-600 font-medium mb-4">
+                        نحن هنا دائماً لضمان راحتكِ واطمئنانكِ. لا تترددي في التواصل معنا.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-start">
+                        <a href="mailto:@settings.SupportEmail" class="inline-flex items-center justify-center gap-2 bg-white border border-stone-200 text-stone-700 px-6 py-3 rounded-xl text-sm font-bold hover:border-brand-sage hover:text-brand-sage transition-colors shadow-sm">
+                            <span class="material-symbols-outlined text-[18px]">mail</span>
+                            @settings.SupportEmail
+                        </a>
+                        <a href="https://wa.me/@settings.SupportPhone" target="_blank" class="inline-flex items-center justify-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-700 px-6 py-3 rounded-xl text-sm font-bold hover:bg-emerald-100 transition-colors shadow-sm">
+                            <span class="material-symbols-outlined text-[18px]">chat</span>
+                            تواصل عبر واتساب
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+
+        <div class="text-center mt-8">
+            <p class="text-xs text-stone-400 font-medium">آخر تحديث: @DateTime.Now.ToString("dd MMMM yyyy")</p>
+        </div>
+
+    </div>
+    </div>
+}
+else
+{
+    <pre class="m-10 p-4 bg-gray-50 rounded-lg text-sm font-mono whitespace-pre-wrap break-words shadow-sm border border-gray-200">
+        @settings.PrivacyPolicy
+    </pre>
+}

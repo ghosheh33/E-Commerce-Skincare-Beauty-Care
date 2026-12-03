@@ -89,16 +89,28 @@ namespace E_Commerce_Skincare_Beauty_Care.Models
 
             if (ModelState.IsValid)
             {
+                // 1. محاولة تسجيل الدخول أولاً للتحقق من الإيميل وكلمة المرور
                 var result = await _signInManager.PasswordSignInAsync(Input.Email, Input.Password, Input.RememberMe, lockoutOnFailure: false);
+
                 if (result.Succeeded)
                 {
+                    // 2. جلب المستخدم بعد نجاح كلمة المرور لنفحص الحقل is_active
+                    var user = await _userManager.FindByEmailAsync(Input.Email);
+                    if (user != null && !user.IsActive)
+                    {
+                        // إذا كان الحساب معطلاً، نقوم بتسجيل خروجه فوراً ونمنعه من الدخول
+                        await _signInManager.SignOutAsync();
+
+                        _logger.LogWarning("Deactivated user attempted to log in.");
+                        ModelState.AddModelError(string.Empty, "حسابك معطل، يرجى التواصل مع الإدارة.");
+                        return Page();
+                    }
+
                     _logger.LogInformation("User logged in.");
 
-                    // 1. معرفة المستخدم الحالي
-                    var user = await _userManager.FindByEmailAsync(Input.Email);
                     if (user != null)
                     {
-                        // 2. نقل السلة من الـ Session إلى جدول Order بالداتابيس
+                        // نقل السلة من الـ Session إلى جدول Order بالداتابيس
                         await MigrateSessionCartToDatabaseAsync(user.Id);
                     }
 
@@ -122,7 +134,6 @@ namespace E_Commerce_Skincare_Beauty_Care.Models
 
             return Page();
         }
-
         private async Task MigrateSessionCartToDatabaseAsync(string userId)
         {
             // 1. استخدام نفس الـ Key المعتمد في CartController ("UserCart")

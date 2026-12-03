@@ -1,0 +1,87 @@
+﻿@model E_Commerce_Skincare_Beauty_Care.Models.Notification
+
+@{
+    ViewData["Title"] = "إرسال إشعار جديد - شذى للمنتجات الطبيعية";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="flex flex-col gap-8 pb-12 max-w-4xl mx-auto w-full text-right" dir="rtl">
+
+    <!-- =====================================
+         ترويسة الصفحة
+    ====================================== -->
+    <div class="flex flex-col gap-2 bg-brand-cream/30 p-8 rounded-[2rem] border border-brand-warmLinen shadow-sm mb-2">
+        <div class="flex items-center gap-2 text-brand-lavender font-bold text-xs uppercase tracking-widest">
+            <span class="material-symbols-outlined text-[18px]">send</span>
+            <span>التنبيهات والمتابعة</span>
+        </div>
+        <h1 class="font-serif-ar text-3xl md:text-4xl text-stone-900 font-bold mt-1">إرسال إشعار جديد</h1>
+        <p class="text-sm text-stone-600 max-w-2xl font-medium mt-1">
+            قومي بكتابة رسالة أو تنبيه مخصص لإرساله إلى مستخدم محدد داخل النظام.
+        </p>
+    </div>
+
+    <!-- =====================================
+         نموذج الإضافة (Create Form)
+    ====================================== -->
+    <div class="bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-stone-100 relative overflow-hidden">
+
+        <!-- خلفية زخرفية -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-brand-paleSage/30 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
+
+        <form asp-action="Create" method="post" class="relative z-10 space-y-6">
+
+            <!-- ملخص الأخطاء إن وجدت -->
+            <div asp-validation-summary="ModelOnly" class="text-rose-700 text-sm font-bold mb-6 p-4 bg-rose-50 border border-rose-200 rounded-xl hidden empty:hidden"></div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <!-- اختيار المستخدم (العميل المستهدف) -->
+                <div class="flex flex-col gap-2 md:col-span-2">
+                    <label asp-for="UserId" class="text-xs text-brand-sage uppercase tracking-widest font-bold">المستخدم المستهدف (المستلم)</label>
+                    <div class="relative">
+                        <select asp-for="UserId" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-900 text-sm focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all appearance-none cursor-pointer" asp-items="ViewBag.UserId">
+                            <option value="">-- اختيار مستخدم --</option>
+                        </select>
+                        <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none text-[20px]">expand_more</span>
+                    </div>
+                    <span asp-validation-for="UserId" class="text-rose-500 text-xs font-bold mt-1"></span>
+                </div>
+
+                <!-- عنوان الإشعار -->
+                <div class="flex flex-col gap-2 md:col-span-2">
+                    <label asp-for="Title" class="text-xs text-brand-sage uppercase tracking-widest font-bold">عنوان التنبيه</label>
+                    <input asp-for="Title" placeholder="مثال: تحديث بخصوص طلبك الأخير" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-900 text-sm focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all" />
+                    <span asp-validation-for="Title" class="text-rose-500 text-xs font-bold mt-1"></span>
+                </div>
+
+                <!-- نص الإشعار -->
+                <div class="flex flex-col gap-2 md:col-span-2">
+                    <label asp-for="Message" class="text-xs text-brand-sage uppercase tracking-widest font-bold">نص الرسالة (المحتوى)</label>
+                    <textarea asp-for="Message" rows="4" placeholder="اكتبي تفاصيل الرسالة الموجهة للعميل هنا..." class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-900 text-sm focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all resize-none"></textarea>
+                    <span asp-validation-for="Message" class="text-rose-500 text-xs font-bold mt-1"></span>
+                </div>
+
+               
+            </div>
+
+            <!-- أزرار الإجراءات -->
+            <div class="flex flex-col-reverse sm:flex-row items-center justify-end gap-3 pt-6 border-t border-stone-100 mt-8">
+                <a asp-action="Index" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-full text-sm font-bold text-stone-600 border border-stone-200 bg-white hover:bg-stone-50 transition-colors shadow-sm">
+                    إلغاء والعودة
+                </a>
+                <button type="submit" class="w-full sm:w-auto bg-brand-sage text-white text-sm font-bold px-10 py-3.5 rounded-full hover:bg-brand-darkSage shadow-md transition-all active:scale-95 flex items-center justify-center gap-2">
+                    <span class="material-symbols-outlined text-[18px]">send</span>
+                    <span>إرسال الإشعار</span>
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

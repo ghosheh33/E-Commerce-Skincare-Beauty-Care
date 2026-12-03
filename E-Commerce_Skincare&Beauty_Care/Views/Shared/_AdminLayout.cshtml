@@ -1,226 +1,324 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+﻿@inject ISiteSettingsService SettingsService
+@{
+    var settings = await SettingsService.GetSettingsAsync();
+}
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
 <head>
-    <meta charset="utf-8"/>
-    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-    <title>@ViewData["Title"] - Lumina Skin</title>
-    
-    <!-- Scripts & Fonts -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>@ViewData["Title"] - شذى للعناية العضوية | الإدارة</title>
+    @if (!string.IsNullOrEmpty(settings?.Favicon))
+    {
+        <link rel="icon" href="@settings.Favicon" type="image/x-icon" />
+    }
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-    <link href="https://fonts.googleapis.com" rel="preconnect"/>
-    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet"/>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-    
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet"><!--Alert-->
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
 
-    <!-- Tailwind Config -->
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- SweetAlert2 -->
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
+
+    <!-- Tailwind Config for Shatha Admin -->
     <script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
+        tailwind.config = { 
+            darkMode: "class", 
             theme: {
-                extend: {
+               
+                extend: { 
                     "colors": {
-                        "primary-fixed-dim": "#bbcbb8",
-                        "background": "#fcf9f8",
-                        "primary-fixed": "#d7e7d3",
-                        "on-surface": "#1c1b1b",
-                        "surface-container-lowest": "#ffffff",
-                        "tertiary": "#5e5c57",
-                        "secondary-fixed-dim": "#c8c6c3",
-                        "tertiary-fixed-dim": "#c9c6c0",
-                        "outline": "#747872",
-                        "primary": "#516050",
-                        "on-primary-container": "#f7fff2",
-                        "on-tertiary-fixed": "#1c1c18",
-                        "surface-container-highest": "#e5e2e1",
-                        "surface-container-high": "#eae7e7",
-                        "on-secondary-fixed-variant": "#474744",
-                        "surface-variant": "#e5e2e1",
-                        "tertiary-container": "#76746f",
-                        "on-tertiary-fixed-variant": "#484742",
-                        "surface-bright": "#fcf9f8",
-                        "surface-dim": "#dcd9d9",
-                        "on-tertiary": "#ffffff",
-                        "inverse-primary": "#bbcbb8",
-                        "outline-variant": "#c4c8c0",
-                        "on-primary": "#ffffff",
-                        "on-secondary": "#ffffff",
-                        "on-error-container": "#93000a",
-                        "on-background": "#1c1b1b",
-                        "surface-tint": "#546253",
-                        "secondary": "#5e5e5c",
-                        "on-secondary-fixed": "#1b1c1a",
-                        "on-secondary-container": "#636360",
-                        "on-error": "#ffffff",
-                        "error": "#ba1a1a",
-                        "on-primary-fixed": "#121f12",
-                        "on-tertiary-container": "#fffbff",
-                        "surface-container": "#f0eded",
-                        "inverse-on-surface": "#f3f0ef",
-                        "on-primary-fixed-variant": "#3c4a3c",
-                        "secondary-container": "#e1dfdc",
-                        "surface": "#fcf9f8",
-                        "on-surface-variant": "#444842",
-                        "surface-container-low": "#f6f3f2",
-                        "inverse-surface": "#313030",
-                        "secondary-fixed": "#e4e2de",
-                        "primary-container": "#6a7868",
-                        "tertiary-fixed": "#e6e2dc",
-                        "error-container": "#ffdad6"
-                    },
-                    "borderRadius": {
-                        "DEFAULT": "0.25rem",
-                        "lg": "0.5rem",
-                        "xl": "0.75rem",
-                        "full": "9999px"
-                    },
-                    "spacing": {
-                        "container-max-width": "1280px",
-                        "gutter": "24px",
-                        "unit": "8px",
-                        "margin-desktop": "64px",
-                        "margin-mobile": "20px",
-                        "section-gap": "120px"
-                    },
-                    "fontFamily": {
-                        "body-lg": ["Inter"],
-                        "headline-md": ["Playfair Display"],
-                        "display-lg-mobile": ["Playfair Display"],
-                        "display-lg": ["Playfair Display"],
-                        "body-md": ["Inter"],
-                        "label-sm": ["Inter"],
-                        "headline-sm": ["Playfair Display"],
-                        "label-md": ["Inter"]
+                        "brand": {
+                            "sage": "#8A9A86",
+                            "darkSage": "#6B7A67"
+                        },
+                        "surface-container-highest": "#e4e2df", "secondary-fixed": "#eddcff", "secondary-fixed-dim": "#d4bdee", 
+                        "inverse-surface": "#30312f", "secondary": "#695681", "primary-fixed-dim": "#afcfad", 
+                        "outline-variant": "#c3c8bf", "surface-container-high": "#eae8e5", "secondary-container": "#e5ceff", 
+                        "on-primary": "#ffffff", "on-tertiary-fixed-variant": "#523d6c", "on-error": "#ffffff", 
+                        "primary-container": "#4d6a4e", "surface": "#fbf9f6", "on-tertiary-fixed": "#25103e", 
+                        "background": "#fbf9f6", "on-secondary-container": "#685580", "surface-container-lowest": "#ffffff", 
+                        "surface-tint": "#48654a", "on-surface": "#1b1c1a", "error": "#ba1a1a", "inverse-primary": "#afcfad", 
+                        "primary-fixed": "#caebc8", "outline": "#737971", "on-primary-fixed": "#05210b", 
+                        "tertiary-fixed": "#eedbff", "on-tertiary-container": "#ecd8ff", "on-primary-container": "#c8e9c5", 
+                        "error-container": "#ffdad6", "tertiary": "#574171", "inverse-on-surface": "#f2f0ed", 
+                        "on-tertiary": "#ffffff", "surface-dim": "#dbdad7", "on-secondary-fixed": "#231339", 
+                        "on-secondary-fixed-variant": "#503f68", "on-primary-fixed-variant": "#314d33", 
+                        "surface-bright": "#fbf9f6", "surface-container": "#efeeeb", "on-secondary": "#ffffff", 
+                        "on-surface-variant": "#434841", "on-error-container": "#93000a", "on-background": "#1b1c1a", 
+                        "tertiary-container": "#70598a", "tertiary-fixed-dim": "#d6bcf4", "surface-container-low": "#f5f3f0", 
+                        "surface-variant": "#e4e2df", "primary": "#365237" 
+                    }, 
+                    "borderRadius": { 
+                        "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" 
+                    }, 
+                    "spacing": { 
+                        "margin": "3rem", "space-lg": "1.5rem", "space-sm": "0.5rem", "gutter": "1.25rem", 
+                        "space-xs": "0.25rem", "space-xl": "2.5rem", "margin-mobile": "1.25rem", "space-md": "1rem", 
+                        "gutter-mobile": "0.75rem" 
+                    }, 
+                    "fontFamily": { 
+                        "label-sm": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "headline-md": ["Noto Serif"], 
+                        "body-md": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "headline-lg": ["Noto Serif"], 
+                        "display-lg-mobile": ["Noto Serif"], "title-md": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], 
+                        "title-lg": ["Plus Jakarta Sans"], "headline-sm": ["Noto Serif"], "display-lg": ["Noto Serif"], 
+                        "headline-lg-mobile": ["Noto Serif"] 
                     }
-                }
-            }
+                } 
+            } 
         }
     </script>
+    
     <style>
-        .ambient-shadow {
-            box-shadow: 0 10px 30px rgba(74, 69, 62, 0.05);
+        @@layer base {
+            html,body { margin: 0; padding: 0; }
+            body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+            main > :first-child { margin-top: 0 !important; }
+            main > :last-child { margin-bottom: 0 !important; }
         }
+        ::-webkit-scrollbar { display: none; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .material-symbols-outlined[style*="FILL' 1"] {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        html { scroll-behavior: smooth; }
     </style>
 </head>
-<body class="bg-background text-on-surface font-body-md text-body-md min-h-screen flex">
-    
+<body class="bg-surface font-body-md text-on-surface antialiased flex selection:bg-secondary-container selection:text-on-secondary-fixed">
+
+    <!-- Mobile Sidebar Overlay -->
+    <div id="mobile-overlay" class="fixed inset-0 bg-inverse-surface/40 backdrop-blur-sm z-40 hidden lg:hidden transition-opacity opacity-0 pointer-events-none" onclick="toggleSidebar()"></div>
+
     <!-- Sidebar Navigation -->
-    <aside class="w-64 bg-surface border-r border-surface-variant hidden md:flex flex-col h-screen sticky top-0">
-        <div class="p-gutter h-20 flex items-center border-b border-surface-variant">
-            <h1 class="font-display-lg text-headline-sm text-primary">LUMINA SKIN</h1>
-        </div>
-        <nav class="flex-1 py-unit flex flex-col gap-unit px-unit mt-4">
-            <a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary-container/10 text-primary font-label-md text-label-md transition-colors"
-               asp-area="" asp-controller="Admin" asp-action="Index">
-                
-                <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">dashboard</span> Overview
-            </a>
-            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary hover:text-primary hover:bg-surface-variant/50 font-label-md text-label-md transition-colors"
-               asp-area="" asp-controller="Orders" asp-action="Index">
-                <span class="material-symbols-outlined text-[20px]">shopping_bag</span> Orders
-            </a>
-            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary hover:text-primary hover:bg-surface-variant/50 font-label-md text-label-md transition-colors"
-               asp-area="" asp-controller="Products" asp-action="Index">
-                <span class="material-symbols-outlined text-[20px]">inventory_2</span> Products
-            </a>
-            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary hover:text-primary hover:bg-surface-variant/50 font-label-md text-label-md transition-colors"
-               asp-area="" asp-controller="Admin" asp-action="users">
-                <span class="material-symbols-outlined text-[20px]">group</span> Customers
-            </a>
-            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary hover:text-primary hover:bg-surface-variant/50 font-label-md text-label-md transition-colors"
-               asp-area="" asp-controller="Catalogs" asp-action="Index">
-                <span class="material-symbols-outlined text-[20px]">category</span> Catalogs
-            </a>
-            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary hover:text-primary hover:bg-surface-variant/50 font-label-md text-label-md transition-colors"
-               asp-area="" asp-controller="Reviews" asp-action="Index">
-                <span class="material-symbols-outlined text-[20px]">star</span> Reviews
-            </a>
-            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary hover:text-primary hover:bg-surface-variant/50 font-label-md text-label-md transition-colors"
-               asp-area="" asp-controller="Testimonials" asp-action="Index">
-                <span class="material-symbols-outlined text-[20px]">reviews</span> Testimonials
-            </a>
-            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary hover:text-primary hover:bg-surface-variant/50 font-label-md text-label-md transition-colors"
-               asp-area="" asp-controller="Admin" asp-action="Settings">
-                <span class="material-symbols-outlined text-[20px]">settings</span> Settings
-            </a>
-            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-secondary hover:text-primary hover:bg-surface-variant/50 font-label-md text-label-md transition-colors"
-               asp-area="" asp-controller="Home" asp-action="Index">
-                <span class="material-symbols-outlined text-[20px]">arrow_back</span> Back to shop
-            </a>
-        </nav>
-        <div class="p-gutter border-t border-surface-variant">
-            <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-primary font-bold">M</div>
+    <aside id="admin-sidebar" class="fixed right-0 top-0 h-full w-72 bg-surface-container-low z-50 flex flex-col justify-between py-6 px-4 shadow-[0_1px_8px_rgba(0,0,0,0.04)] transform translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out border-l border-surface-container-highest">
+        <div class="flex flex-col gap-6 overflow-y-auto no-scrollbar">
+            
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-3 px-3">
+                <div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined text-[22px]">spa</span>
+                </div>
                 <div class="flex flex-col">
-                    <span class="font-label-md text-label-md text-on-surface">Admin User</span>
-                    <span class="font-label-sm text-label-sm text-secondary">mahmoud@outlook.com</span>
+                    <span class="font-title-md text-title-md text-primary font-bold tracking-tight">شذى للعناية العضوية</span>
+                    <span class="font-label-sm text-label-sm text-on-surface-variant">إدارة المتجر</span>
                 </div>
             </div>
+            
+            <div class="px-3">
+                <span class="font-label-sm text-label-sm text-outline tracking-wider font-semibold">نظام الإدارة الموحد</span>
+            </div>
+            
+            <!-- Navigation Links -->
+            <nav class="flex flex-col gap-1.5" id="admin-nav">
+                <a class="admin-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+                   asp-area="" asp-controller="Admin" asp-action="Index">
+                    <span class="material-symbols-outlined text-[20px]">dashboard</span>
+                    <span class="font-label-lg text-label-lg">لوحة التحكم</span>
+                </a>
+                <a class="admin-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+                   asp-area="" asp-controller="Products" asp-action="Index">
+                    <span class="material-symbols-outlined text-[20px]">inventory_2</span>
+                    <span class="font-label-lg text-label-lg">إدارة المنتجات</span>
+                </a>
+                <a class="admin-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+                   asp-area="" asp-controller="Orders" asp-action="Index">
+                    <span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+                    <span class="font-label-lg text-label-lg">إدارة الطلبيات</span>
+                </a>
+                <a class="admin-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+                   asp-area="" asp-controller="Catalogs" asp-action="Index">
+                    <span class="material-symbols-outlined text-[20px]">warehouse</span>
+                    <span class="font-label-lg text-label-lg">إدارة التصنيفات</span>
+                </a>
+                <a class="admin-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+                   asp-area="" asp-controller="Admin" asp-action="Users">
+                    <span class="material-symbols-outlined text-[20px]">group</span>
+                    <span class="font-label-lg text-label-lg">إدارة المستخدمين</span>
+                </a>
+                <a class="admin-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+                   asp-area="" asp-controller="Reviews" asp-action="Index">
+                    <span class="material-symbols-outlined text-[20px]">rate_review</span>
+                    <span class="font-label-lg text-label-lg">تقييم المنتجات</span>
+                </a>
+                <a class="admin-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+                   asp-area="" asp-controller="Testimonials" asp-action="Index">
+                    <span class="material-symbols-outlined text-[20px]">rate_review</span>
+                    <span class="font-label-lg text-label-lg">التقييمات العامة</span>
+                </a>
+                <!-- زر الإشعارات -->
+                <a class="admin-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+                   asp-area="" asp-controller="Notifications" asp-action="Index">
+                    <span class="material-symbols-outlined text-[20px]">notifications</span>
+                    <span class="font-label-lg text-label-lg">الإشعارات</span>
+                </a>
+
+                <!-- زر المناطق -->
+                <a class="admin-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+                   asp-area="" asp-controller="Deliveries" asp-action="Index">
+                    <span class="material-symbols-outlined text-[20px]">location_on</span>
+                    <span class="font-label-lg text-label-lg">المناطق</span>
+                </a>
+                <a class="admin-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+                   asp-controller="siteSettings" asp-action="index">
+                    <span class="material-symbols-outlined text-[20px]">article</span>
+                    <span class="font-label-lg text-label-lg">ادارة الموقع</span>
+                </a>
+            </nav>
         </div>
+        
+        
     </aside>
 
     <!-- Main Content Wrapper -->
-    <main class="flex-1 flex flex-col min-w-0 bg-surface-container-lowest">
-        
-        <!-- Top App Bar (Mobile) -->
-        <header class="md:hidden flex justify-between items-center h-20 px-margin-mobile border-b border-surface-variant bg-surface sticky top-0 z-50">
-            <button class="text-on-surface">
-                <span class="material-symbols-outlined">menu</span>
-            </button>
-            <h1 class="font-display-lg-mobile text-headline-sm text-primary">LUMINA</h1>
-            <div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-primary font-bold">A</div>
+    <div class="flex-1 flex flex-col min-w-0 min-h-screen lg:pr-72 transition-all duration-300 w-full">
+
+        <!-- Header -->
+        <header class="fixed top-0 right-0 lg:right-72 left-0 h-16 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-30 flex items-center justify-between px-4 lg:px-8 transition-all duration-300">
+            
+            <div class="flex items-center gap-4 lg:gap-6">
+                <!-- Hamburger Menu for Mobile -->
+                <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined text-[24px]">menu</span>
+                </button>
+
+                <div class="hidden sm:flex items-center gap-2 text-on-surface-variant font-label-md text-label-md">
+                    <span>بوابة الإدارة</span>
+                    <span class="material-symbols-outlined text-[14px] rotate-180">chevron_right</span>
+                    <span class="text-primary font-semibold">@ViewData["Title"]</span>
+                </div>
+
+
+            </div>
+
+            <div class="flex items-center gap-3 lg:gap-4">
+                <a class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-label-md text-label-md" 
+                   asp-controller="Home" asp-action="Index" >
+                    <span>معاينة المتجر</span>
+                    <span class="material-symbols-outlined text-[16px] rotate-180">north_east</span>
+                </a>
+                
+                @await Component.InvokeAsync("Notifications")
+                
+                <div class="h-5 w-px bg-surface-container-highest hidden sm:block"></div>
+                
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-title-md text-sm">م</div>
+                </div>
+            </div>
         </header>
 
         <!-- Dynamic Page Content -->
-        <div class="p-margin-mobile md:p-gutter lg:p-margin-desktop max-w-container-max-width mx-auto w-full flex-1 flex flex-col gap-8">
-            @RenderBody() 
-        </div>
+        <main class="w-full pt-20 lg:pt-24 bg-surface px-4 lg:px-8 py-6 min-h-screen">
+            @RenderBody()
+        </main>
+    </div>
 
-    </main>
-
+    <!-- Scripts -->
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script><!--Alert-->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+
     <script>
+        // Native JavaScript Mobile Sidebar Toggle (RTL Adjusted)
+        function toggleSidebar() {
+            const sidebar = document.getElementById('admin-sidebar');
+            const overlay = document.getElementById('mobile-overlay');
+
+            if (sidebar.classList.contains('translate-x-full')) {
+                // Show Sidebar
+                sidebar.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+                setTimeout(() => overlay.classList.remove('opacity-0', 'pointer-events-none'), 10);
+            } else {
+                // Hide Sidebar
+                sidebar.classList.add('translate-x-full');
+                overlay.classList.add('opacity-0', 'pointer-events-none');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            }
+        }
+
+        // Active State Link Manager
+        document.addEventListener('DOMContentLoaded', () => {
+            const currentPath = window.location.pathname.toLowerCase();
+            const navLinks = document.querySelectorAll('.admin-nav-link');
+
+            navLinks.forEach(link => {
+                const linkPath = link.getAttribute('href').toLowerCase();
+                
+                // تحقق من التوافق (الصفحة الرئيسية للآدمن والتفرعات)
+                if (currentPath === linkPath || (currentPath === '/admin' && linkPath === '/admin/index') || (currentPath.startsWith(linkPath) && linkPath !== '/admin' && linkPath !== '/admin/index')) {
+                    link.classList.remove('text-on-surface-variant', 'hover:bg-surface-container-high', 'hover:text-on-surface');
+                    link.classList.add('bg-primary-container', 'text-on-primary', 'font-semibold');
+                    
+                    // تغيير لون الايقونة
+                    const icon = link.querySelector('.material-symbols-outlined');
+                    if(icon) icon.style.fontVariationSettings = "'FILL' 1";
+                }
+            });
+        });
+
+        // SweetAlert Configuration for Shatha Admin
         const Toast = Swal.mixin({
             toast: true,
-            position: 'top-end',
+            position: 'top-start', // يظهر على اليمين في الـ RTL
             showConfirmButton: false,
-            timer: 3000,
+            timer: 3500,
             timerProgressBar: true,
-
-            background: '#ffffff', 
-            color: '#1f2937', 
-            iconColor: '#10b981',
-
-            // 2. السحر الحقيقي: حقن كلاسات Tailwind CSS
+            background: '#fbf9f6', // surface
+            color: '#1b1c1a', // on-surface
+            iconColor: '#365237', // primary
             customClass: {
-                popup: 'rounded-xl shadow-lg border border-gray-100 mt-4 mr-4',
-                title: 'font-body-md font-medium text-sm',
+                popup: 'rounded-xl shadow-md border border-surface-container-highest bg-surface/95 backdrop-blur-md mt-4 ml-4 font-body-md',
+                title: 'font-label-md font-semibold text-primary',
             },
-
             didOpen: (toast) => {
                 toast.addEventListener('mouseenter', Swal.stopTimer)
                 toast.addEventListener('mouseleave', Swal.resumeTimer)
             }
         });
+
+        function toggleNotifications() {
+            const popup = document.getElementById('notifications-popup');
+
+            if (popup) {
+                popup.classList.toggle('hidden');
+            }
+        }
+
+        document.addEventListener('click', function (event) {
+            const wrapper = document.getElementById('notifications-wrapper');
+            const popup = document.getElementById('notifications-popup');
+
+            if (wrapper && popup) {
+                if (!wrapper.contains(event.target)) {
+                    if (!popup.classList.contains('hidden')) {
+                        popup.classList.add('hidden');
+                    }
+                }
+            }
+        });
     </script>
 
+    <!-- Toast Triggers for ASP.NET MVC TempData -->
     @if (TempData["Success"] != null)
     {
         <script>
             Toast.fire({
                 icon: 'success',
                 title: '@TempData["Success"]',
-                iconColor: '#10b981',
-                background: '#ecfdf5',
-                color: '#065f46'
+                iconColor: '#4d6a4e', // primary-container
+                background: '#caebc8', // primary-fixed
+                color: '#05210b' // on-primary-fixed
             });
         </script>
     }
@@ -231,9 +329,9 @@
             Toast.fire({
                 icon: 'error',
                 title: '@TempData["Error"]',
-                iconColor: '#ef4444',
-                background: '#fef2f2', 
-                color: '#991b1b'
+                iconColor: '#ba1a1a', // error
+                background: '#ffdad6', // error-container
+                color: '#93000a' // on-error-container
             });
         </script>
     }
@@ -247,7 +345,7 @@
             });
         </script>
     }
-    <!-- Page Specific Scripts -->
+
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

@@ -16,8 +16,9 @@
         public string Description { get; set; }
         [ValidateNever]
         public string CatalogImage { get; set; }
+        public bool IsActive { get; set; } = true;
 
-        [NotMapped]
+    [NotMapped]
         public IFormFile? ImageUrl { get; set; }
         [ValidateNever]
         public ICollection<Product> Products { get; set; }

@@ -1,194 +1,215 @@
 ﻿@model IEnumerable<Review>
 
 @{
-    ViewData["Title"] = "My Reviews";
+    ViewData["Title"] = "تقييماتي - شذى للمنتجات الطبيعية";
     var products = ViewData["Products"] as List<Product>;
-    Layout = "~/Views/Shared/_StorefrontLayout.cshtml";
-
+    var initial = !string.IsNullOrWhiteSpace(ViewBag.UserName) ? @ViewBag.UserName.Substring(0, 1).ToUpper() : "ع";
 }
 
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 md:pt-32 pb-24 w-full text-right flex flex-col md:flex-row gap-8 items-start">
 
-<script id="tailwind-config">
-    tailwind.config = {
-        darkMode: "class",
-        theme: {
-            extend: {
-                "colors": {
-                    "surface-container-low": "#f6f3f2",
-                    "on-background": "#1c1b1b",
-                    "surface-variant": "#e5e2e1",
-                    "primary-fixed": "#d7e7d3",
-                    "primary": "#516050",
-                    "on-surface": "#1c1b1b",
-                    "secondary": "#5e5e5c",
-                    "background": "#fcf9f8",
-                    "outline-variant": "#c4c8c0",
-                    "surface-container-lowest": "#ffffff"
-                }
-            }
-        }
-    }
-</script>
+    
+    <aside class="w-full md:w-72 flex flex-col gap-4 shrink-0 md:sticky md:top-32 z-10">
 
-<div class="flex-grow pt-8 pb-16 flex max-w-7xl mx-auto w-full px-6 gap-12">
-    <!-- SideNavBar -->
-    <aside class="hidden md:flex bg-surface-container-low h-[calc(100vh-120px)] w-64 rounded-r-xl shadow-sm flex-col p-6 space-y-2 sticky top-24 shrink-0">
-        <div class="mb-8">
-            <h2 class="font-display-lg text-xl text-primary font-bold">Your Sanctuary</h2>
-            <p class="text-xs text-secondary mt-1">Manage your routine</p>
+        <!-- User Summary Card (Desktop Only) -->
+        <div class="hidden md:flex bg-white rounded-3xl p-6 border border-stone-100 shadow-sm mb-2 flex-col items-center text-center">
+            <div class="w-20 h-20 rounded-full bg-brand-paleSage text-brand-sage flex items-center justify-center mb-3 font-serif-ar text-3xl font-bold shadow-sm border border-brand-sage/20">
+                @initial
+            </div>
+            <h2 class="font-serif-ar text-xl text-stone-900 font-bold w-full truncate">@ViewBag.UserName</h2>
+            <p class="text-xs text-stone-500 font-medium w-full truncate mt-1" dir="ltr">@ViewBag.UserEmail</p>
         </div>
-        <nav class="flex flex-col gap-2 text-sm">
-            <a class="flex items-center gap-3 p-3 text-secondary hover:bg-surface-variant/50 rounded-lg transition-colors"
+
+        <!-- Navigation Links (Scrollable horizontally on mobile) -->
+        <nav class="flex flex-row md:flex-col overflow-x-auto md:overflow-visible gap-2 md:gap-3 no-scrollbar pb-2 md:pb-0 snap-x snap-mandatory w-full">
+            <a class="snap-center shrink-0 flex items-center justify-center md:justify-start gap-2 p-3 md:p-4 bg-white text-stone-600 hover:bg-brand-cream hover:text-brand-sage font-bold rounded-xl md:rounded-2xl border border-stone-100 transition-colors text-sm md:text-base w-fit md:w-full"
+               asp-controller="Profile" asp-action="Index">
+                <span class="material-symbols-outlined text-[20px] md:text-[24px]" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+                ملفي الشخصي
+            </a>
+            <a class="snap-center shrink-0 flex items-center justify-center md:justify-start gap-2 p-3 md:p-4 bg-white text-stone-600 hover:bg-brand-cream hover:text-brand-sage font-bold rounded-xl md:rounded-2xl border border-stone-100 transition-colors text-sm md:text-base w-fit md:w-full"
                asp-controller="Checkout" asp-action="MyOrders">
-                <span class="material-symbols-outlined">package_2</span>
-                My Orders
+                <span class="material-symbols-outlined text-stone-400 text-[20px] md:text-[24px]">package_2</span>
+                سجل الطلبات
             </a>
-            <a class="flex items-center gap-3 p-3 text-secondary hover:bg-surface-variant/50 rounded-lg transition-colors"
+            <a class="snap-center shrink-0 flex items-center justify-center md:justify-start gap-2 p-3 md:p-4 bg-white text-stone-600 hover:bg-brand-cream hover:text-brand-sage font-bold rounded-xl md:rounded-2xl border border-stone-100 transition-colors text-sm md:text-base w-fit md:w-full"
                asp-controller="Wishlist" asp-action="Index">
-                <span class="material-symbols-outlined">favorite</span>
-                My Wishlist
+                <span class="material-symbols-outlined text-stone-400 text-[20px] md:text-[24px]">favorite</span>
+                قائمة الرغبات
             </a>
-            <a class="flex items-center gap-3 p-3 bg-primary-fixed text-primary font-semibold rounded-lg"
+            <a class="snap-center shrink-0 flex items-center justify-center md:justify-start gap-2 p-3 md:p-4 bg-brand-sage text-white font-bold rounded-xl md:rounded-2xl shadow-md transition-all text-sm md:text-base w-fit md:w-full"
                asp-controller="MyReviews" asp-action="Index">
-                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">rate_review</span>
-                My Reviews
+                <span class="material-symbols-outlined text-[20px] md:text-[24px]" style="font-variation-settings: 'FILL' 1;">rate_review</span>
+                تقييماتي
             </a>
         </nav>
     </aside>
 
-    <!-- Main Content -->
-    <main class="flex-1 w-full max-w-3xl mx-auto">
-        <div class="mb-10">
-            <h1 class="text-3xl text-primary mb-2 font-serif">Share Your Ritual</h1>
-            <p class="text-secondary text-sm">Your experiences illuminate the path for others.</p>
+   
+    <main class="flex-1 w-full max-w-4xl flex flex-col">
+
+        <!-- Mobile Header Summary (Visible only on mobile) -->
+        <div class="md:hidden flex items-center gap-4 mb-6 bg-white p-4 rounded-2xl border border-stone-100 shadow-sm">
+            <div class="w-14 h-14 shrink-0 rounded-full bg-brand-paleSage text-brand-sage flex items-center justify-center font-serif-ar text-2xl font-bold border border-brand-sage/20">
+                @initial
+            </div>
+            <div class="flex flex-col">
+                <h2 class="font-serif-ar text-lg text-stone-900 font-bold truncate">@ViewBag.UserName</h2>
+                <p class="text-xs text-stone-500 font-medium truncate" dir="ltr">@ViewBag.UserEmail</p>
+            </div>
         </div>
 
+        <!-- Header -->
+        <header class="mb-6 md:mb-8">
+            <h1 class="font-serif-ar text-2xl md:text-4xl text-stone-900 font-bold mb-2">
+                شاركينا تجربتكِ
+            </h1>
+            <p class="text-xs md:text-sm text-stone-600 font-medium">تجاربكِ الصادقة تنير الطريق لغيركِ من النساء لاكتشاف جمالهن الطبيعي.</p>
+        </header>
+
+        <!-- Success Message -->
         @if (TempData["SuccessMessage"] != null)
         {
-            <div class="mb-6 p-4 rounded-lg bg-primary-fixed text-primary text-sm font-medium">
+            <div class="mb-6 p-4 rounded-xl md:rounded-2xl bg-brand-paleSage text-brand-darkSage flex items-center gap-3 text-xs md:text-sm font-bold shadow-sm border border-brand-sage/20">
+                <span class="material-symbols-outlined text-[20px]">check_circle</span>
                 @TempData["SuccessMessage"]
             </div>
         }
 
-        <!-- Review Form -->
-        <section class="bg-surface-container-lowest rounded-2xl p-8 shadow-md mb-12 border border-surface-variant/30">
-            <form asp-controller="MyReviews" asp-action="Create" method="post" class="space-y-6">
+        
+        <section class="bg-brand-cream/30 rounded-[1.5rem] md:rounded-[2rem] p-5 md:p-10 shadow-sm mb-8 md:mb-12 border border-brand-warmLinen">
+            <form asp-controller="MyReviews" asp-action="Create" method="post" class="space-y-5 md:space-y-6">
                 @Html.AntiForgeryToken()
 
-                <div>
-                    <label class="block text-xs text-secondary uppercase tracking-widest mb-2">Select Purchased Product</label>
-                    <select name="ProductId" required class="w-full bg-background border border-outline-variant rounded-lg p-3 text-sm focus:ring-1 focus:ring-primary">
-                        <option value="" disabled selected>Choose a purchased product to review...</option>
-                        @if (products != null && products.Any())
-                        {
-                            foreach (var prod in products)
+                <!-- Product Selection -->
+                <div class="flex flex-col gap-1.5 md:gap-2">
+                    <label class="text-[10px] md:text-xs text-brand-sage uppercase tracking-widest font-bold">اختاري المنتج الذي قمتِ بتجربته</label>
+                    <div class="relative">
+                        <select name="ProductId" required class="w-full bg-white border border-stone-200 rounded-xl pl-4 pr-10 py-3.5 text-stone-900 text-xs md:text-sm focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage appearance-none cursor-pointer shadow-sm transition-all">
+                            <option value="" disabled selected>اختاري مستحضراً لتقييمه...</option>
+                            @if (products != null && products.Any())
                             {
-                                <option value="@prod.Id">@prod.Name</option>
+                                foreach (var prod in products)
+                                {
+                                    <option value="@prod.Id">@prod.Name</option>
+                                }
                             }
-                        }
-                        else
-                        {
-                            <option value="" disabled>No purchased products found</option>
-                        }
-                    </select>
-                </div>
-
-                <div>
-                    <label class="block text-xs text-secondary uppercase tracking-widest mb-2">Overall Experience</label>
-                    <input type="hidden" name="Rating" id="rating-input" value="5" />
-                    <div class="flex gap-2 text-outline-variant cursor-pointer" id="star-rating">
-                        <span class="material-symbols-outlined text-3xl" data-val="1">star</span>
-                        <span class="material-symbols-outlined text-3xl" data-val="2">star</span>
-                        <span class="material-symbols-outlined text-3xl" data-val="3">star</span>
-                        <span class="material-symbols-outlined text-3xl" data-val="4">star</span>
-                        <span class="material-symbols-outlined text-3xl" data-val="5">star</span>
+                            else
+                            {
+                                <option value="" disabled>لم تقومي بشراء أي منتجات بعد</option>
+                            }
+                        </select>
+                        <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none">expand_more</span>
                     </div>
                 </div>
 
-                <div>
-                    <label class="block text-xs text-secondary uppercase tracking-widest mb-2">Your Story</label>
-                    <textarea name="Comment" required rows="4" class="w-full bg-background border border-outline-variant rounded-lg p-3 text-sm focus:ring-1 focus:ring-primary" placeholder="Describe the texture, scent..."></textarea>
+                <!-- Interactive Star Rating -->
+                <div class="flex flex-col gap-1.5 md:gap-2">
+                    <label class="text-[10px] md:text-xs text-brand-sage uppercase tracking-widest font-bold">التقييم العام</label>
+                    <input type="hidden" name="Rating" id="rating-input" value="5" />
+                    <div class="flex gap-1 cursor-pointer text-[#d99f26]" id="star-rating">
+                        <span class="material-symbols-outlined text-[30px] md:text-[36px] transition-colors" data-val="1">star</span>
+                        <span class="material-symbols-outlined text-[30px] md:text-[36px] transition-colors" data-val="2">star</span>
+                        <span class="material-symbols-outlined text-[30px] md:text-[36px] transition-colors" data-val="3">star</span>
+                        <span class="material-symbols-outlined text-[30px] md:text-[36px] transition-colors" data-val="4">star</span>
+                        <span class="material-symbols-outlined text-[30px] md:text-[36px] transition-colors" data-val="5">star</span>
+                    </div>
                 </div>
 
-                <div class="flex justify-end">
-                    <button type="submit" class="bg-primary text-white px-6 py-3 rounded-lg text-xs font-semibold hover:opacity-90">
-                        Submit Review
+                <!-- Review Textarea -->
+                <div class="flex flex-col gap-1.5 md:gap-2">
+                    <label class="text-[10px] md:text-xs text-brand-sage uppercase tracking-widest font-bold">قصة تجربتكِ</label>
+                    <textarea name="Comment" required rows="4" class="w-full bg-white border border-stone-200 rounded-xl px-4 md:px-5 py-3.5 text-stone-900 text-xs md:text-sm focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage resize-none shadow-sm transition-all" placeholder="صفي لنا شعوركِ، قوام المنتج، ورائحته، وكيف أثر على بشرتكِ..."></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="flex justify-end pt-2">
+                    <button type="submit" class="w-full sm:w-auto bg-brand-sage text-white text-xs md:text-sm font-bold px-8 md:px-10 py-3.5 rounded-full hover:bg-brand-darkSage shadow-md transition-all active:scale-95 flex items-center justify-center gap-2">
+                        <span>إرسال التقييم</span>
+                        <span class="material-symbols-outlined text-[18px] rotate-180">send</span>
                     </button>
                 </div>
             </form>
         </section>
 
-        <!-- Past Reviews -->
+        
         <section>
-            <h2 class="text-xl text-primary font-serif mb-6 border-b pb-2">Past Reflections</h2>
-            <div class="space-y-4">
+            <div class="flex items-center gap-2 mb-4 md:mb-6 pb-2 md:pb-3 border-b border-stone-100">
+                <span class="material-symbols-outlined text-brand-lavender text-[20px] md:text-[24px]">history_edu</span>
+                <h2 class="font-serif-ar text-xl md:text-2xl text-stone-900 font-bold">تقييماتكِ السابقة</h2>
+            </div>
+
+            <div class="flex flex-col gap-4">
                 @if (!Model.Any())
                 {
-                    <p class="text-secondary text-sm">You haven't submitted any reviews yet.</p>
+                    <div class="text-center py-12 bg-stone-50 rounded-2xl md:rounded-3xl border border-stone-200 border-dashed px-4">
+                        <span class="material-symbols-outlined text-stone-300 text-[40px] md:text-[48px] mb-3">auto_stories</span>
+                        <p class="font-serif-ar text-lg md:text-xl text-stone-900 font-bold mb-1">لم تشاركي أي تجربة بعد.</p>
+                        <p class="text-xs md:text-sm text-stone-500 max-w-md mx-auto">تجاربك السابقة ستظهر هنا بمجرد اعتمادها من فريق شذى.</p>
+                    </div>
                 }
                 else
                 {
                     foreach (var rev in Model)
                     {
-                        <div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm border border-surface-variant/30 flex gap-5 items-start">
+                        <div class="bg-white p-4 md:p-6 rounded-2xl md:rounded-3xl shadow-sm border border-stone-100 flex flex-col sm:flex-row gap-4 md:gap-6 items-start hover:shadow-md transition-shadow">
+
                             <!-- Product Image -->
-                            <div class="w-24 h-24 rounded-xl overflow-hidden shrink-0 bg-surface-variant">
+                            <div class="w-20 h-20 md:w-24 md:h-24 rounded-2xl overflow-hidden shrink-0 bg-stone-50 shadow-sm border border-stone-100 p-1 mx-auto sm:mx-0">
                                 @{
                                     var mainImg = rev.Product?.Images?.FirstOrDefault()?.ImageUrl;
-                                    // أو إذا كان اسم حقل الصورة داخل ProductImage هو ImagePath أو Url عدله هنا
                                 }
                                 @if (!string.IsNullOrEmpty(mainImg))
                                 {
-                                    <img src="@mainImg" alt="@rev.Product?.Name" class="w-full h-full object-cover" />
+                                    <img src="@mainImg" alt="@rev.Product?.Name" class="w-full h-full object-cover rounded-xl" />
                                 }
                                 else
                                 {
-                                    <div class="w-full h-full flex items-center justify-center text-secondary text-xs">No Image</div>
+                                    <div class="w-full h-full flex items-center justify-center text-stone-300">
+                                        <span class="material-symbols-outlined text-[28px] md:text-[32px]">spa</span>
+                                    </div>
                                 }
                             </div>
 
                             <!-- Review Content -->
-                            <div class="flex-1 min-w-0">
-                                <div class="flex justify-between items-start mb-1">
+                            <div class="flex-1 min-w-0 w-full">
+                                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2 mb-3">
                                     <div>
-                                        <h3 class="font-semibold text-base text-on-surface">@rev.Product?.Name</h3>
-                                        <p class="text-xs text-secondary mt-0.5">
-                                            @(rev.IsApproved ? "Published " : "Submitted ")@rev.CreatedAt.ToString("MMM dd, yyyy")
+                                        <h3 class="font-serif-ar text-base md:text-xl text-stone-900 font-bold truncate mb-1">@rev.Product?.Name</h3>
+                                        <p class="text-[11px] md:text-xs text-stone-500 font-medium">
+                                            @(rev.IsApproved ? "تم النشر في " : "تاريخ الإرسال ") @rev.CreatedAt.ToString("dd MMMM, yyyy")
                                         </p>
                                     </div>
 
                                     <!-- Badge Status -->
-                                    <div>
+                                    <div class="shrink-0 mt-1 sm:mt-0">
                                         @if (rev.IsApproved)
                                         {
-                                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#e2ece0] text-[#3b533a]">
-                                                <span class="material-symbols-outlined text-sm">check_circle</span>
-                                                Published
+                                            <span class="inline-flex items-center gap-1.5 px-2.5 md:px-3 py-1 rounded-md text-[10px] font-bold bg-brand-paleSage text-brand-sage shadow-sm border border-brand-sage/20">
+                                                <span class="material-symbols-outlined text-[14px]">check_circle</span>
+                                                منشور
                                             </span>
                                         }
                                         else
                                         {
-                                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#eae8e6] text-[#636160]">
-                                                <span class="w-2 h-2 rounded-full bg-[#8c8a88]"></span>
-                                                Pending Approval
+                                            <span class="inline-flex items-center gap-1.5 px-2.5 md:px-3 py-1 rounded-md text-[10px] font-bold bg-stone-100 text-stone-600 shadow-sm border border-stone-200">
+                                                <span class="w-1.5 h-1.5 rounded-full bg-stone-400"></span>
+                                                قيد المراجعة
                                             </span>
                                         }
                                     </div>
                                 </div>
 
                                 <!-- Rating Stars -->
-                                <div class="flex text-[#4c5b4b] gap-0.5 my-2">
+                                <div class="flex text-[#d99f26] gap-0.5 mb-3">
                                     @for (int i = 1; i <= 5; i++)
                                     {
-                                        <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' @(i <= rev.Rating ? 1 : 0);">star</span>
+                                        <span class="material-symbols-outlined text-[16px] md:text-[18px]" style="font-variation-settings: 'FILL' @(i <= rev.Rating ? 1 : 0);">star</span>
                                     }
                                 </div>
 
                                 <!-- Comment -->
-                                <p class="text-xs text-secondary leading-relaxed line-clamp-3">
+                                <p class="text-xs md:text-sm text-stone-700 leading-relaxed font-medium">
                                     "@rev.Comment"
                                 </p>
                             </div>
@@ -200,11 +221,13 @@
     </main>
 </div>
 
+<!-- Interactive Stars Script -->
 <script>
     document.addEventListener('DOMContentLoaded', () => {
         const starsContainer = document.getElementById('star-rating');
         const ratingInput = document.getElementById('rating-input');
-        if(starsContainer) {
+
+        if (starsContainer) {
             const stars = Array.from(starsContainer.children);
             let currentRating = 5;
             updateStars(currentRating);
@@ -219,14 +242,14 @@
 
             function updateStars(rating) {
                 stars.forEach((s, i) => {
-                    if(i < rating) {
+                    if (i < rating) {
                         s.style.fontVariationSettings = "'FILL' 1";
-                        s.classList.add('text-primary');
-                        s.classList.remove('text-outline-variant');
+                        s.classList.add('text-[#d99f26]'); // Golden star color
+                        s.classList.remove('text-stone-300');
                     } else {
                         s.style.fontVariationSettings = "'FILL' 0";
-                        s.classList.remove('text-primary');
-                        s.classList.add('text-outline-variant');
+                        s.classList.remove('text-[#d99f26]');
+                        s.classList.add('text-stone-300');
                     }
                 });
             }

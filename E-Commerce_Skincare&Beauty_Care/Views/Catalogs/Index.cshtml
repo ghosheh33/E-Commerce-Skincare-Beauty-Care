@@ -1,110 +1,180 @@
 ﻿@model IEnumerable<Catalog>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "إدارة التصنيفات - شذى للمنتجات الطبيعية";
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
 }
 
-<main>
-    <!-- Page Header & Actions -->
-    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-6">
-        <div>
-            <h1 class="font-headline-md text-headline-md text-primary mb-2">Catalogs Management</h1>
-            <p class="font-body-md text-body-md text-secondary">Manage Name, Description, and Catalog Image.</p>
+<div class="flex flex-col w-full gap-8 pb-12 text-right">
+
+    <!-- =====================================
+         PAGE HEADER & ACTIONS
+    ====================================== -->
+    <div class="flex flex-col gap-4 bg-brand-cream/30 p-8 rounded-[2rem] border border-brand-warmLinen shadow-sm mb-2">
+        <div class="flex items-center gap-2 text-brand-lavender font-bold text-xs uppercase tracking-widest">
+            <span class="material-symbols-outlined text-[18px]">category</span>
+            <span>إدارة النظام والمخزون</span>
+        </div>
+
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+            <div class="flex flex-col">
+                <h1 class="font-serif-ar text-3xl md:text-4xl text-stone-900 font-bold tracking-tight mt-1">إدارة الأقسام</h1>
+                <p class="text-sm text-stone-600 max-w-2xl font-medium mt-2">
+                    تحكم بأسماء، وصور، ووصف المجموعات والأقسام النباتية المعروضة في المتجر.
+                </p>
+            </div>
+
+            <a asp-action="Create" class="flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-brand-sage text-white text-sm font-bold hover:bg-brand-darkSage transition-all shadow-md active:scale-95 shrink-0">
+                <span class="material-symbols-outlined text-[18px]">add_circle</span>
+                <span>إضافة قسم جديد</span>
+            </a>
         </div>
     </div>
 
-    <!-- Filters & Search Bar -->
-    <div class="bg-surface-container-lowest rounded-xl ambient-shadow p-6 mb-8 flex flex-col md:flex-row gap-4 items-center justify-between">
-        <div class="relative w-full md:w-96">
-            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-secondary">search</span>
+    <!-- =====================================
+         WORKBENCH: FILTERS & SEARCH
+    ====================================== -->
+    <div class="flex flex-col gap-4 p-6 rounded-3xl bg-white border border-stone-100 shadow-sm">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
 
-            <input id="searchInput" class="w-full pl-12 pr-4 py-3 bg-surface border border-tertiary-fixed-dim rounded-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary font-body-md text-body-md transition-colors placeholder:text-secondary-fixed-dim"
-                   name="searchString" value="@ViewData["CurrentFilter"]" placeholder="Search Catalogs..." type="text">
+            <!-- Search Bar (Connected to Backend via AJAX) -->
+            <div class="md:col-span-8 relative flex items-center">
+                <span class="material-symbols-outlined absolute right-4 text-stone-400 text-[20px] pointer-events-none">search</span>
+                <input id="searchInput" type="text" name="searchString" value="@ViewData["CurrentFilter"]"
+                       class="w-full h-12 pr-12 pl-4 rounded-xl bg-stone-50 border border-stone-200 text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage transition-all"
+                       placeholder="البحث في الأقسام والتصنيفات..." />
+            </div>
         </div>
-        <a asp-action="Create" class="flex items-center gap-2 bg-primary text-on-primary px-6 py-3 rounded-full font-label-md text-label-md hover:bg-surface-tint transition-colors shadow-sm whitespace-nowrap">
-            <span class="material-symbols-outlined">add</span>
-            Add New catalogue
-        </a>
     </div>
 
-    <!-- Product Data Table Container -->
-    <div id="productTableContainer" class="bg-surface-container-lowest rounded-xl ambient-shadow overflow-hidden">
+    <!-- =====================================
+         DATA TABLE
+    ====================================== -->
+    <div id="productTableContainer" class="rounded-[2rem] bg-white border border-stone-100 shadow-sm overflow-hidden flex flex-col transition-opacity duration-300">
         <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
+            <table class="w-full text-right border-collapse">
                 <thead>
-                    <tr class="bg-surface-container-low border-b border-surface-variant">
-                        <th class="px-6 py-4 font-label-sm text-label-sm text-secondary uppercase tracking-wider w-30">
-                            @Html.DisplayNameFor(model => model.Name)
+                    <tr class="bg-stone-50/80 border-b border-stone-100">
+                        <th class="py-4 px-6 text-xs text-stone-500 font-bold uppercase tracking-widest whitespace-nowrap w-24 text-center">صورة القسم</th>
+                        <th class="py-4 px-6 text-xs text-stone-500 font-bold uppercase tracking-widest whitespace-nowrap">
+                           الاسم
                         </th>
-                        <th class="px-6 py-4 font-label-sm text-label-sm text-secondary uppercase tracking-wider w-30">
-                            @Html.DisplayNameFor(model => model.Description)
+                        <th class="py-4 px-6 text-xs text-stone-500 font-bold uppercase tracking-widest">
+                           الوصف
                         </th>
-                        <th class="px-6 py-4 font-label-sm text-label-sm text-secondary uppercase tracking-wider w-24">
-                            Image
-                        </th>
-                        
-                        <th class="px-6 py-4 font-label-sm text-label-sm text-secondary uppercase tracking-wider text-right">Actions</th>
+                        <th class="py-4 px-6 text-xs text-stone-500 font-bold uppercase tracking-widest text-center whitespace-nowrap">الإجراءات</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-surface-variant">
+
+                <tbody class="divide-y divide-stone-100 text-sm">
                     @foreach (var item in Model)
                     {
-                        <tr class="hover:bg-surface-container-lowest/50 transition-colors group">
+                        <tr class="hover:bg-stone-50/80 transition-colors group">
 
-                            <td class="px-6 py-4">
-                                <span class="px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-full font-label-sm text-label-sm">
-                                    @Html.DisplayFor(modelItem => item.Name)
-                                </span>
-                            </td>
-
-                            <td class="px-6 py-4">
-                                <p class="font-body-md text-body-md font-medium text-on-surface">@Html.DisplayFor(modelItem => item.Description)</p>
-                            </td>
-                           
-                            
-                            <td class="px-6 py-4">
-                                <div class="w-16 h-16 rounded-lg overflow-hidden bg-surface-container">
-                                    <img class="w-full h-full object-cover" src="@Html.DisplayFor(modelItem => item.CatalogImage)">
+                            <!-- Image -->
+                            <td class="py-4 px-6">
+                                <div class="w-16 h-16 mx-auto rounded-xl bg-white border border-stone-100 overflow-hidden shadow-sm flex items-center justify-center p-1">
+                                    @if (!string.IsNullOrEmpty(item.CatalogImage))
+                                    {
+                                        <img class="w-full h-full object-cover rounded-lg group-hover:scale-110 transition-transform duration-500" src="@Html.DisplayFor(modelItem => item.CatalogImage)" alt="@item.Name">
+                                    }
+                                    else
+                                    {
+                                        <span class="material-symbols-outlined text-stone-300 text-[28px]">spa</span>
+                                    }
                                 </div>
                             </td>
-                            <td class="px-6 py-4 text-right">
-                                <div class="flex justify-end gap-2 transition-opacity">
-                                    <a asp-action="Edit" asp-route-id="@item.Id" class="p-2 text-secondary hover:text-primary transition-colors" title="Edit"><span class="material-symbols-outlined text-[20px]">Edit</span></a>
-                                    <form asp-action="Delete" asp-route-id="@item.Id" method="post">
-                                        <button type="submit" class="p-2 text-secondary hover:text-error transition-colors" title="Delete"><span class="material-symbols-outlined text-[20px]">Delete</span></button>
+
+                            <!-- Name -->
+                            @if(item.IsActive){
+                            <td class="py-4 px-6 font-medium">
+                                <a asp-controller="shop" asp-route-catalogId="@item.Id">
+                                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-[12px] font-bold bg-brand-paleSage text-brand-sage border border-brand-sage/20 shadow-sm">
+                                    @Html.DisplayFor(modelItem => item.Name)
+                                </span>
+                                </a>
+                                </td>
+                            }else
+                            {
+                                <td class="py-4 px-6 font-medium">
+                                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-[12px] font-bold bg-brand-paleSage text-brand-sage border border-brand-sage/20 shadow-sm">
+                                        <s> @Html.DisplayFor(modelItem => item.Name)</s>
+                                        </span>
+                                </td>
+                            }
+
+
+                            <!-- Description -->
+                            <td class="py-4 px-6 text-stone-600 font-medium">
+                                <p class="line-clamp-2 max-w-md leading-relaxed">
+                                    @Html.DisplayFor(modelItem => item.Description)
+                                </p>
+                            </td>
+
+                            <!-- Actions -->
+                            <td class="py-4 px-6 text-center">
+                                <div class="flex items-center justify-center gap-2">
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="p-2 rounded-xl text-stone-400 hover:bg-stone-100 hover:text-brand-sage border border-transparent transition-all" title="تعديل">
+                                        <span class="material-symbols-outlined text-[20px]">edit</span>
+                                    </a>
+
+                                    <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="m-0 inline-block" onsubmit="return confirm('هل أنتِ متأكدة من رغبتك بحذف هذا القسم بالكامل؟');">
+                                        <button type="submit" class="p-2 rounded-xl text-stone-400 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 border border-transparent transition-all group/btn" title="حذف">
+                                            <span class="material-symbols-outlined text-[20px] transition-transform group-hover/btn:scale-110">delete</span>
+                                        </button>
                                     </form>
                                 </div>
                             </td>
+
                         </tr>
                     }
                 </tbody>
             </table>
+
+            @if (!Model.Any())
+            {
+                <div class="flex flex-col items-center justify-center text-center py-16 bg-stone-50 border-t border-stone-100">
+                    <span class="material-symbols-outlined text-stone-300 text-[48px] mb-3">category</span>
+                    <p class="text-lg font-bold text-stone-900 mb-1">لا توجد أقسام</p>
+                    <p class="text-sm font-medium text-stone-500">لم يتم إضافة أي تصنيفات للمنتجات حتى الآن، أو لا توجد نتائج مطابقة لبحثك.</p>
+                </div>
+            }
         </div>
-       
     </div>
-    
-</main>
+</div>
 
 @section Scripts {
     <script>
         const searchInput = document.getElementById('searchInput');
+        let timeout = null;
 
-        searchInput.addEventListener('input', function () {
-            let query = this.value;
+        if (searchInput) {
+            searchInput.addEventListener('input', function () {
+                clearTimeout(timeout);
+                let query = this.value;
 
-            fetch(`/Catalogs/Index?searchString=${encodeURIComponent(query)}`)
-                .then(response => response.text())
-                .then(html => {
-                    const parser = new DOMParser();
-                    const doc = parser.parseFromString(html, 'text/html');
-                    const newContainer = doc.getElementById('productTableContainer');
+                timeout = setTimeout(() => {
+                    const tableContainer = document.getElementById('productTableContainer');
+                    tableContainer.style.opacity = '0.5';
 
-                    if (newContainer) {
-                        document.getElementById('productTableContainer').innerHTML = newContainer.innerHTML;
-                    }
-                })
-                .catch(error => console.error('Error:', error));
-        });
+                    fetch(`/Catalogs/Index?searchString=${encodeURIComponent(query)}`)
+                        .then(response => response.text())
+                        .then(html => {
+                            const parser = new DOMParser();
+                            const doc = parser.parseFromString(html, 'text/html');
+                            const newContainer = doc.getElementById('productTableContainer');
+
+                            if (newContainer) {
+                                tableContainer.innerHTML = newContainer.innerHTML;
+                            }
+                            tableContainer.style.opacity = '1';
+                        })
+                        .catch(error => {
+                            console.error('Error:', error);
+                            tableContainer.style.opacity = '1';
+                        });
+                }, 300); // 300ms debounce
+            });
+        }
     </script>
 }

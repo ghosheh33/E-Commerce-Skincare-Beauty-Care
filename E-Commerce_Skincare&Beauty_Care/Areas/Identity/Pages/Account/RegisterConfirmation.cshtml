@@ -1,23 +1,55 @@
 ﻿@page
 @model RegisterConfirmationModel
 @{
-    ViewData["Title"] = "Register confirmation";
+    ViewData["Title"] = "تأكيد الحساب";
+    Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<h1>@ViewData["Title"]</h1>
-@{
-    if (@Model.DisplayConfirmAccountLink)
-    {
-<p>
-    This app does not currently have a real email sender registered, see <a href="https://aka.ms/aspaccountconf">these docs</a> for how to configure a real email sender.
-    Normally this would be emailed: <a id="confirm-link" href="@Model.EmailConfirmationUrl">Click here to confirm your account</a>
-</p>
-    }
-    else
-    {
-<p>
-        Please check your email to confirm your account.
-</p>
-    }
-}
+<div class="min-h-[70vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-brand-cream/30" dir="rtl">
+    <div class="max-w-md w-full bg-white p-8 md:p-10 rounded-[2.5rem] shadow-[0_10px_40px_-10px_rgba(59,89,61,0.1)] border border-stone-100 relative overflow-hidden text-center">
 
+        
+        <div class="absolute top-0 right-0 w-40 h-40 bg-brand-paleSage/40 rounded-full blur-3xl -mr-10 -mt-10 pointer-events-none"></div>
+
+        <div class="relative z-10 flex flex-col items-center">
+            
+            <div class="w-20 h-20 rounded-full bg-brand-paleSage text-brand-sage flex items-center justify-center mb-6 shadow-sm border border-brand-sage/20 relative">
+                <div class="absolute inset-0 rounded-full border-2 border-brand-sage/30 animate-pulse opacity-50"></div>
+                <span class="material-symbols-outlined text-[40px] relative z-10">mark_email_unread</span>
+            </div>
+
+            <h1 class="font-serif-ar text-3xl font-bold text-stone-900 mb-3">تأكيد البريد الإلكتروني</h1>
+
+            @{
+                if (@Model.DisplayConfirmAccountLink)
+                {
+                   
+                    <p class="text-sm text-stone-500 font-medium mb-6 leading-relaxed">
+                        نظام إرسال البريد الإلكتروني الفعلي غير مفعل حالياً (بيئة التطوير). يمكنك تأكيد حسابك مباشرة من خلال الرابط أدناه لتجربة النظام:
+                    </p>
+                    <a id="confirm-link" href="@Model.EmailConfirmationUrl" class="w-full bg-brand-sage text-white text-sm font-bold px-4 py-4 rounded-xl hover:bg-brand-darkSage shadow-md transition-all active:scale-95 flex items-center justify-center gap-2 mb-4">
+                        <span class="material-symbols-outlined text-[20px]">verified</span>
+                        <span>تأكيد الحساب فوراً (للتجربة)</span>
+                    </a>
+                }
+                else
+                {
+                    
+                    <p class="text-sm text-stone-500 font-medium mb-8 leading-relaxed">
+                        خطوة واحدة متبقية! لقد أرسلنا رسالة تأكيد إلى بريدك الإلكتروني. يرجى التحقق من صندوق الوارد (أو مجلد الرسائل غير المرغوب فيها <span class="font-mono">Spam</span>) والضغط على الرابط لتفعيل حسابك.
+                    </p>
+
+                    <a asp-page="./Login" class="w-full bg-brand-sage text-white text-sm font-bold px-4 py-4 rounded-xl hover:bg-brand-darkSage shadow-md transition-all active:scale-95 flex items-center justify-center gap-2 mb-4">
+                        <span class="material-symbols-outlined text-[20px]">login</span>
+                        <span>الذهاب لتسجيل الدخول</span>
+                    </a>
+                }
+            }
+
+            <!-- زر العودة للرئيسية المشترك -->
+            <a asp-controller="Home" asp-action="Index" class="text-sm font-bold text-stone-500 hover:text-brand-sage transition-colors py-2">
+                العودة للصفحة الرئيسية
+            </a>
+        </div>
+    </div>
+</div>

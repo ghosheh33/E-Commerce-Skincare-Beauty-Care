@@ -1,52 +1,87 @@
 ﻿@model Catalog
 
 @{
-    ViewData["Title"] = "Create";
+    ViewData["Title"] = "إضافة قسم جديد - شذى للمنتجات الطبيعية";
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
 }
 
-<div class="flex items-center justify-between border-b border-surface-variant">
-    <h1 class="font-headline-sm text-headline-sm text-primary">Add New Catalog</h1>
-</div>
+<div class="flex flex-col gap-8 pb-12 max-w-4xl mx-auto w-full text-right" dir="rtl">
 
-
-<form asp-action="Create" method="post" enctype="multipart/form-data" name="imageFile">
-    <div asp-validation-summary="All" class="text-danger font-bold mb-4"></div>
-    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-
-    <div class=" flex flex-col md:flex-row gap-8">
-        <!-- Left Column: Form Fields -->
-        <div class="flex-1 space-y-6">
-
-            <div>
-                <label asp-for="Name" class="block font-label-sm text-label-sm text-on-surface-variant mb-2 uppercase tracking-wider" for="Name">Name</label>
-                <input asp-for="Name" class="w-full bg-surface-container-lowest border border-tertiary/30 rounded-DEFAULT px-4 py-3 font-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors" placeholder="e.g. Radiance Serum" type="text">
-            </div>
-            
-            <!-- Description -->
-            <div>
-                <label asp-for="Description" class ="block font-label-sm text-label-sm text-on-surface-variant mb-2 uppercase tracking-wider" for="description">Description</label>
-                <input asp-for="Description" class="w-full bg-surface-container-lowest border border-tertiary/30 rounded-DEFAULT px-4 py-3 font-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors resize-none" placeholder="Briefly">
-            </div>
-            <div>
-                <label asp-for="ImageUrl" class="block font-label-sm text-label-sm text-on-surface-variant mb-2 uppercase tracking-wider" for="Image">Image</label>
-                <input asp-for="ImageUrl" accept="image/*" type="file" accept="image/*"
-                class="w-full bg-surface-container-lowest border border-tertiary/30 rounded-DEFAULT px-4 py-3 font-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors" >
-                <span asp-validation-for="ImageUrl" class="text-error text-sm mt-1 block"></span>
-            </div>
-           
+    <!-- =====================================
+         PAGE HEADER
+    ====================================== -->
+    <div class="flex flex-col gap-2 bg-brand-cream/30 p-8 rounded-[2rem] border border-brand-warmLinen shadow-sm mb-2">
+        <div class="flex items-center gap-2 text-brand-lavender font-bold text-xs uppercase tracking-widest">
+            <span class="material-symbols-outlined text-[18px]">category</span>
+            <span>إدارة النظام والمخزون</span>
         </div>
-
-
+        <h1 class="font-serif-ar text-3xl md:text-4xl text-stone-900 font-bold mt-1">إضافة قسم جديد</h1>
+        <p class="text-sm text-stone-600 max-w-2xl font-medium mt-1">
+            قومي بإضافة تصنيف جديد لترتيب المنتجات وتسهيل وصول العميلات لمستحضرات العناية العضوية.
+        </p>
     </div>
 
-    <!-- Footer -->
-    <button class="px-6 py-3 mt-5  bg-primary text-on-primary font-label-md text-label-md rounded-DEFAULT hover:opacity-90 transition-opacity duration-200 shadow-sm flex items-center gap-2" type="submit">
-        <span class="material-symbols-outlined text-[18px]" data-icon="check">check</span>
-        Add Catalog
-    </button>
+    <!-- =====================================
+         CREATE FORM
+    ====================================== -->
+    <div class="bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-stone-100 relative overflow-hidden">
 
-</form>
+        <!-- Decorative Background -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-brand-paleSage/30 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
+
+        <form asp-action="Create" method="post" enctype="multipart/form-data" class="relative z-10 space-y-6">
+
+            <!-- Validation Summaries -->
+            <div asp-validation-summary="All" class="text-rose-700 text-sm font-bold mb-6 p-4 bg-rose-50 border border-rose-200 rounded-xl hidden empty:hidden"></div>
+
+            <div class="grid grid-cols-1 gap-6">
+
+                <!-- Name -->
+                <div class="flex flex-col gap-2">
+                    <label asp-for="Name" class="text-xs text-brand-sage uppercase tracking-widest font-bold">اسم القسم</label>
+                    <input asp-for="Name" placeholder="مثال: مستخلصات الألوفيرا الطازجة" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-900 text-sm focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all" />
+                    <span asp-validation-for="Name" class="text-rose-500 text-xs font-bold mt-1"></span>
+                </div>
+
+                <!-- Description -->
+                <div class="flex flex-col gap-2">
+                    <label asp-for="Description" class="text-xs text-brand-sage uppercase tracking-widest font-bold">وصف القسم</label>
+                    <textarea asp-for="Description" rows="4" placeholder="اكتبي وصفاً موجزاً عن هذا القسم وما يميز منتجاته الطبيعية..." class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-900 text-sm focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all resize-none"></textarea>
+                    <span asp-validation-for="Description" class="text-rose-500 text-xs font-bold mt-1"></span>
+                </div>
+
+                <!-- Image Upload (Styled File Input) -->
+                <div class="flex flex-col gap-2 mt-2">
+                    <label asp-for="ImageUrl" class="text-xs text-brand-sage uppercase tracking-widest font-bold">صورة القسم (Catalogue Image)</label>
+
+                    <div class="relative w-full bg-stone-50 border border-stone-200 border-dashed rounded-xl px-4 py-8 flex flex-col items-center justify-center text-center hover:bg-stone-100 transition-colors group">
+                        <span class="material-symbols-outlined text-stone-300 group-hover:text-brand-sage transition-colors text-[40px] mb-2">cloud_upload</span>
+                        <span class="text-sm font-bold text-stone-700 mb-1">ارفعي صورة الغلاف للقسم من هنا</span>
+                        <span class="text-[11px] text-stone-500 font-medium mb-5">الصيغ المدعومة: JPG, PNG (يُفضل استخدام خلفيات طبيعية أو محايدة)</span>
+
+                        <input asp-for="ImageUrl" type="file" accept="image/*" class="block w-full max-w-sm text-sm text-stone-500 file:ml-4 file:py-2 file:px-5 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-brand-paleSage file:text-brand-sage hover:file:bg-brand-sage/20 transition-all cursor-pointer text-left" dir="ltr" />
+                    </div>
+
+                    <span asp-validation-for="ImageUrl" class="text-rose-500 text-xs font-bold mt-1 block"></span>
+                </div>
+
+            </div>
+
+            <!-- Buttons -->
+            <div class="flex flex-col-reverse sm:flex-row items-center justify-end gap-3 pt-6 border-t border-stone-100 mt-8">
+                <a asp-action="Index" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-full text-sm font-bold text-stone-600 border border-stone-200 bg-white hover:bg-stone-50 transition-colors shadow-sm">
+                    إلغاء
+                </a>
+                <button type="submit" class="w-full sm:w-auto bg-brand-sage text-white text-sm font-bold px-10 py-3.5 rounded-full hover:bg-brand-darkSage shadow-md transition-all active:scale-95 flex items-center justify-center gap-2">
+                    <span class="material-symbols-outlined text-[18px]">check_circle</span>
+                    <span>حفظ وإضافة القسم</span>
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
 @section Scripts {
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");

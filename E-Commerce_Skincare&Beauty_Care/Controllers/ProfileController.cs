@@ -1,8 +1,10 @@
-﻿using E_Commerce_Skincare_Beauty_Care.Models;
+﻿using E_Commerce_Skincare_Beauty_Care.Data;
+using E_Commerce_Skincare_Beauty_Care.Models;
 using E_Commerce_Skincare_Beauty_Care.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace E_Commerce_Skincare_Beauty_Care.Controllers
 {
@@ -10,18 +12,16 @@ namespace E_Commerce_Skincare_Beauty_Care.Controllers
     public class ProfileController : Controller
     {
         private readonly UserManager<ApplicationUser> _userManager;
+        private readonly ApplicationDbContext _context;
 
 
         public ProfileController(
-            UserManager<ApplicationUser> userManager)
+            UserManager<ApplicationUser> userManager, ApplicationDbContext context)
         {
             _userManager = userManager;
+            _context = context;
         }
 
-
-        // =========================================
-        // GET: /Profile
-        // =========================================
         [HttpGet]
         public async Task<IActionResult> Index()
         {
@@ -51,11 +51,6 @@ namespace E_Commerce_Skincare_Beauty_Care.Controllers
         }
 
 
-
-        // =========================================
-        // POST: /Profile
-        // Save Profile Changes
-        // =========================================
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Index(
@@ -112,11 +107,34 @@ namespace E_Commerce_Skincare_Beauty_Care.Controllers
             }
 
 
-            TempData["ProfileSuccess"] =
+            TempData["Success"] =
                 "Your profile has been updated successfully.";
 
 
             return RedirectToAction(nameof(Index));
+        }
+
+        public async Task<IActionResult> Notifications()
+        {
+            var user = await _userManager.GetUserAsync(User);
+            if (user == null) return Challenge();
+
+            var notifications = await _context.Notifications
+                .Where(n => n.UserId == user.Id || n.UserId == null)
+                .OrderByDescending(n => n.CreatedAt)
+                .ToListAsync();
+
+            var unreadNotifications = notifications.Where(n => !n.IsRead).ToList();
+            if (unreadNotifications.Any())
+            {
+                foreach (var notification in unreadNotifications)
+                {
+                    notification.IsRead = true;
+                }
+                await _context.SaveChangesAsync();
+            }
+
+            return View(notifications);
         }
     }
 }

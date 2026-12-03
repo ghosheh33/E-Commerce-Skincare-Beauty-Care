@@ -1,0 +1,137 @@
+﻿@inject ISiteSettingsService SettingsService
+@{
+    ViewData["Title"] = "سياسة الاسترجاع والاستبدال";
+    var settings = await SettingsService.GetSettingsAsync();
+}
+@if (string.IsNullOrEmpty(settings.ReturnPolicy))
+{
+<div class="bg-brand-cream/30 min-h-screen pt-24 md:pt-32 pb-24" dir="rtl">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- =====================================
+             PAGE HEADER
+        ====================================== -->
+        <div class="text-center mb-12">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-paleSage text-brand-sage mb-6 shadow-sm border border-brand-sage/20">
+                <span class="material-symbols-outlined text-[32px]">assignment_return</span>
+            </div>
+            <h1 class="font-serif-ar text-3xl md:text-5xl text-stone-900 font-bold mb-4">
+                سياسة الاسترجاع والاستبدال
+            </h1>
+            <p class="text-stone-500 text-sm md:text-base max-w-2xl mx-auto leading-relaxed font-medium">
+                    في "@settings.SiteName"، رضاكِ وسلامتكِ هما أولويتنا القصوى. نظراً لطبيعة مستحضرات العناية بالبشرة وحرصاً منا على الصحة العامة، قمنا بصياغة سياسة استرجاع تضمن حقوقكِ وتلبي تطلعاتكِ.
+            </p>
+        </div>
+
+        <!-- =====================================
+             CONTENT CARD
+        ====================================== -->
+        <div class="bg-white rounded-[2rem] md:rounded-[3rem] p-6 md:p-12 lg:p-16 shadow-[0_10px_40px_-10px_rgba(59,89,61,0.08)] border border-stone-100 relative overflow-hidden">
+            
+            <!-- Decorative Elements -->
+            <div class="absolute top-0 right-0 w-64 h-64 bg-brand-lavender/5 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
+            <div class="absolute bottom-0 left-0 w-64 h-64 bg-brand-paleSage/30 rounded-full blur-3xl -ml-20 -mb-20 pointer-events-none"></div>
+
+            <div class="relative z-10 space-y-10 text-stone-700">
+                
+                <!-- Section 1 -->
+                <section>
+                    <h2 class="flex items-center gap-2 font-serif-ar text-xl md:text-2xl font-bold text-stone-900 mb-4 pb-2 border-b border-stone-100">
+                        <span class="material-symbols-outlined text-brand-sage">rule</span>
+                        1. الشروط الأساسية للاسترجاع والاستبدال
+                    </h2>
+                    <ul class="list-disc list-inside text-sm leading-relaxed space-y-2 text-stone-600 font-medium mr-2">
+                        <li>يمكنكِ تقديم طلب استرجاع أو استبدال خلال <strong class="text-stone-800">3 أيام</strong> من تاريخ استلام الطلب.</li>
+                        <li>يجب أن يكون المنتج في <strong class="text-stone-800">حالته الأصلية تماماً</strong>، غير مستخدم، ولم يتم فتح الغلاف البلاستيكي أو الختم الأمني الخاص به.</li>
+                        <li>يجب إرفاق فاتورة الشراء الأصلية أو رقم الطلب مع الطلب المسترجع.</li>
+                    </ul>
+                </section>
+
+                <!-- Section 2 -->
+                <section>
+                    <h2 class="flex items-center gap-2 font-serif-ar text-xl md:text-2xl font-bold text-stone-900 mb-4 pb-2 border-b border-stone-100">
+                        <span class="material-symbols-outlined text-brand-sage">health_and_safety</span>
+                        2. منتجات لا يمكن استرجاعها
+                    </h2>
+                    <p class="text-sm leading-relaxed mb-3 font-medium text-stone-600">
+                        لأسباب تتعلق بالصحة والسلامة العامة (النظافة الشخصية)، نعتذر عن قبول استرجاع أو استبدال الحالات التالية:
+                    </p>
+                    <ul class="list-disc list-inside text-sm leading-relaxed space-y-2 text-stone-600 font-medium mr-2">
+                        <li>المنتجات التي تم فتحها، أو استخدامها، أو إزالة ختم الأمان عنها.</li>
+                        <li>المنتجات التي تم تخزينها بشكل خاطئ من قبل العميل مما أدى لفسادها (مثل التعرض لحرارة عالية).</li>
+                        <li>المنتجات المخفضة ضمن عروض "التصفية النهائية" أو "المبيعات الكبرى" (إلا إذا كانت تالفة).</li>
+                    </ul>
+                </section>
+
+                <!-- Section 3 -->
+                <section>
+                    <h2 class="flex items-center gap-2 font-serif-ar text-xl md:text-2xl font-bold text-stone-900 mb-4 pb-2 border-b border-stone-100">
+                        <span class="material-symbols-outlined text-brand-sage">inventory_2</span>
+                        3. المنتجات التالفة أو الخاطئة
+                    </h2>
+                    <p class="text-sm leading-relaxed font-medium text-stone-600">
+                        إذا استلمتِ منتجاً تالفاً نتيجة الشحن، أو كان المنتج يختلف عما قمتِ بطلبه، فإننا <strong class="text-brand-sage">نتحمل المسؤولية كاملة</strong>. يرجى التواصل معنا خلال 24 ساعة من الاستلام مع إرفاق صور واضحة للمنتج التالف أو الخاطئ. سنقوم بإرسال مندوبنا لاستبدال المنتج مجاناً وبدون أي رسوم شحن إضافية عليكِ.
+                    </p>
+                </section>
+
+                <!-- Section 4 -->
+                <section>
+                    <h2 class="flex items-center gap-2 font-serif-ar text-xl md:text-2xl font-bold text-stone-900 mb-4 pb-2 border-b border-stone-100">
+                        <span class="material-symbols-outlined text-brand-sage">account_balance_wallet</span>
+                        4. آلية استرداد الأموال والتكاليف
+                    </h2>
+                    <ul class="list-disc list-inside text-sm leading-relaxed space-y-2 text-stone-600 font-medium mr-2">
+                        <li>في حال كان الاسترجاع بسبب تغيير رأيكِ (وكان المنتج مغلقاً)، سيتم خصم <strong class="text-stone-800">رسوم الشحن والتوصيل</strong> من المبلغ المسترد.</li>
+                        <li>بمجرد استلامنا للمنتج المرتجع وفحصه للتأكد من سلامته، سيتم تحويل المبلغ المستحق.</li>
+                        <li>يتم استرداد الأموال عبر التحويل البنكي أو المحافظ الإلكترونية (مثل CliQ) خلال <strong class="text-stone-800">3 إلى 7 أيام عمل</strong> من تاريخ استلامنا للمنتج.</li>
+                    </ul>
+                </section>
+
+                <!-- Section 5 -->
+                <section>
+                    <h2 class="flex items-center gap-2 font-serif-ar text-xl md:text-2xl font-bold text-stone-900 mb-4 pb-2 border-b border-stone-100">
+                        <span class="material-symbols-outlined text-brand-sage">support_agent</span>
+                        5. خطوات تقديم طلب الاسترجاع
+                    </h2>
+                    <ol class="list-decimal list-inside text-sm leading-relaxed space-y-2 text-stone-600 font-medium mr-2">
+                        <li>تواصلي مع فريق خدمة العملاء عبر تطبيق الواتساب أو البريد الإلكتروني.</li>
+                        <li>زودّينا برقم الطلب وصورة للمنتج (في حال كان تالفاً أو خاطئاً).</li>
+                        <li>سيقوم فريقنا بمراجعة الطلب وتحديد موعد لاستلام المنتج من قبل شركة الشحن.</li>
+                    </ol>
+                </section>
+                
+                <!-- Contact Section -->
+                <section class="bg-brand-cream/40 rounded-2xl p-6 md:p-8 border border-brand-warmLinen mt-8 text-center sm:text-right">
+                    <h3 class="font-serif-ar text-lg font-bold text-stone-900 mb-2">لتقديم طلب استرجاع أو استبدال</h3>
+                    <p class="text-sm text-stone-600 font-medium mb-4">
+                            فريق @settings.SiteName.Split(' ')[0] متواجد دائماً لخدمتكِ وتسهيل كافة الإجراءات.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-start">
+                            <a href="mailto:@settings.SupportEmail" class="inline-flex items-center justify-center gap-2 bg-white border border-stone-200 text-stone-700 px-6 py-3 rounded-xl text-sm font-bold hover:border-brand-sage hover:text-brand-sage transition-colors shadow-sm">
+                                <span class="material-symbols-outlined text-[18px]">mail</span>
+                                @settings.SupportEmail
+                            </a>
+                        <a href="https://wa.me/@settings.SupportPhone" target="_blank" class="inline-flex items-center justify-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-700 px-6 py-3 rounded-xl text-sm font-bold hover:bg-emerald-100 transition-colors shadow-sm">
+                            <span class="material-symbols-outlined text-[18px]">chat</span>
+                            التواصل عبر واتساب
+                        </a>
+                          
+                    </div>
+                </section>
+
+            </div>
+        </div>
+
+        <div class="text-center mt-8">
+            <p class="text-xs text-stone-400 font-medium">آخر تحديث: @DateTime.Now.ToString("dd MMMM yyyy")</p>
+        </div>
+
+    </div>
+</div>
+}
+else
+{
+    <pre class="m-10 p-4 bg-gray-50 rounded-lg text-sm font-mono whitespace-pre-wrap break-words shadow-sm border border-gray-200">
+        @settings.ReturnPolicy
+            </pre>
+}

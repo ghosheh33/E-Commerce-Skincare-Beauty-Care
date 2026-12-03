@@ -1,0 +1,135 @@
+﻿@inject ISiteSettingsService SettingsService
+@{
+    ViewData["Title"] = "سياسة الشحن والتوصيل";
+    var settings = await SettingsService.GetSettingsAsync();
+}
+@if (string.IsNullOrEmpty(settings.ShippingPolicy))
+{
+    <div class="bg-brand-cream/30 min-h-screen pt-24 md:pt-32 pb-24" dir="rtl">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- =====================================
+             PAGE HEADER
+        ====================================== -->
+        <div class="text-center mb-12">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-paleSage text-brand-sage mb-6 shadow-sm border border-brand-sage/20">
+                <span class="material-symbols-outlined text-[32px]">local_shipping</span>
+            </div>
+            <h1 class="font-serif-ar text-3xl md:text-5xl text-stone-900 font-bold mb-4">
+                سياسة الشحن والتوصيل
+            </h1>
+            <p class="text-stone-500 text-sm md:text-base max-w-2xl mx-auto leading-relaxed font-medium">
+                    في "@settings.SiteName.Split(' ')[0]"، ندرك أنكِ متحمسة للبدء بروتين العناية الخاص بكِ. لذلك، نحرص على تجهيز طلباتكِ بحب وعناية فائقة، وإيصالها إلى باب منزلكِ بأسرع وقت ممكن وبأفضل حالة.
+            </p>
+        </div>
+
+        <!-- =====================================
+             CONTENT CARD
+        ====================================== -->
+        <div class="bg-white rounded-[2rem] md:rounded-[3rem] p-6 md:p-12 lg:p-16 shadow-[0_10px_40px_-10px_rgba(59,89,61,0.08)] border border-stone-100 relative overflow-hidden">
+            
+            <!-- Decorative Elements -->
+            <div class="absolute top-0 right-0 w-64 h-64 bg-brand-lavender/5 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
+            <div class="absolute bottom-0 left-0 w-64 h-64 bg-brand-paleSage/30 rounded-full blur-3xl -ml-20 -mb-20 pointer-events-none"></div>
+
+            <div class="relative z-10 space-y-10 text-stone-700">
+                
+                <!-- Section 1 -->
+                <section>
+                    <h2 class="flex items-center gap-2 font-serif-ar text-xl md:text-2xl font-bold text-stone-900 mb-4 pb-2 border-b border-stone-100">
+                        <span class="material-symbols-outlined text-brand-sage">map</span>
+                        1. مناطق التوصيل
+                    </h2>
+                    <p class="text-sm leading-relaxed mb-3 font-medium text-stone-600">
+                        نفخر بتقديم خدمة التوصيل لتغطي <strong class="text-stone-800">كافة محافظات ومناطق المملكة</strong>، من خلال شراكتنا مع أفضل شركات الشحن الموثوقة لضمان وصول مستحضراتكِ بأمان.
+                    </p>
+                </section>
+
+                <!-- Section 2 -->
+                <section>
+                    <h2 class="flex items-center gap-2 font-serif-ar text-xl md:text-2xl font-bold text-stone-900 mb-4 pb-2 border-b border-stone-100">
+                        <span class="material-symbols-outlined text-brand-sage">schedule</span>
+                        2. مدة التجهيز والتوصيل
+                    </h2>
+                    <p class="text-sm leading-relaxed mb-3 font-medium text-stone-600">
+                        يبدأ فريقنا بتجهيز طلبكِ فور تأكيده. تستغرق أوقات التوصيل المعتادة:
+                    </p>
+                    <ul class="list-disc list-inside text-sm leading-relaxed space-y-2 text-stone-600 font-medium mr-2">
+                        <li><strong class="text-stone-800">داخل العاصمة (عمان):</strong> من 24 إلى 48 ساعة عمل.</li>
+                        <li><strong class="text-stone-800">باقي المحافظات:</strong> من 2 إلى 4 أيام عمل.</li>
+                        <li>(أيام العمل الرسمية هي من الأحد إلى الخميس، وتستثنى أيام الجمعة والسبت والعطل الرسمية).</li>
+                    </ul>
+                </section>
+
+                <!-- Section 3 -->
+                <section>
+                    <h2 class="flex items-center gap-2 font-serif-ar text-xl md:text-2xl font-bold text-stone-900 mb-4 pb-2 border-b border-stone-100">
+                        <span class="material-symbols-outlined text-brand-sage">payments</span>
+                        3. رسوم الشحن والتوصيل
+                    </h2>
+                    <ul class="list-disc list-inside text-sm leading-relaxed space-y-2 text-stone-600 font-medium mr-2">
+                        <li>تختلف رسوم التوصيل بناءً على المنطقة والمحافظة التي يتم الشحن إليها.</li>
+                        <li>سيتم حساب وعرض <strong class="text-stone-800">رسوم التوصيل النهائية بوضوح</strong> في صفحة الدفع (Checkout) قبل تأكيدكِ للطلب.</li>
+                        <li>نقدم خدمة <span class="bg-brand-paleSage text-brand-darkSage px-2 py-0.5 rounded font-bold">التوصيل المجاني</span> للطلبات التي تتجاوز قيمتها حداً معيناً (يتم الإعلان عنه ضمن عروض المتجر).</li>
+                    </ul>
+                </section>
+
+                <!-- Section 4 -->
+                <section>
+                    <h2 class="flex items-center gap-2 font-serif-ar text-xl md:text-2xl font-bold text-stone-900 mb-4 pb-2 border-b border-stone-100">
+                        <span class="material-symbols-outlined text-brand-sage">location_searching</span>
+                        4. تتبع الطلب
+                    </h2>
+                    <p class="text-sm leading-relaxed font-medium text-stone-600">
+                        لتبقي على اطلاع دائم، يمكنكِ متابعة حالة طلبكِ خطوة بخطوة من خلال لوحة التحكم الخاصة بكِ. اذهبي إلى قسم <a asp-controller="Checkout" asp-action="MyOrders" class="text-brand-sage font-bold hover:underline">سجل الطلبات</a>، حيث ستجدين تحديثات فورية لحالة الطلب (قيد المعالجة، قيد التوصيل، تم التسليم). كما سيقوم مندوب التوصيل بالتواصل معكِ هاتفياً قبل الوصول.
+                    </p>
+                </section>
+
+                <!-- Section 5 -->
+                <section>
+                    <h2 class="flex items-center gap-2 font-serif-ar text-xl md:text-2xl font-bold text-stone-900 mb-4 pb-2 border-b border-stone-100">
+                        <span class="material-symbols-outlined text-brand-sage">info</span>
+                        5. ملاحظات هامة لضمان سلاسة التوصيل
+                    </h2>
+                    <ul class="list-disc list-inside text-sm leading-relaxed space-y-2 text-stone-600 font-medium mr-2">
+                        <li>يرجى التأكد من كتابة <strong class="text-stone-800">رقم هاتف فعال</strong> والعنوان التفصيلي بدقة (اسم الشارع، رقم العمارة، رقم الشقة).</li>
+                        <li>عدم الرد على اتصالات مندوب التوصيل قد يؤدي إلى تأخير استلامكِ للطلب أو إعادته إلى مستودعاتنا.</li>
+                        <li>في حال واجهتِ أي تأخير غير معتاد، يرجى التواصل مع فريق الدعم الفني فوراً وسنقوم بمتابعة الأمر مع شركة الشحن.</li>
+                    </ul>
+                </section>
+                
+                <!-- Contact Section -->
+                <section class="bg-brand-cream/40 rounded-2xl p-6 md:p-8 border border-brand-warmLinen mt-8 text-center sm:text-right">
+                    <h3 class="font-serif-ar text-lg font-bold text-stone-900 mb-2">هل تواجهين مشكلة في توصيل طلبكِ؟</h3>
+                    <p class="text-sm text-stone-600 font-medium mb-4">
+                        فريقنا متواجد دائماً لمساعدتكِ في متابعة طلباتكِ وحل أي مشكلة قد تطرأ.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-start">
+                            <a href="mailto:@settings.SupportEmail" class="inline-flex items-center justify-center gap-2 bg-white border border-stone-200 text-stone-700 px-6 py-3 rounded-xl text-sm font-bold hover:border-brand-sage hover:text-brand-sage transition-colors shadow-sm">
+                                <span class="material-symbols-outlined text-[18px]">mail</span>
+                                @settings.SupportEmail
+                            </a>
+                        <a href="https://wa.me/@settings.SupportPhone" target="_blank" class="inline-flex items-center justify-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-700 px-6 py-3 rounded-xl text-sm font-bold hover:bg-emerald-100 transition-colors shadow-sm">
+                            <span class="material-symbols-outlined text-[18px]">chat</span>
+                            متابعة الطلب عبر الواتساب
+                        </a>
+                        
+                    </div>
+                </section>
+
+            </div>
+        </div>
+
+        <div class="text-center mt-8">
+            <p class="text-xs text-stone-400 font-medium">آخر تحديث: @DateTime.Now.ToString("dd MMMM yyyy")</p>
+        </div>
+
+    </div>
+</div>
+}
+else
+{
+    <pre class="m-10 p-4 bg-gray-50 rounded-lg text-sm font-mono whitespace-pre-wrap break-words shadow-sm border border-gray-200">
+        @settings.ShippingPolicy
+                </pre>
+}

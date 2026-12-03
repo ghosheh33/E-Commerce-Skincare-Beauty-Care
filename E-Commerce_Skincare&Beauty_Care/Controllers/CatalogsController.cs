@@ -31,15 +31,15 @@ namespace E_Commerce_Skincare_Beauty_Care.Controllers
                 return Problem("Entity set 'ApplicationDbContext.Catalogs' is null.");
             }
             ViewData["CurrentFilter"] = searchString;
-            var catalogs = from Catalog in _context.Catalogs
-                           select Catalog;
+            
+            var catalogs= await _context.Catalogs.OrderByDescending(x=>x.Id).ToListAsync();
 
             if (!string.IsNullOrEmpty(searchString))
             {
-                catalogs = catalogs.Where(s => s.Name!.Contains(searchString) || s.Description!.Contains(searchString));
+                catalogs = catalogs.Where(s => s.Name!.Contains(searchString) || s.Description!.Contains(searchString)).ToList();
             }
 
-            return View(await catalogs.ToListAsync());
+            return View(catalogs);
 
            
         }
@@ -167,7 +167,7 @@ namespace E_Commerce_Skincare_Beauty_Care.Controllers
                         throw;
                     }
                 }
-                TempData["Success"] = "The catalog has been successfully updated.";
+                TempData["Success"] = "تم تحديث الفئة بنجاح";
                 return RedirectToAction(nameof(Index));
             }
             return View(catalog);
@@ -201,14 +201,25 @@ namespace E_Commerce_Skincare_Beauty_Care.Controllers
                 return Problem("Entity set 'ApplicationDbContext.Catalogs'  is null.");
             }
             var catalog = await _context.Catalogs.FindAsync(id);
-            if (catalog != null)
+            if (catalog == null)
+            {
+                return NotFound();
+            }
+
+            try
             {
                 _context.Catalogs.Remove(catalog);
+                await _context.SaveChangesAsync();
+
+                TempData["Success"] = "تم حذف القسم بنجاح.";
+                return RedirectToAction(nameof(Index));
             }
-            
-            await _context.SaveChangesAsync();
-            TempData["Success"] = "The catalog was successfully deleted";
-            return RedirectToAction(nameof(Index));
+            catch (DbUpdateException)
+            {
+                TempData["Error"] = "لا يمكن حذف هذا القسم لأنه يحتوي على منتجات مرتبطة بطلبات فواتير سابقة. للحفاظ على السجلات المالية، يرجى إخفاء القسم أو المنتجات بدلاً من حذفها.";
+
+                return RedirectToAction(nameof(Index));
+            }
         }
 
         private bool CatalogExists(int id)

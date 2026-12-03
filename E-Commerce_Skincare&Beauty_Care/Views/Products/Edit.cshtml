@@ -1,136 +1,184 @@
 ﻿@model Product
 
 @{
-    ViewData["Title"] = "Edit";
+    ViewData["Title"] = "تعديل المنتج - شذى للمنتجات الطبيعية";
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
 
     var currentMainImage = Model.Images?.FirstOrDefault(i => i.IsMainImage);
     var currentSecondaryImages = Model.Images?.Where(i => !i.IsMainImage).ToList();
 }
 
-<div class="flex items-center justify-between border-b border-surface-variant pb-4 mb-6">
-    <h1 class="font-headline-sm text-headline-sm">Edit Product</h1>
-</div>
+<div class="flex flex-col gap-8 pb-12 max-w-6xl mx-auto w-full text-right" dir="rtl">
 
-<form asp-action="Edit" enctype="multipart/form-data">
-    <div asp-validation-summary="All" class="text-danger font-bold mb-4"></div>
-    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-
-    <div class="flex flex-col md:flex-row gap-8">
-        <!-- Left Column: Form Fields -->
-        <div class="flex-1 space-y-6">
-            <input type="hidden" asp-for="Id" />
-
-            <div>
-                <label asp-for="Name" class="block font-label-sm text-label-sm text-on-surface-variant mb-2 uppercase tracking-wider">Product Name</label>
-                <input asp-for="Name" class="w-full bg-surface-container-lowest border border-tertiary/30 rounded-DEFAULT px-4 py-3 font-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors" placeholder="e.g. Radiance Serum" type="text">
-                <span asp-validation-for="Name" class="text-danger"></span>
-            </div>
-
-            <!-- Category -->
-            <div>
-                <label class="block font-label-sm text-label-sm text-on-surface-variant mb-2 uppercase tracking-wider">Category</label>
-                <div class="relative">
-                    <select class="w-full bg-surface-container-lowest border border-tertiary/30 rounded-DEFAULT px-4 py-3 font-body-md text-on-surface appearance-none focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors"
-                            asp-for="CatalogId" asp-items="ViewBag.CatalogId"></select>
-                    <span asp-validation-for="CatalogId" class="text-danger"></span>
-                </div>
-            </div>
-
-            <!-- Description -->
-            <div>
-                <label class="block font-label-sm text-label-sm text-on-surface-variant mb-2 uppercase tracking-wider">Description</label>
-                <input asp-for="Description" class="w-full bg-surface-container-lowest border border-tertiary/30 rounded-DEFAULT px-4 py-3 font-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors resize-none" placeholder="Briefly">
-                <span asp-validation-for="Description" class="text-danger"></span>
-            </div>
-
-            <!-- Price & Stock Row -->
-            <div class="flex flex-col sm:flex-row gap-6">
-                <div class="flex-1">
-                    <label class="block font-label-sm text-label-sm text-on-surface-variant mb-2 uppercase tracking-wider">Price ($)</label>
-                    <input asp-for="Price" class="w-full bg-surface-container-lowest border border-tertiary/30 rounded-DEFAULT px-4 py-3 font-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors" min="0" placeholder="0.00" step="0.01">
-                    <span asp-validation-for="Price" class="text-danger"></span>
-                </div>
-                <div class="flex-1">
-                    <label class="block font-label-sm text-label-sm text-on-surface-variant mb-2 uppercase tracking-wider">Stock Quantity</label>
-                    <input asp-for="StockQuantity" class="w-full bg-surface-container-lowest border border-tertiary/30 rounded-DEFAULT px-4 py-3 font-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors" min="0" placeholder="0">
-                    <span asp-validation-for="StockQuantity" class="text-danger"></span>
-                </div>
-            </div>
+    <!-- =====================================
+         PAGE HEADER
+    ====================================== -->
+    <div class="flex flex-col gap-2 bg-brand-cream/30 p-8 rounded-[2rem] border border-brand-warmLinen shadow-sm mb-2">
+        <div class="flex items-center gap-2 text-brand-lavender font-bold text-xs uppercase tracking-widest">
+            <span class="material-symbols-outlined text-[18px]">inventory_2</span>
+            <span>إدارة المنتجات والمخزون</span>
         </div>
+        <h1 class="font-serif-ar text-3xl md:text-4xl text-stone-900 font-bold mt-1">تعديل بيانات المنتج</h1>
+        <p class="text-sm text-stone-600 max-w-2xl font-medium mt-1">
+            قومي بتحديث بيانات المستحضر، مراجعة السعر والمخزون، التحكم في ظهوره، أو تعديل الصور المرفقة في المتجر.
+        </p>
+    </div>
 
-        <!-- Right Column: Media Upload (Main & Secondary Inputs) -->
-        <div class="w-full md:w-1/3 flex flex-col space-y-6">
+    <!-- =====================================
+         EDIT FORM
+    ====================================== -->
+    <form asp-action="Edit" method="post" enctype="multipart/form-data" class="relative z-10">
 
-            <!-- Main Image Input Section -->
-            <div>
-                <label class="block font-label-sm text-label-sm text-on-surface-variant mb-2 uppercase tracking-wider">Main Image</label>
-                <label id="mainImageDropzone" class="relative overflow-hidden border-2 border-dashed border-tertiary/30 rounded-lg flex flex-col items-center justify-center p-4 bg-surface-container hover:bg-surface-container-high transition-colors cursor-pointer group h-40">
+        <!-- Validation Summaries -->
+        <div asp-validation-summary="All" class="text-rose-700 text-sm font-bold mb-6 p-4 bg-rose-50 border border-rose-200 rounded-xl hidden empty:hidden"></div>
 
-                    <!-- إخفاء الأيقونة إذا كانت هناك صورة رئيسية موجودة مسبقاً -->
-                    <div id="mainImagePlaceholder" class="flex flex-col items-center justify-center @(currentMainImage != null ? "hidden" : "")">
-                        <span class="material-symbols-outlined text-3xl text-secondary group-hover:text-primary transition-colors mb-2" data-icon="star">star</span>
-                        <span class="font-label-md text-label-md text-on-surface-variant text-center mb-1">Upload Main Image</span>
-                        <span class="font-label-sm text-label-sm text-secondary text-center">Featured product view</span>
+        <!-- Hidden ID for Update -->
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" name="Url" value="@Context.Request.Query["Url"]" />
+        <div class="flex flex-col lg:flex-row gap-8">
+
+            <!-- Right Column (Form Fields) -->
+            <div class="flex-1 bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-stone-100 relative overflow-hidden h-fit">
+                <!-- Decorative Background -->
+                <div class="absolute top-0 right-0 w-64 h-64 bg-brand-paleSage/30 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
+
+                <div class="space-y-6 relative z-10">
+                    <!-- Product Name -->
+                    <div class="flex flex-col gap-2">
+                        <label asp-for="Name" class="text-xs text-brand-sage uppercase tracking-widest font-bold">اسم المنتج</label>
+                        <input asp-for="Name" placeholder="مثال: سيروم اللافندر المجدد للخلايا" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-900 text-sm focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all" />
+                        <span asp-validation-for="Name" class="text-rose-500 text-xs font-bold mt-1"></span>
                     </div>
 
-                    <!-- عرض الصورة الرئيسية الحالية أو الجديدة -->
-                    <img id="mainImagePreview" src="@(currentMainImage?.ImageUrl)" class="absolute inset-0 w-full h-full object-cover @(currentMainImage != null ? "" : "hidden")" alt="Main Image Preview">
+                    <!-- Category -->
+                    <div class="flex flex-col gap-2">
+                        <label asp-for="CatalogId" class="text-xs text-brand-sage uppercase tracking-widest font-bold">القسم (التصنيف)</label>
+                        <div class="relative">
+                            <select asp-for="CatalogId" asp-items="ViewBag.CatalogId" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-900 text-sm focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all appearance-none cursor-pointer"></select>
+                            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none text-[20px]">expand_more</span>
+                        </div>
+                        <span asp-validation-for="CatalogId" class="text-rose-500 text-xs font-bold mt-1"></span>
+                    </div>
 
-                    <!-- تم إضافة name للربط مع السيرفر -->
-                    <input type="file" name="MainImage" id="mainImage" accept="image/*" class="hidden">
-                </label>
-            </div>
+                    <!-- Description -->
+                    <div class="flex flex-col gap-2">
+                        <label asp-for="Description" class="text-xs text-brand-sage uppercase tracking-widest font-bold">وصف المستحضر</label>
+                        <textarea asp-for="Description" rows="4" placeholder="اكتبي وصفاً جذاباً عن المكونات، الفوائد، وطريقة الاستخدام..." class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-900 text-sm focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all resize-none"></textarea>
+                        <span asp-validation-for="Description" class="text-rose-500 text-xs font-bold mt-1"></span>
+                    </div>
 
-            <!-- Secondary Images Input Section -->
-            <div>
-                <label class="block font-label-sm text-label-sm text-on-surface-variant mb-2 uppercase tracking-wider">Secondary Images</label>
-                <label class="border-2 border-dashed border-tertiary/30 rounded-lg flex flex-col items-center justify-center p-4 bg-surface-container hover:bg-surface-container-high transition-colors cursor-pointer group">
-                    <span class="material-symbols-outlined text-3xl text-secondary group-hover:text-primary transition-colors mb-2" data-icon="add_photo_alternate">add_photo_alternate</span>
-                    <span class="font-label-md text-label-md text-on-surface-variant text-center mb-1">Add Gallery Images</span>
-                    <span class="font-label-sm text-label-sm text-secondary text-center">Multiple angles / details</span>
-
-                    <!-- تم إضافة name للربط مع السيرفر -->
-                    <input type="file" name="SecondaryImages" id="secondaryImages" accept="image/*" multiple class="hidden">
-                </label>
-
-                <!-- Preview Area for Secondary Images -->
-                <div id="secondaryPreviewContainer" class="mt-3 grid grid-cols-3 gap-2">
-                    @if (currentSecondaryImages != null && currentSecondaryImages.Any())
-                    {
-                        foreach (var img in currentSecondaryImages)
-                        {
-                            <div class="aspect-square bg-surface-container rounded border border-surface-variant flex items-center justify-center overflow-hidden">
-                                <img src="@img.ImageUrl" class="w-full h-full object-cover" alt="Secondary Image">
+                    <!-- Price & Stock Row -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="flex flex-col gap-2">
+                            <label asp-for="Price" class="text-xs text-brand-sage uppercase tracking-widest font-bold">السعر (د.أ)</label>
+                            <div class="relative">
+                                <input asp-for="Price" type="number" step="0.01" min="0" dir="ltr" placeholder="0.00" class="w-full bg-stone-50 border border-stone-200 rounded-xl pl-10 pr-4 py-3 text-stone-900 text-sm text-left font-mono font-bold focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all" />
+                                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-stone-400 text-xs font-bold">JOD</span>
                             </div>
-                        }
-                    }
-                    else
-                    {
-                        <!-- Placeholders الافتراضية في حال عدم وجود صور -->
-                        <div class="placeholder-box aspect-square bg-surface-container rounded border border-surface-variant flex items-center justify-center overflow-hidden">
-                            <span class="material-symbols-outlined text-secondary/50 text-xl" data-icon="image">image</span>
+                            <span asp-validation-for="Price" class="text-rose-500 text-xs font-bold mt-1"></span>
                         </div>
-                        <div class="placeholder-box aspect-square bg-surface-container rounded border border-surface-variant flex items-center justify-center overflow-hidden">
-                            <span class="material-symbols-outlined text-secondary/50 text-xl" data-icon="image">image</span>
+
+                        <div class="flex flex-col gap-2">
+                            <label asp-for="StockQuantity" class="text-xs text-brand-sage uppercase tracking-widest font-bold">الكمية المتوفرة (المخزون)</label>
+                            <input asp-for="StockQuantity" type="number" min="0" dir="ltr" placeholder="0" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-900 text-sm text-left font-mono font-bold focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all" />
+                            <span asp-validation-for="StockQuantity" class="text-rose-500 text-xs font-bold mt-1"></span>
                         </div>
-                        <div class="placeholder-box aspect-square bg-surface-container rounded border border-surface-variant flex items-center justify-center overflow-hidden">
-                            <span class="material-symbols-outlined text-secondary/50 text-xl" data-icon="image">image</span>
+                    </div>
+
+                    <!-- Product Status Toggle (IsActive) -->
+                    <div class="pt-4 mt-2 border-t border-stone-100 flex items-center justify-between">
+                        <div class="flex flex-col">
+                            <span class="font-bold text-stone-900 text-sm">إظهار المنتج في المتجر</span>
+                            <span class="text-xs text-stone-500 font-medium">إيقاف هذا الخيار سيخفي المنتج تماماً عن الزبائن دون حذفه.</span>
                         </div>
-                    }
+                        <label class="relative inline-flex cursor-pointer items-center shrink-0">
+                            <!-- يجب التأكد أن اسم الخاصية لديك هو IsActive -->
+                            <input type="checkbox" asp-for="IsActive" class="peer sr-only" />
+                            <div class="peer h-7 w-12 rounded-full bg-stone-200 transition-colors after:absolute after:top-[2px] after:right-[2px] after:h-6 after:w-6 after:rounded-full after:bg-white after:transition-all after:content-[''] peer-checked:bg-brand-sage peer-checked:after:-translate-x-full shadow-inner"></div>
+                        </label>
+                    </div>
+
                 </div>
             </div>
-        </div>
-    </div>
 
-    <!-- Footer -->
-    <div class="mt-8">
-        <button class="px-6 py-3 bg-primary text-on-primary font-label-md text-label-md rounded-DEFAULT hover:opacity-90 transition-opacity duration-200 shadow-sm flex items-center gap-2" type="submit">
-            <span class="material-symbols-outlined text-[18px]" data-icon="check">check</span>
-            Save Changes
-        </button>
-    </div>
-</form>
+            <!-- Left Column (Media Upload) -->
+            <div class="w-full lg:w-1/3 flex flex-col gap-6">
+
+                <!-- Main Image Upload -->
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-stone-100 flex flex-col gap-4">
+                    <label class="text-xs text-brand-sage uppercase tracking-widest font-bold">الصورة الرئيسية للمنتج</label>
+
+                    <label id="mainImageDropzone" class="relative overflow-hidden border-2 border-dashed border-stone-300 rounded-2xl flex flex-col items-center justify-center p-6 bg-stone-50 hover:bg-stone-100 transition-colors cursor-pointer group h-56 shadow-inner">
+
+                        <!-- إخفاء الأيقونة إذا كانت هناك صورة رئيسية موجودة مسبقاً -->
+                        <div id="mainImagePlaceholder" class="flex flex-col items-center justify-center @(currentMainImage != null ? "hidden" : "")">
+                            <span class="material-symbols-outlined text-[40px] text-stone-300 group-hover:text-brand-sage transition-colors mb-3">add_photo_alternate</span>
+                            <span class="text-sm font-bold text-stone-700 text-center mb-1">تحديث صورة المستحضر</span>
+                            <span class="text-[11px] text-stone-500 font-medium text-center">أبعاد 1:1 بخلفية طبيعية</span>
+                        </div>
+
+                        <!-- عرض الصورة الرئيسية الحالية أو الجديدة -->
+                        <img id="mainImagePreview" src="@(currentMainImage?.ImageUrl)" class="absolute inset-0 w-full h-full object-cover rounded-xl @(currentMainImage != null ? "" : "hidden")" alt="Main Image Preview">
+
+                        <!-- رفع صورة جديدة -->
+                        <input type="file" name="MainImage" id="mainImage" accept="image/*" class="hidden">
+                    </label>
+                </div>
+
+                <!-- Secondary Images Upload -->
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-stone-100 flex flex-col gap-4">
+                    <label class="text-xs text-brand-sage uppercase tracking-widest font-bold">صور إضافية (معرض المنتج)</label>
+
+                    <label class="border-2 border-dashed border-stone-300 rounded-2xl flex flex-col items-center justify-center p-4 bg-stone-50 hover:bg-stone-100 transition-colors cursor-pointer group">
+                        <span class="material-symbols-outlined text-[28px] text-stone-300 group-hover:text-brand-sage transition-colors mb-2">collections</span>
+                        <span class="text-sm font-bold text-stone-700 text-center mb-1">تحديث أو إضافة صور للمعرض</span>
+                        <span class="text-[11px] text-stone-500 font-medium text-center">الصور القديمة ستظل محفوظة ما لم تقم برفع جديد</span>
+                        <input type="file" name="SecondaryImages" id="secondaryImages" accept="image/*" multiple class="hidden">
+                    </label>
+
+                    <!-- Preview Area for Secondary Images -->
+                    <div id="secondaryPreviewContainer" class="mt-2 grid grid-cols-3 gap-3">
+                        @if (currentSecondaryImages != null && currentSecondaryImages.Any())
+                        {
+                            foreach (var img in currentSecondaryImages)
+                            {
+                                <div class="aspect-square bg-stone-50 rounded-xl border border-stone-200 flex items-center justify-center overflow-hidden relative shadow-sm">
+                                    <img src="@img.ImageUrl" class="w-full h-full object-cover" alt="Secondary Image">
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <!-- Placeholders الافتراضية في حال عدم وجود صور فرعية -->
+                            <div class="placeholder-box aspect-square bg-stone-50 rounded-xl border border-stone-200 flex items-center justify-center overflow-hidden">
+                                <span class="material-symbols-outlined text-stone-300 text-2xl">image</span>
+                            </div>
+                            <div class="placeholder-box aspect-square bg-stone-50 rounded-xl border border-stone-200 flex items-center justify-center overflow-hidden">
+                                <span class="material-symbols-outlined text-stone-300 text-2xl">image</span>
+                            </div>
+                            <div class="placeholder-box aspect-square bg-stone-50 rounded-xl border border-stone-200 flex items-center justify-center overflow-hidden">
+                                <span class="material-symbols-outlined text-stone-300 text-2xl">add</span>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col-reverse sm:flex-row items-center justify-end gap-3 pt-8 mt-4 border-t border-stone-200">
+            <a asp-action="Index" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-full text-sm font-bold text-stone-600 border border-stone-200 bg-white hover:bg-stone-50 transition-colors shadow-sm">
+                إلغاء والعودة
+            </a>
+            <button type="submit" class="w-full sm:w-auto bg-brand-sage text-white text-sm font-bold px-10 py-3.5 rounded-full hover:bg-brand-darkSage shadow-md transition-all active:scale-95 flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined text-[18px]">save</span>
+                <span>حفظ التعديلات</span>
+            </button>
+        </div>
+
+    </form>
+</div>
 
 @section Scripts {
     @{
@@ -166,12 +214,12 @@
                 const placeholders = secondaryPreviewContainer.querySelectorAll('.placeholder-box');
                 placeholders.forEach(box => box.remove());
 
-                // إضافة الصور الجديدة بجانب الصور القديمة
+                // إضافة الصور الجديدة بجانب القديمة للمعاينه
                 files.forEach(file => {
                     const reader = new FileReader();
                     reader.onload = function (e) {
                         const div = document.createElement('div');
-                        div.className = 'aspect-square bg-surface-container rounded border border-surface-variant flex items-center justify-center overflow-hidden';
+                        div.className = 'aspect-square bg-stone-50 rounded-xl border border-stone-200 flex items-center justify-center overflow-hidden relative shadow-sm';
                         div.innerHTML = `<img src="${e.target.result}" class="w-full h-full object-cover" alt="New Secondary Image">`;
                         secondaryPreviewContainer.appendChild(div);
                     }

@@ -1,0 +1,228 @@
+﻿@model E_Commerce_Skincare_Beauty_Care.ViewModels.CustomerProfileViewModel
+
+@{
+    ViewData["Title"] = "ملف العميل - " + Model.User.Name;
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="flex flex-col gap-8 pb-12 w-full text-right" dir="rtl">
+
+    <!-- =====================================
+         ترويسة الصفحة
+    ====================================== -->
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 bg-brand-cream/30 p-8 rounded-[2rem] border border-brand-warmLinen shadow-sm">
+        <div class="flex flex-col gap-2">
+            <div class="flex items-center gap-2 text-brand-lavender font-bold text-xs uppercase tracking-widest">
+                <span class="material-symbols-outlined text-[18px]">manage_accounts</span>
+                <span>إدارة العملاء والمستخدمين</span>
+            </div>
+            <h1 class="font-serif-ar text-3xl md:text-4xl text-stone-900 font-bold mt-1">الملف الشخصي للعميل</h1>
+        </div>
+        <a asp-action="Users" class="flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-stone-200 text-stone-600 font-bold text-sm hover:bg-stone-50 hover:text-brand-sage transition-colors shadow-sm bg-white active:scale-95">
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            <span>العودة للقائمة</span>
+        </a>
+    </div>
+
+    <!-- =====================================
+         محتوى الملف (Grid Layout)
+    ====================================== -->
+    <div class="grid grid-cols-1 xl:grid-cols-3 gap-8">
+
+        <!-- العمود الأيمن: البطاقة الشخصية والإحصائيات السريعة -->
+        <div class="xl:col-span-1 flex flex-col gap-6">
+
+            <!-- بطاقة بيانات العميل -->
+            <div class="bg-white rounded-[2rem] p-8 shadow-sm border border-stone-100 flex flex-col items-center text-center relative overflow-hidden">
+                <div class="absolute top-0 left-0 right-0 h-24 bg-brand-paleSage/50 border-b border-brand-sage/10"></div>
+
+                <div class="w-24 h-24 rounded-full bg-white border-4 border-white shadow-md flex items-center justify-center text-brand-sage text-3xl font-bold relative z-10 mb-4">
+                    <span class="material-symbols-outlined text-[40px]">account_circle</span>
+                </div>
+
+                <h2 class="font-serif-ar text-2xl font-bold text-stone-900 mb-1">@(Model.User.Name ?? Model.User.UserName)</h2>
+                <p class="text-sm font-bold text-stone-400 mb-6 font-mono" dir="ltr">@Model.User.Email</p>
+
+                <div class="w-full flex flex-col gap-4 text-right">
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-stone-50 border border-stone-100">
+                        <div class="flex items-center gap-2 text-stone-500 text-sm">
+                            <span class="material-symbols-outlined text-[18px]">phone_iphone</span>
+                            <span>الهاتف</span>
+                        </div>
+                        <span class="font-bold text-stone-900 font-mono" dir="ltr">@(Model.User.PhoneNumber ?? "غير متوفر")</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- بطاقة إحصائيات المبيعات -->
+            <div class="bg-brand-sage rounded-[2rem] p-8 shadow-md border border-brand-darkSage text-white relative overflow-hidden">
+                <div class="absolute -bottom-10 -left-10 text-white/10 pointer-events-none">
+                    <span class="material-symbols-outlined text-[120px]">monetization_on</span>
+                </div>
+                <h3 class="text-sm font-bold text-brand-paleSage uppercase tracking-widest mb-4 relative z-10">إجمالي مدفوعات العميل</h3>
+                <div class="flex items-baseline gap-1 relative z-10">
+                    <span class="text-4xl font-black font-mono tracking-tight">@Model.TotalSpent.ToString("0.00")</span>
+                    <span class="text-sm font-bold text-brand-paleSage">د.أ</span>
+                </div>
+                <p class="text-sm mt-3 text-brand-paleSage relative z-10">من إجمالي <span class="font-bold text-white">@Model.TotalOrders</span> طلبات مسبقة.</p>
+            </div>
+        </div>
+
+        <!-- العمود الأيسر: الجداول والتفاصيل (الطلبات، الإشعارات، الرغبات، التقييمات) -->
+        <div class="xl:col-span-2 flex flex-col gap-8">
+
+            <!-- 1. سجل الطلبيات -->
+            <div class="bg-white rounded-[2rem] shadow-sm border border-stone-100 overflow-hidden">
+                <div class="p-6 border-b border-stone-100 flex items-center gap-2 bg-stone-50/50">
+                    <span class="material-symbols-outlined text-brand-sage">shopping_bag</span>
+                    <h3 class="font-serif-ar text-xl text-stone-900 font-bold">سجل الطلبيات</h3>
+                    <span class="mr-auto bg-stone-200 text-stone-600 text-xs font-bold px-2.5 py-1 rounded-md">@Model.Orders.Count</span>
+                </div>
+                <div class="p-0 overflow-x-auto">
+                    <table class="w-full text-right border-collapse">
+                        <thead class="bg-white border-b border-stone-100">
+                            <tr>
+                                <th class="py-4 px-6 text-xs text-stone-500 font-bold uppercase">رقم الطلب</th>
+                                <th class="py-4 px-6 text-xs text-stone-500 font-bold uppercase">التاريخ</th>
+                                <th class="py-4 px-6 text-xs text-stone-500 font-bold uppercase">الإجمالي</th>
+                                <th class="py-4 px-6 text-xs text-stone-500 font-bold uppercase">الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-stone-50 text-sm">
+                            @if (Model.Orders.Any())
+                            {
+                                foreach (var order in Model.Orders)
+                                {
+                                    <tr class="hover:bg-stone-50 transition-colors cursor-pointer" onclick="window.location.href='/Orders/Details/@order.Id'">
+                                        <td class="py-4 px-6 font-mono font-bold text-brand-sage">#@order.Id</td>
+                                        <td class="py-4 px-6 text-stone-600">@order.OrderDate.ToString("yyyy/MM/dd")</td>
+                                        <td class="py-4 px-6 font-bold text-stone-900">@order.TotalAmount.ToString("0.00") د.أ</td>
+                                        <td class="py-4 px-6">
+                                            @if (order.State == "Completed")
+                                            {
+                                                <span class="text-emerald-600 bg-emerald-50 px-2 py-1 rounded text-xs font-bold">مكتمل</span>
+                                            }
+                                            else if (order.State == "Cancelled")
+                                            {
+                                                <span class="text-rose-600 bg-rose-50 px-2 py-1 rounded text-xs font-bold">ملغى</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="text-amber-600 bg-amber-50 px-2 py-1 rounded text-xs font-bold">قيد التجهيز</span>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr><td colspan="4" class="py-8 text-center text-stone-500">لا توجد طلبات سابقة.</td></tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+                <!-- 2. الإشعارات المرسلة -->
+                <div class="bg-white rounded-[2rem] shadow-sm border border-stone-100 overflow-hidden flex flex-col h-[400px]">
+                    <div class="p-6 border-b border-stone-100 flex items-center gap-2 bg-stone-50/50 shrink-0">
+                        <span class="material-symbols-outlined text-brand-lavender">campaign</span>
+                        <h3 class="font-serif-ar text-xl text-stone-900 font-bold">الإشعارات المرسلة</h3>
+                    </div>
+                    <div class="p-4 overflow-y-auto flex-1 flex flex-col gap-3 no-scrollbar">
+                        @if (Model.Notifications.Any())
+                        {
+                            foreach (var notif in Model.Notifications)
+                            {
+                                <div class="p-4 rounded-xl border border-stone-100 @(notif.IsRead ? "bg-white opacity-70" : "bg-brand-paleSage/30 border-brand-sage/20")">
+                                    <div class="flex justify-between items-start mb-1">
+                                        <h4 class="font-bold text-sm text-stone-900">@notif.Title</h4>
+                                        <span class="text-[10px] text-stone-400 font-mono" dir="ltr">@notif.CreatedAt.ToString("yyyy/MM/dd")</span>
+                                    </div>
+                                    <p class="text-xs text-stone-600 leading-relaxed">@notif.Message</p>
+                                    <div class="mt-2 flex justify-end">
+                                        <span class="text-[10px] font-bold @(notif.IsRead ? "text-stone-400" : "text-brand-sage")">
+                                            @(notif.IsRead ? "مقروء" : "لم يقرأ بعد")
+                                        </span>
+                                    </div>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <div class="h-full flex items-center justify-center text-stone-400 text-sm">لم يتم إرسال إشعارات لهذا العميل.</div>
+                        }
+                    </div>
+                </div>
+
+                <!-- 3. قائمة الرغبات والتقييمات -->
+                <div class="flex flex-col gap-8 h-[400px]">
+
+                    <!-- قائمة الرغبات -->
+                    <div class="bg-white rounded-[2rem] shadow-sm border border-stone-100 overflow-hidden flex-1 flex flex-col">
+                        <div class="p-5 border-b border-stone-100 flex items-center gap-2 bg-stone-50/50 shrink-0">
+                            <span class="material-symbols-outlined text-rose-400">favorite</span>
+                            <h3 class="font-serif-ar text-lg text-stone-900 font-bold">المفضلة (الرغبات)</h3>
+                        </div>
+                        <div class="p-4 overflow-y-auto flex-1 flex flex-col gap-2 no-scrollbar">
+                            @if (Model.Wishlists.Any())
+                            {
+                                foreach (var item in Model.Wishlists)
+                                {
+                                    <div class="flex items-center gap-3 p-2 hover:bg-stone-50 rounded-xl transition">
+                                        <div class="w-10 h-10 rounded-lg bg-stone-100 shrink-0 overflow-hidden border border-stone-200">
+                                            <!-- أضف صورة المنتج إن وجدت -->
+                                            <span class="material-symbols-outlined text-stone-400 m-2 text-[20px]">spa</span>
+                                        </div>
+                                        <div class="flex flex-col">
+                                            <span class="text-sm font-bold text-stone-900">@item.Product?.Name</span>
+                                            <span class="text-xs font-bold text-brand-sage">@item.Product?.Price.ToString("0.00") د.أ</span>
+                                        </div>
+                                    </div>
+                                }
+                            }
+                            else
+                            {
+                                <div class="h-full flex items-center justify-center text-stone-400 text-sm">قائمة الرغبات فارغة.</div>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- التقييمات -->
+                    <div class="bg-white rounded-[2rem] shadow-sm border border-stone-100 overflow-hidden flex-1 flex flex-col">
+                        <div class="p-5 border-b border-stone-100 flex items-center gap-2 bg-stone-50/50 shrink-0">
+                            <span class="material-symbols-outlined text-amber-500">star</span>
+                            <h3 class="font-serif-ar text-lg text-stone-900 font-bold">تقييمات العميل</h3>
+                        </div>
+                        <div class="p-4 overflow-y-auto flex-1 flex flex-col gap-3 no-scrollbar">
+                            @if (Model.Reviews.Any())
+                            {
+                                foreach (var review in Model.Reviews)
+                                {
+                                    <div class="p-3 bg-stone-50 rounded-xl border border-stone-100">
+                                        <div class="flex items-center gap-1 text-amber-400 mb-1">
+                                            @for (int i = 0; i < review.Rating; i++)
+                                            {
+                                                <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                                            }
+                                        </div>
+                                        <p class="text-xs text-stone-700 font-bold mb-1">@review.Product?.Name</p>
+                                        <p class="text-xs text-stone-500">"@review.Comment"</p>
+                                    </div>
+                                }
+                            }
+                            else
+                            {
+                                <div class="h-full flex items-center justify-center text-stone-400 text-sm">لا يوجد تقييمات مسجلة.</div>
+                            }
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

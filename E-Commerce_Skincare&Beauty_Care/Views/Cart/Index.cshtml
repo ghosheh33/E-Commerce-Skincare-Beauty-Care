@@ -1,82 +1,129 @@
 ﻿@model E_Commerce_Skincare_Beauty_Care.ViewModels.ShoppingCart
+@inject ISiteSettingsService SettingsService
 
 @{
-    ViewData["Title"] = "Shopping Cart - Lumina Skin";
-    Layout = "~/Views/Shared/_StorefrontLayout.cshtml";
-   
+    ViewData["Title"] = "سلة المشتريات";
+    var settings = await SettingsService.GetSettingsAsync();
+    // حساب الشحن المجاني ديناميكياً
+    
+    decimal currentSubtotal = Model?.GrandTotal ?? 0;
+    decimal remainingForShipping = settings.FreeShippingMinimum - currentSubtotal;
+    if (remainingForShipping < 0) remainingForShipping = 0;
+    int progressPercentage = (int)Math.Min(100, (currentSubtotal / settings.FreeShippingMinimum) * 100);
 }
 
-<main class="flex-grow pt-32 pb-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto w-full">
-    <header class="mb-16 text-center">
-        <h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-4">Your Cart</h1>
-        <p class="font-body-lg text-body-lg text-on-surface-variant">Review your selections before checkout.</p>
+<main class="flex-grow pt-24 md:pt-32 pb-16 px-4 md:px-8 max-w-[1320px] mx-auto w-full">
+
+    <!-- =====================================
+         PAGE HEADER
+    ====================================== -->
+    <header class="mb-12 text-center flex flex-col items-center">
+        <div class="flex items-center gap-2 mb-2">
+            <span class="w-2 h-2 rounded-full bg-brand-lavender"></span>
+            <span class="text-xs uppercase tracking-widest text-brand-lavender font-bold">طقوسكِ اليومية</span>
+        </div>
+        <h1 class="font-serif-ar text-4xl md:text-5xl text-stone-900 tracking-tight mb-3">سلة المشتريات</h1>
+        <p class="text-sm text-stone-500 max-w-lg">
+            راجعي مستحضرات العناية الطبيعية التي اخترتيها قبل الانتقال الآمن للدفع.
+        </p>
     </header>
 
     @if (Model != null && Model.Items != null && Model.Items.Any())
     {
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
-            <!-- Cart Items Table -->
-            <div class="lg:col-span-8">
-                <div class="hidden md:grid grid-cols-12 gap-4 pb-4 border-b border-surface-variant text-on-surface-variant font-label-md text-label-md uppercase">
-                    <div class="col-span-6">Product</div>
-                    <div class="col-span-2 text-center">Price</div>
-                    <div class="col-span-2 text-center">Quantity</div>
-                    <div class="col-span-2 text-right">Total</div>
+        <!-- Free Shipping Progress Tracker -->
+        <div class="w-full bg-white rounded-xl p-5 shadow-sm border border-stone-100 mb-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2 text-brand-sage text-sm font-bold">
+                    <span class="material-symbols-outlined text-brand-lavender">local_shipping</span>
+                    @if (remainingForShipping > 0)
+                    {
+                        <span>أنتِ على بُعد <span class="text-brand-lavender font-extrabold">@remainingForShipping.ToString("0.00") @settings.Currency</span> للحصول على الشحن المجاني!</span>
+                    }
+                    else
+                    {
+                        <span>مبروك! لقد حصلتِ على الشحن المجاني.</span>
+                    }
+                </div>
+                <span class="text-xs text-stone-400 font-medium">الحد الأدنى: @settings.FreeShippingMinimum.ToString("0.00") @settings.Currency</span>
+            </div>
+            <div class="relative w-full h-2.5 bg-stone-100 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-l from-brand-sage to-brand-paleSage rounded-full transition-all duration-500" style="width: @progressPercentage%;"></div>
+            </div>
+            <div class="flex items-center justify-between mt-2 text-[11px] text-stone-500">
+                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-brand-sage">eco</span>تغليف مبرّد يحافظ على فعالية الإنزيمات</span>
+                <span class="font-bold text-brand-sage">تم إنجاز @progressPercentage%</span>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            <!-- =====================================
+                 CART ITEMS LIST (Right Column RTL)
+            ====================================== -->
+            <div class="lg:col-span-8 flex flex-col gap-4">
+                <!-- Desktop Header Row -->
+                <div class="hidden md:grid grid-cols-12 gap-4 pb-3 border-b border-stone-100 text-brand-lavender text-xs uppercase tracking-widest font-bold px-2 text-right">
+                    <div class="col-span-6">المنتج والتفاصيل</div>
+                    <div class="col-span-2 text-center">السعر</div>
+                    <div class="col-span-2 text-center">الكمية</div>
+                    <div class="col-span-2 text-left">المجموع</div>
                 </div>
 
-                <div class="space-y-8 mt-8">
+                <div class="flex flex-col gap-4 mt-2">
                     @foreach (var item in Model.Items)
                     {
-                        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center border-b border-surface-variant pb-8">
+                        <div class="cart-item-row grid grid-cols-1 md:grid-cols-12 gap-6 items-center bg-white md:bg-transparent p-4 md:p-2 rounded-2xl md:rounded-none border border-stone-100 md:border-b md:border-x-0 md:border-t-0 shadow-sm md:shadow-none transition-all">
+
                             <!-- Product Info & Image -->
-                            <div class="col-span-1 md:col-span-6 flex gap-6 items-center">
-                                <div class="w-24 h-32 bg-surface-container rounded-lg overflow-hidden shrink-0">
+                            <div class="col-span-1 md:col-span-6 flex gap-4 items-center text-right">
+                                <div class="w-24 h-24 md:w-20 md:h-20 bg-stone-50 rounded-xl overflow-hidden shrink-0 shadow-sm border border-stone-100">
                                     <img class="w-full h-full object-cover"
                                          src="@(string.IsNullOrEmpty(item.ImageUrl) ? "/images/placeholder.jpg" : item.ImageUrl)"
                                          alt="@item.ProductName" />
                                 </div>
-                                <div>
-                                    <h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">@item.ProductName</h3>
+                                <div class="flex flex-col">
+                                    <h3 class="text-base text-stone-900 font-bold line-clamp-2 leading-tight">@item.ProductName</h3>
 
                                     <!-- Remove Button -->
                                     <button type="button"
                                             onclick="removeItem(this, @item.ProductId)"
-                                            class="text-on-surface-variant hover:text-error transition-colors flex items-center gap-1 font-label-sm text-label-sm mt-2">
-                                        <span class="material-symbols-outlined text-[18px]">delete</span> Remove
+                                            class="text-stone-400 hover:text-red-500 transition-colors flex items-center gap-1 text-xs mt-2 w-fit font-bold">
+                                        <span class="material-symbols-outlined text-[16px]">close</span>
+                                        <span>إزالة</span>
                                     </button>
                                 </div>
                             </div>
 
                             <!-- Price -->
-                            <div class="col-span-1 md:col-span-2 flex justify-between md:justify-center font-body-md text-body-md text-on-surface">
-                                <span class="md:hidden text-on-surface-variant">Price</span>
-                                $@item.Price.ToString("F2")
+                            <div class="col-span-1 md:col-span-2 flex justify-between md:justify-center text-sm text-stone-500">
+                                <span class="md:hidden text-xs uppercase tracking-widest text-brand-lavender font-bold">السعر</span>
+                                @item.Price.ToString("0.00") @settings.Currency
                             </div>
 
                             <!-- Quantity Controls -->
                             <div class="col-span-1 md:col-span-2 flex justify-between md:justify-center items-center">
-                                <span class="md:hidden text-on-surface-variant font-body-md text-body-md">Quantity</span>
+                                <span class="md:hidden text-xs uppercase tracking-widest text-brand-lavender font-bold">الكمية</span>
 
-                                <div class="flex items-center border border-outline-variant rounded-full px-2 py-1 bg-surface">
-                                    <!-- زر الإنقاص -->
-                                    <form asp-controller="Cart" asp-action="UpdateQuantity" method="post" class="inline">
+                                <div class="flex items-center justify-between bg-stone-50 border border-stone-200 rounded-full px-1.5 h-10 w-28 shrink-0">
+                                    <!-- Decrease Button -->
+                                    <form asp-controller="Cart" asp-action="UpdateQuantity" method="post" class="m-0 flex items-center">
                                         <input type="hidden" name="productId" value="@item.ProductId" />
                                         <input type="hidden" name="actionType" value="decrease" />
-                                        <button type="submit" class="w-8 h-8 flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+                                        <button type="submit" class="w-7 h-7 rounded-full flex items-center justify-center text-stone-500 hover:bg-stone-200 hover:text-stone-900 transition-all">
                                             <span class="material-symbols-outlined text-[16px]">remove</span>
                                         </button>
                                     </form>
 
-                                    <!-- عرض الكمية -->
-                                    <span class="w-8 text-center font-body-md text-body-md">@item.Quantity</span>
+                                    <!-- Quantity Display -->
+                                    <span class="w-6 text-center text-sm font-bold text-stone-900">@item.Quantity</span>
 
-                                    <!-- زر الزيادة محمي بالـ Stock -->
-                                    <form asp-controller="Cart" asp-action="UpdateQuantity" method="post" class="inline" onsubmit="return checkStock(this, @item.Quantity, @item.StockQuantity)">
+                                    <!-- Increase Button -->
+                                    <form asp-controller="Cart" asp-action="UpdateQuantity" method="post" class="m-0 flex items-center" onsubmit="return checkStock(this, @item.Quantity, @item.StockQuantity)">
                                         <input type="hidden" name="productId" value="@item.ProductId" />
                                         <input type="hidden" name="actionType" value="increase" />
                                         <button type="submit"
-                                                class="w-8 h-8 flex items-center justify-center transition-colors @(item.Quantity >= item.StockQuantity ? "text-outline cursor-not-allowed opacity-50" : "text-on-surface-variant hover:text-primary")"
-                                                @(item.Quantity >= item.StockQuantity ? "disabled" : "")>
+                                                class="w-7 h-7 rounded-full flex items-center justify-center transition-all @(item.Quantity >= item.StockQuantity ? "text-stone-300 cursor-not-allowed" : "text-stone-500 hover:bg-stone-200 hover:text-stone-900")"
+                                        @(item.Quantity >= item.StockQuantity ? "disabled" : "")>
                                             <span class="material-symbols-outlined text-[16px]">add</span>
                                         </button>
                                     </form>
@@ -84,73 +131,125 @@
                             </div>
 
                             <!-- Total Per Item -->
-                            <div class="col-span-1 md:col-span-2 flex justify-between md:justify-end font-body-md text-body-md text-on-surface font-medium">
-                                <span class="md:hidden text-on-surface-variant">Total</span>
-                                $@item.Total.ToString("F2")
+                            <div class="col-span-1 md:col-span-2 flex justify-between md:justify-end text-base font-bold text-brand-sage text-left">
+                                <span class="md:hidden text-xs uppercase tracking-widest text-brand-lavender font-bold">المجموع</span>
+                                @item.Total.ToString("0.00") @settings.Currency
                             </div>
                         </div>
                     }
                 </div>
             </div>
 
-            <!-- Order Summary -->
+            <!-- =====================================
+                 ORDER SUMMARY (Left Column RTL)
+            ====================================== -->
             <div class="lg:col-span-4">
-                <div class="bg-surface-container-low rounded-xl p-8 shadow-sm shadow-secondary-fixed/5">
-                    <h2 class="font-headline-sm text-headline-sm text-on-surface mb-6 pb-4 border-b border-surface-variant">Order Summary</h2>
+                <div class="bg-brand-cream/40 rounded-[2rem] p-6 md:p-8 shadow-sm border border-brand-warmLinen sticky top-28 text-right">
+                    <h2 class="font-serif-ar text-2xl text-stone-900 font-bold mb-6 pb-4 border-b border-stone-200 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-brand-lavender text-[22px]">receipt_long</span>
+                        ملخص الطلب
+                    </h2>
 
-                    <div class="space-y-4 font-body-md text-body-md mb-8">
-                        <div class="flex justify-between text-on-surface-variant">
-                            <span>Subtotal</span>
-                            <span id="cart-grand-total" class="font-headline-sm text-headline-sm text-on-surface">
-                                $@Model.GrandTotal.ToString("F2")
+                    <div class="space-y-4 text-sm text-stone-600 mb-8">
+                        <div class="flex justify-between items-center">
+                            <span>المجموع الفرعي</span>
+                            <span id="cart-grand-total" class="text-base font-bold text-stone-900">
+                                @Model.GrandTotal.ToString("0.00") @settings.Currency
                             </span>
                         </div>
+
                         
-                        <div class="flex justify-between text-on-surface-variant">
-                            <span>Tax</span>
-                            <span class="text-on-surface">$0</span>
-                        </div>
                     </div>
 
-                    <div class="flex justify-between items-center pt-6 border-t border-surface-variant mb-8">
-                        <span class="font-headline-sm text-headline-sm text-on-surface">Total</span>
-                        <span class="font-headline-sm text-headline-sm text-on-surface">$@Model.GrandTotal.ToString("F2")</span>
+                    <div class="flex justify-between items-center pt-6 border-t border-stone-200 mb-8">
+                        <span class="text-xl font-bold text-stone-900">الإجمالي</span>
+                        <span class="text-xl font-bold text-brand-sage" id="cart-final-total">@Model.GrandTotal.ToString("0.00") @settings.Currency</span>
                     </div>
 
-                    <a asp-controller="Checkout" asp-action="Index" class="block text-center w-full bg-primary text-on-primary py-4 rounded-full font-label-md text-label-md uppercase tracking-widest hover:bg-surface-tint transition-colors duration-200">
-                        Proceed to Checkout
+                    <a asp-controller="Checkout" asp-action="Index" class="flex items-center justify-center gap-2 w-full bg-brand-sage text-white py-4 rounded-full text-sm font-bold tracking-wider hover:bg-brand-darkSage transition-all shadow-md active:scale-[0.98]">
+                        <span>متابعة الدفع الآمن</span>
+                        <span class="material-symbols-outlined text-[18px]">lock</span>
                     </a>
 
-                    <p class="text-center mt-4 font-label-sm text-label-sm text-on-surface-variant flex items-center justify-center gap-2">
-                        <span class="material-symbols-outlined text-[16px]">lock</span> Secure Checkout
-                    </p>
+                    <div class="flex items-center justify-center gap-4 mt-6 opacity-60 text-stone-600">
+                        <span class="material-symbols-outlined text-[24px]" title="دفع آمن">verified_user</span>
+                        <span class="material-symbols-outlined text-[24px]" title="شحن سريع">local_shipping</span>
+                        <span class="material-symbols-outlined text-[24px]" title="مواد عضوية">eco</span>
+                    </div>
                 </div>
             </div>
         </div>
     }
     else
     {
-        <div class="text-center py-16">
-            <p class="text-body-lg text-on-surface-variant mb-6">Your cart is currently empty.</p>
-            <a asp-controller="Shop" asp-action="Index" class="inline-block bg-primary text-on-primary px-8 py-3 rounded-full font-label-md text-label-md uppercase tracking-wider">
-                Continue Shopping
+        <!-- =====================================
+             EMPTY STATE
+        ====================================== -->
+        <div class="flex flex-col items-center justify-center text-center py-20 bg-brand-cream/30 rounded-[2rem] border border-brand-warmLinen mt-4 max-w-3xl mx-auto shadow-sm">
+            <div class="w-20 h-20 rounded-full bg-white flex items-center justify-center text-brand-lavender mb-4 shadow-sm border border-stone-100">
+                <span class="material-symbols-outlined text-[36px] opacity-70">shopping_bag</span>
+            </div>
+            <h3 class="font-serif-ar text-2xl text-stone-900 font-bold mb-2">
+                سلتك فارغة حالياً
+            </h3>
+            <p class="text-sm text-stone-500 max-w-sm mb-8 leading-relaxed">
+                روتين العناية الخاص بكِ بانتظارك. اكتشفي مجموعتنا الفاخرة من المستخلصات النباتية العضوية.
+            </p>
+            <a asp-controller="Store" asp-action="Index" class="inline-flex items-center justify-center gap-2 bg-brand-sage text-white px-8 py-3.5 rounded-full text-sm font-bold tracking-wider hover:bg-brand-darkSage shadow-sm transition-all active:scale-95">
+                <span>متابعة التسوق</span>
+                <span class="material-symbols-outlined text-[18px] rotate-180">east</span>
             </a>
         </div>
     }
 </main>
+
 @section Scripts {
     <script>
         function checkStock(form, currentQty, maxStock) {
             if (currentQty >= maxStock) {
-                alert(`عذراً، أقصى كمية متوفرة في المخزن هي ${maxStock}`);
-                return false; // يمنع إرسال الفوّرم
+                if (typeof Toast !== 'undefined') {
+                    Toast.fire({
+                        icon: 'info',
+                        title: `عذراً، أقصى كمية متوفرة هي ${maxStock}`,
+                    });
+                } else {
+                    alert(`عذراً، أقصى كمية متوفرة بالمخزون هي ${maxStock}`);
+                }
+                return false;
             }
-            return true; // يسمح بالارسال عادي
+            return true;
         }
-    
-        function removeItem(button, productId) {
-            if (!confirm('Are you sure you want to remove this item?')) return;
 
+        function removeItem(button, productId) {
+            if (typeof Swal !== 'undefined') {
+                Swal.fire({
+                    title: 'حذف المنتج؟',
+                    text: "هل أنتِ متأكدة من رغبتك بإزالة هذا المستحضر من سلتك؟",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#ba1a1a',
+                    cancelButtonColor: '#3B593D',
+                    confirmButtonText: 'نعم، قم بالحذف',
+                    cancelButtonText: 'تراجع',
+                    background: '#FBF9F5',
+                    customClass: {
+                        popup: 'rounded-2xl shadow-xl border border-brand-warmLinen font-sans',
+                        title: 'font-serif-ar text-stone-900',
+                        confirmButton: 'rounded-full font-bold',
+                        cancelButton: 'rounded-full font-bold'
+                    }
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        executeRemove(button, productId);
+                    }
+                });
+            } else {
+                if (!confirm('هل أنتِ متأكدة من حذف هذا المنتج؟')) return;
+                executeRemove(button, productId);
+            }
+        }
+
+        function executeRemove(button, productId) {
             fetch('/Cart/RemoveFromCart', {
                 method: 'POST',
                 headers: {
@@ -158,30 +257,38 @@
                 },
                 body: `productId=${productId}`
             })
-            .then(response => response.json())
-            .then(data => {
-                if (data.success) {
-                    // 1. حذف صف المنتج من الواجهة حركة ناعمة
-                    const cartRow = button.closest('.grid.grid-cols-1.md\\:grid-cols-12');
-                    if (cartRow) {
-                        cartRow.remove();
-                    }
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        const cartRow = button.closest('.cart-item-row');
+                        if (cartRow) {
+                            cartRow.style.opacity = '0';
+                            cartRow.style.transform = 'scale(0.95)';
+                            setTimeout(() => {
+                                cartRow.remove();
+                            }, 300);
+                        }
 
-                    // 2. تحديث المجموع الكلي
-                    const grandTotalElem = document.getElementById('cart-grand-total');
-                    if (grandTotalElem) {
-                        grandTotalElem.textContent = `$${data.grandTotal}`;
-                    }
+                        const grandTotalElem = document.getElementById('cart-grand-total');
+                        const finalTotalElem = document.getElementById('cart-final-total');
+                        if (grandTotalElem) grandTotalElem.textContent = `${data.grandTotal} @settings.Currency`;
+                        if (finalTotalElem) finalTotalElem.textContent = `${data.grandTotal} @settings.Currency`;
 
-                    // 3. إذا أصبحت السلة فارغة تماماً، عمل Refresh لإظهار واجهة السلة الفارغة
-                    if (data.isCartEmpty) {
-                        window.location.reload();
+                        if (data.isCartEmpty) {
+                            setTimeout(() => { window.location.reload(); }, 350);
+                        }
+                    } else {
+                        if (typeof Toast !== 'undefined') {
+                            Toast.fire({
+                                icon: 'error',
+                                title: data.message || 'حدث خطأ أثناء الحذف',
+                            });
+                        } else {
+                            alert(data.message || 'حدث خطأ أثناء الحذف');
+                        }
                     }
-                } else {
-                    alert(data.message || 'Error removing item');
-                }
-            })
-            .catch(error => console.error('Error:', error));
+                })
+                .catch(error => console.error('Error:', error));
         }
     </script>
 }

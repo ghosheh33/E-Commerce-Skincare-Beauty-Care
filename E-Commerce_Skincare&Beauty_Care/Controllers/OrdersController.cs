@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using E_Commerce_Skincare_Beauty_Care.Data;
 using Microsoft.AspNetCore.Authorization;
+using E_Commerce_Skincare_Beauty_Care.Models;
 
 namespace E_Commerce_Skincare_Beauty_Care.Controllers
 {
@@ -21,10 +22,18 @@ namespace E_Commerce_Skincare_Beauty_Care.Controllers
         }
 
         // GET: Orders
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string? searchString)
         {
-            var applicationDbContext = _context.Orders.Include(o => o.User);
-            return View(await applicationDbContext.ToListAsync());
+            ViewData["CurrentFilter"] = searchString;
+
+            var Orders =await _context.Orders.Include(o => o.User).Include(x=>x.Delivery).OrderByDescending(x => x.OrderDate).ToListAsync();
+
+            if (!String.IsNullOrEmpty(searchString))
+            {
+                Orders= Orders.Where(x=>x.User.Name.Contains(searchString)|| (x.Id+"").Contains(searchString)).ToList();
+            }
+
+            return View(Orders);
         }
 
         // GET: Orders/Details/5
@@ -36,35 +45,14 @@ namespace E_Commerce_Skincare_Beauty_Care.Controllers
             }
 
             var order = await _context.Orders
-                .Include(o => o.User).Include(o => o.OrderItems)
+                .Include(o => o.User).Include(o => o.OrderItems).ThenInclude(x=>x.Product).ThenInclude(x=>x.Images)
+                .Include(x=>x.Delivery)
                 .FirstOrDefaultAsync(m => m.Id == id);
             if (order == null)
             {
                 return NotFound();
             }
 
-            return View(order);
-        }
-
-        // GET: Orders/Create
-        public IActionResult Create()
-        {
-            ViewData["UserId"] = new SelectList(_context.Users, "Id", "Name");
-            return View();
-        }
-
-        // POST: Orders/Create
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,TotalAmount,State,PaymentMethod,OrderDate,UserId")] Order order)
-        {
-            if (ModelState.IsValid)
-            {
-                _context.Add(order);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
-            }
-            ViewData["UserId"] = new SelectList(_context.Users, "Id", "Name", order.UserId);
             return View(order);
         }
 
@@ -82,15 +70,13 @@ namespace E_Commerce_Skincare_Beauty_Care.Controllers
                 return NotFound();
             }
             ViewData["UserId"] = new SelectList(_context.Users, "Id", "Name", order.UserId);
+            ViewData["GovernorateId"] = new SelectList(_context.Deliveries, "Id", "Name", order.GovernorateId);
             return View(order);
         }
 
-        // POST: Orders/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,TotalAmount,State,PaymentMethod,OrderDate,UserId")] Order order)
+        public async Task<IActionResult> Edit(int id, Order order)
         {
             if (id != order.Id)
             {
@@ -115,50 +101,14 @@ namespace E_Commerce_Skincare_Beauty_Care.Controllers
                         throw;
                     }
                 }
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction("Details", new { id = id });
             }
             ViewData["UserId"] = new SelectList(_context.Users, "Id", "Name", order.UserId);
+            ViewData["GovernorateId"] = new SelectList(_context.Deliveries, "Id", "Name", order.GovernorateId);
             return View(order);
         }
 
-        // GET: Orders/Delete/5
-        public async Task<IActionResult> Delete(int? id)
-        {
-            if (id == null || _context.Orders == null)
-            {
-                return NotFound();
-            }
-
-            var order = await _context.Orders
-                .Include(o => o.User)
-                .FirstOrDefaultAsync(m => m.Id == id);
-            if (order == null)
-            {
-                return NotFound();
-            }
-
-            return View(order);
-        }
-
-        // POST: Orders/Delete/5
-        [HttpPost, ActionName("Delete")]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(int id)
-        {
-            if (_context.Orders == null)
-            {
-                return Problem("Entity set 'ApplicationDbContext.Orders'  is null.");
-            }
-            var order = await _context.Orders.FindAsync(id);
-            if (order != null)
-            {
-                _context.Orders.Remove(order);
-            }
-            
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
-        }
-
+       
         private bool OrderExists(int id)
         {
           return (_context.Orders?.Any(e => e.Id == id)).GetValueOrDefault();

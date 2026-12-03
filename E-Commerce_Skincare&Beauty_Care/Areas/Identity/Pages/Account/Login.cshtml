@@ -2,320 +2,131 @@
 @model LoginModel
 
 @{
-    ViewData["Title"] = "Sign In";
+    ViewData["Title"] = "تسجيل الدخول - شذى للمنتجات الطبيعية";
     Layout = "~/Views/Shared/_AuthLayout.cshtml";
 }
 
-<section class="min-h-screen
-    px-margin-mobile md:px-margin-desktop
-    flex items-center justify-center
-    py-12">
+<section class="min-h-screen px-4 sm:px-6 lg:px-8 flex items-center justify-center py-12 bg-brand-cream/30" dir="rtl">
 
-    <div class="w-full max-w-5xl
-        bg-surface
-        rounded-2xl
-        overflow-hidden
-        shadow-[0_20px_60px_rgba(74,69,62,0.08)]">
+    <div class="w-full max-w-5xl bg-white rounded-[2.5rem] overflow-hidden shadow-xl border border-brand-warmLinen">
 
         <div class="grid grid-cols-1 lg:grid-cols-2">
 
-            <!-- =========================
-                 LEFT SIDE - IMAGE
-            ========================== -->
-            <div class="hidden lg:block relative min-h-[650px]">
+           
+            <div class="hidden lg:block relative min-h-[650px] bg-stone-50">
 
                 <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVPQml_dLaUUJN7YH1UwcX2D3sZkDTzybkyHDAaK03Hq91Lm9sfRJhd9LLQGXGGoUXgobuPmW8bMcKXD77eCh2UecD7EULL3LVbZUxJu_QzCo_076YAFf4Q4yPC2-RIouYZ_LNCogiPqg42UGieirXvRCHIK4iUaYl3RUjXHho-CZWU79e-01IuUJQ3cEMRz6kMD0pL_lMRcgcEsu5Yo2j1OBJsorWkd759igxZx0JUSOZjtZmbHyGXQ"
-                     alt="Lumina Skin"
-                     class="absolute inset-0
-                w-full h-full
-                object-cover" />
+                     alt="طقوس العناية من شذى"
+                     class="absolute inset-0 w-full h-full object-cover" />
 
+                <!-- Gradient Overlay -->
+                <div class="absolute inset-0 bg-gradient-to-t from-stone-900/80 via-stone-900/20 to-transparent"></div>
 
-                <div class="absolute inset-0
-                    bg-gradient-to-t
-                    from-primary/70
-                    via-primary/10
-                    to-transparent">
-                </div>
-
-
-                <div class="absolute bottom-0 left-0
-                    p-10 text-on-primary">
-
-                    <p class="uppercase
-                        tracking-[0.2em]
-                        text-sm
-                        mb-3">
-                        Lumina Skin
+                <!-- Text Overlay -->
+                <div class="absolute bottom-0 right-0 p-12 text-white text-right w-full">
+                    <p class="text-xs uppercase tracking-widest font-bold mb-3 text-brand-paleSage">
+                        شذى للمنتجات الطبيعية
                     </p>
-
-
-                    <h2 class="font-display-lg-mobile
-                        text-display-lg-mobile
-                        mb-4">
-                        Welcome back.
+                    <h2 class="font-serif-ar text-4xl font-bold mb-4 leading-tight">
+                        إشراقتكِ الطبيعية تبدأ من هنا.
                     </h2>
-
-
-                    <p class="max-w-md opacity-90">
-                        Return to your skincare ritual and
-                        continue discovering products made
-                        for radiant, balanced skin.
+                    <p class="max-w-sm text-sm text-stone-200 leading-relaxed font-medium">
+                        عُودي لطقوس العناية الخاصة بكِ واكتشفي مستخلصات طبيعية صُممت بحب لتوازن بشرتكِ وتبرز جمالها الحقيقي.
                     </p>
-
                 </div>
-
             </div>
 
-
-
-            <!-- =========================
-                 RIGHT SIDE - LOGIN FORM
-            ========================== -->
-            <div class="p-7 sm:p-10 md:p-12
-                flex flex-col justify-center">
-
+            
+            <div class="p-8 sm:p-10 md:p-14 flex flex-col justify-center text-right">
 
                 <!-- Back Home -->
                 <div class="mb-10">
-
-                    <a asp-controller="Home"
-                       asp-action="Index"
-                       class="inline-flex items-center
-                        gap-2 text-secondary
-                        hover:text-primary
-                        transition-colors">
-
-                        <span class="material-symbols-outlined text-sm">
-                            arrow_back
+                    <a asp-controller="Home" asp-action="Index" class="inline-flex items-center gap-2 text-stone-500 hover:text-brand-sage transition-colors font-medium text-sm group">
+                        <!-- تم عكس اتجاه السهم ليناسب الاتجاه من اليمين لليسار -->
+                        <span class="material-symbols-outlined text-[18px] transition-transform group-hover:-translate-x-1" style="font-variation-settings: 'FILL' 0;">
+                            arrow_forward
                         </span>
-
-                        Back to Home
-
+                        العودة للرئيسية
                     </a>
-
                 </div>
-
-
 
                 <!-- Header -->
                 <div class="mb-8">
-
-                    <p class="font-label-sm
-                        text-label-sm
-                        text-secondary
-                        uppercase
-                        tracking-widest
-                        mb-2">
-                        Welcome Back
+                    <p class="text-xs text-brand-lavender uppercase tracking-widest font-bold mb-3 flex items-center gap-1.5">
+                        <span class="material-symbols-outlined text-[16px]">spa</span>
+                        أهلاً بكِ مجدداً
                     </p>
-
-
-                    <h1 class="font-headline-md
-                        text-headline-md
-                        text-primary
-                        mb-3">
-                        Sign In
+                    <h1 class="font-serif-ar text-3xl md:text-4xl text-stone-900 font-bold mb-3 leading-tight">
+                        تسجيل الدخول
                     </h1>
-
-
-                    <p class="font-body-md
-                        text-body-md
-                        text-on-surface-variant">
-                        Sign in to continue your Lumina Skin journey.
+                    <p class="text-sm text-stone-500 font-medium leading-relaxed">
+                        سجلي دخولكِ للعودة إلى طقوس العناية الخاصة بكِ ومتابعة رحلتك نحو بشرة مشرقة وطبيعية.
                     </p>
-
                 </div>
-
-
 
                 <!-- Validation Errors -->
-                <div asp-validation-summary="ModelOnly"
-                     class="text-red-600 text-sm mb-5">
-                </div>
+                <div asp-validation-summary="ModelOnly" class="text-rose-700 text-sm font-bold mb-6 p-4 bg-rose-50 border border-rose-200 rounded-xl hidden empty:hidden"></div>
 
-
-
-                <!-- =========================
-                     LOGIN FORM
-                ========================== -->
-                <form id="account"
-                      method="post"
-                      class="space-y-5">
-
+               
+                <form id="account" method="post" class="space-y-6">
 
                     <!-- Email -->
                     <div>
-
-                        <label asp-for="Input.Email"
-                               class="block
-                            font-label-sm
-                            text-label-sm
-                            text-on-surface-variant
-                            mb-2">
-                            EMAIL ADDRESS
+                        <label asp-for="Input.Email" class="block text-xs font-bold text-brand-sage uppercase tracking-widest mb-2">
+                            البريد الإلكتروني
                         </label>
-
-
-                        <input asp-for="Input.Email"
-                               autocomplete="username"
-                               placeholder="name@example.com"
-                               class="w-full
-                        bg-surface
-                        border border-outline
-                        rounded-lg
-                        px-4 py-3
-                        text-on-surface
-                        focus:outline-none
-                        focus:ring-1
-                        focus:ring-primary
-                        focus:border-primary
-                        transition-colors" />
-
-
-                        <span asp-validation-for="Input.Email"
-                              class="text-red-600
-                            text-sm
-                            mt-1
-                            block">
-                        </span>
-
+                        <input asp-for="Input.Email" autocomplete="username" dir="ltr" placeholder="name@example.com"
+                               class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-900 text-sm text-left focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all" />
+                        <span asp-validation-for="Input.Email" class="text-rose-500 text-xs font-bold mt-1.5 block"></span>
                     </div>
-
-
 
                     <!-- Password -->
                     <div>
-
-                        <div class="flex
-                            items-center
-                            justify-between
-                            mb-2">
-
-                            <label asp-for="Input.Password"
-                                   class="font-label-sm
-                                text-label-sm
-                                text-on-surface-variant">
-                                PASSWORD
+                        <div class="flex items-center justify-between mb-2">
+                            <label asp-for="Input.Password" class="text-xs font-bold text-brand-sage uppercase tracking-widest">
+                                كلمة المرور
                             </label>
-
-
-                            <a asp-page="./ForgotPassword"
-                               class="text-sm
-                                text-primary
-                                hover:underline">
-                                Forgot password?
+                            <a asp-page="./ForgotPassword" class="text-xs font-bold text-brand-lavender hover:text-brand-darkLavender hover:underline transition-colors">
+                                نسيتِ كلمة المرور؟
                             </a>
-
                         </div>
-
-
-                        <input asp-for="Input.Password"
-                               autocomplete="current-password"
-                               placeholder="Enter your password"
-                               class="w-full
-                        bg-surface
-                        border border-outline
-                        rounded-lg
-                        px-4 py-3
-                        text-on-surface
-                        focus:outline-none
-                        focus:ring-1
-                        focus:ring-primary
-                        focus:border-primary
-                        transition-colors" />
-
-
-                        <span asp-validation-for="Input.Password"
-                              class="text-red-600
-                            text-sm
-                            mt-1
-                            block">
-                        </span>
-
+                        <input asp-for="Input.Password" autocomplete="current-password" dir="ltr" placeholder="••••••••"
+                               class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-900 text-sm text-left focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all" />
+                        <span asp-validation-for="Input.Password" class="text-rose-500 text-xs font-bold mt-1.5 block"></span>
                     </div>
 
-
-
-                    <!-- Remember Me -->
+                    <!-- Remember Me 
                     <div class="flex items-center">
-
-                        <label asp-for="Input.RememberMe"
-                               class="flex items-center
-                            gap-3
-                            cursor-pointer
-                            text-on-surface-variant">
-
-                            <input asp-for="Input.RememberMe"
-                                   class="rounded
-                            border-outline
-                            text-primary
-                            focus:ring-primary" />
-
-                            <span class="font-body-md text-sm">
-                                Remember me
+                        <label asp-for="Input.RememberMe" class="flex items-center gap-3 cursor-pointer group">
+                            <input asp-for="Input.RememberMe" class="w-5 h-5 rounded border-stone-300 text-brand-sage focus:ring-brand-sage shadow-sm transition-colors cursor-pointer" />
+                            <span class="text-sm font-bold text-stone-600 group-hover:text-stone-900 transition-colors">
+                                تذكر بياناتي
                             </span>
-
                         </label>
-
-                    </div>
-
-
+                    </div>-->
 
                     <!-- Sign In Button -->
-                    <button type="submit"
-                            class="w-full
-                        bg-primary
-                        text-on-primary
-                        rounded-full
-                        py-3.5
-                        font-label-md
-                        text-label-md
-                        hover:opacity-90
-                        transition-opacity">
-
-                        Sign In
-
+                    <button type="submit" class="w-full bg-brand-sage text-white rounded-full py-4 text-sm font-bold hover:bg-brand-darkSage shadow-md hover:shadow-lg transition-all active:scale-[0.98] flex items-center justify-center gap-2 mt-2">
+                        <span>تسجيل الدخول</span>
+                        <span class="material-symbols-outlined text-[18px]">login</span>
                     </button>
-
                 </form>
 
-
-
                 <!-- Register -->
-                <div class="text-center mt-7">
-
-                    <p class="font-body-md
-                        text-body-md
-                        text-secondary">
-
-                        Don't have an account?
-
-                        <a asp-page="./Register"
-                           asp-route-returnUrl="@Model.ReturnUrl"
-                           class="text-primary
-                            font-medium
-                            hover:underline">
-
-                            Create Account
-
+                <div class="text-center mt-8 pt-6 border-t border-stone-100">
+                    <p class="text-sm text-stone-600 font-medium">
+                        ليس لديكِ حساب معنا؟
+                        <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl" class="text-brand-sage font-bold hover:text-brand-darkSage hover:underline transition-colors mr-1">
+                            إنشاء حساب جديد
                         </a>
-
                     </p>
-
                 </div>
 
             </div>
-
         </div>
-
     </div>
-
 </section>
 
-
 @section Scripts {
-
     <partial name="_ValidationScriptsPartial" />
-
 }

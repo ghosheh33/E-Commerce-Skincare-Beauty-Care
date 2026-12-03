@@ -31,5 +31,7 @@
         public ICollection<Testimonial> Testimonials { get; set; }
         [ValidateNever]
         public ICollection<Wishlist> Wishlists { get; set; }
+        [ValidateNever]
+        public ICollection<Notification> Notifications { get; set; }
     }
 }

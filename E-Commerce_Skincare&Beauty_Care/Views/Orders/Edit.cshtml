@@ -1,55 +1,117 @@
 ﻿@model Order
 
 @{
-    ViewData["Title"] = "Edit";
+    ViewData["Title"] = "تعديل بيانات الطلب - شذى للمنتجات الطبيعية";
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
 }
 
-<h1>Edit</h1>
+<div class="flex flex-col gap-8 pb-12 max-w-4xl mx-auto w-full text-right" dir="rtl">
 
-<h4>Order</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Edit">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <input type="hidden" asp-for="Id" />
-            <div class="form-group">
-                <label asp-for="TotalAmount" class="control-label"></label>
-                <input asp-for="TotalAmount" class="form-control" />
-                <span asp-validation-for="TotalAmount" class="text-danger"></span>
+    <!-- =====================================
+         PAGE HEADER
+    ====================================== -->
+    <div class="flex flex-col gap-2 bg-brand-cream/30 p-8 rounded-[2rem] border border-brand-warmLinen shadow-sm mb-2">
+        <div class="flex items-center gap-2 text-brand-lavender font-bold text-xs uppercase tracking-widest">
+            <span class="material-symbols-outlined text-[18px]">receipt_long</span>
+            <span>إدارة المبيعات والعمليات</span>
+        </div>
+        <h1 class="font-serif-ar text-3xl md:text-4xl text-stone-900 font-bold mt-1">تعديل تفاصيل الطلب</h1>
+        <p class="text-sm text-stone-600 max-w-2xl font-medium mt-1">
+            قومي بتحديث حالة الطلب، طريقة الدفع، أو ربطه بعميل آخر في حال وجود أخطاء في التسجيل.
+        </p>
+    </div>
+
+    <!-- =====================================
+         EDIT FORM
+    ====================================== -->
+    <div class="bg-white rounded-3xl p-6 md:p-10 shadow-sm border border-stone-100 relative overflow-hidden">
+
+        <!-- Decorative Background -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-brand-paleSage/30 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
+
+        <form asp-action="Edit" method="post" class="relative z-10 space-y-6">
+
+            <!-- Validation Summaries -->
+            <div asp-validation-summary="ModelOnly" class="text-rose-700 text-sm font-bold mb-6 p-4 bg-rose-50 border border-rose-200 rounded-xl hidden empty:hidden"></div>
+
+            <!-- Hidden ID Field -->
+            <input type="hidden" asp-for="@Model.Id" />
+            <input type="hidden" asp-for="OrderDate" />
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <!-- User ID (Customer) -->
+                <div class="flex flex-col gap-2 md:col-span-2">
+                    <label asp-for="UserId" class="text-xs text-brand-sage uppercase tracking-widest font-bold">اسم العميل (صاحب الطلب)</label>
+                    <div class="relative">
+                        <select  asp-for="UserId" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-900 text-sm focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all appearance-none cursor-pointer" asp-items="ViewBag.UserId"></select>
+                    </div>
+                    <span asp-validation-for="UserId" class="text-rose-500 text-xs font-bold mt-1"></span>
+                </div>
+
+                <!-- Total Amount -->
+                <div class="flex flex-col gap-2">
+                    <label asp-for="TotalAmount" class="text-xs text-brand-sage uppercase tracking-widest font-bold">القيمة الإجمالية</label>
+                    <div class="relative">
+                        <input asp-for="TotalAmount" dir="ltr" class="w-full bg-stone-50 border border-stone-200 rounded-xl pl-10 pr-4 py-3 text-stone-900 text-sm text-left focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all font-mono font-bold" />
+                        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-stone-400 font-bold text-xs pointer-events-none">JOD</span>
+                    </div>
+                    <span asp-validation-for="TotalAmount" class="text-rose-500 text-xs font-bold mt-1"></span>
+                </div>
+
+                <!-- State -->
+                <div class="flex flex-col gap-2">
+                    <label asp-for="State" class="text-xs text-brand-sage uppercase tracking-widest font-bold">حالة الطلب</label>
+                    <div class="relative">
+                        <select asp-for="State" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-900 text-sm focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all appearance-none cursor-pointer">
+                            <option value="Processing">قيد التجهيز (Processing)</option>
+                            <option value="Completed">مكتمل (Completed)</option>
+                            <option value="Cancelled">ملغي (Cancelled)</option>
+                        </select>
+                        <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none">expand_more</span>
+                    </div>
+                    <span asp-validation-for="State" class="text-rose-500 text-xs font-bold mt-1"></span>
+                </div>
+
+                <!-- Payment Method -->
+                <div class="flex flex-col gap-2">
+                    <label asp-for="PaymentMethod" class="text-xs text-brand-sage uppercase tracking-widest font-bold">طريقة الدفع</label>
+                    <div class="relative">
+                        <input asp-for="PaymentMethod" placeholder="مثال: الدفع عند الاستلام، كليك..." class="w-full bg-stone-50 border border-stone-200 rounded-xl pl-10 pr-4 py-3 text-stone-900 text-sm focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all" />
+                        <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none text-[20px]">payments</span>
+                    </div>
+                    <span asp-validation-for="PaymentMethod" class="text-rose-500 text-xs font-bold mt-1"></span>
+                </div>
+
+                <div class="flex flex-col gap-2 ">
+                    <label asp-for="GovernorateId" class="text-xs text-brand-sage uppercase tracking-widest font-bold">اسم العميل (صاحب الطلب)</label>
+                    <div class="relative">
+                        <select asp-for="GovernorateId" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-900 text-sm focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all appearance-none cursor-pointer" asp-items="ViewBag.GovernorateId"></select>
+                    </div>
+                    <span asp-validation-for="GovernorateId" class="text-rose-500 text-xs font-bold mt-1"></span>
+                </div>
+
+               
+
             </div>
-            <div class="form-group">
-                <label asp-for="State" class="control-label"></label>
-                <input asp-for="State" class="form-control" />
-                <span asp-validation-for="State" class="text-danger"></span>
+
+            <!-- Buttons -->
+            <div class="flex flex-col-reverse sm:flex-row items-center justify-end gap-3 pt-6 border-t border-stone-100 mt-8">
+                <a asp-action="Details" asp-route-Id="@Model.Id" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-full text-sm font-bold text-stone-600 border border-stone-200 bg-white hover:bg-stone-50 transition-colors shadow-sm">
+                    إلغاء والعودة
+                </a>
+                <button type="submit" class="w-full sm:w-auto bg-brand-sage text-white text-sm font-bold px-10 py-3.5 rounded-full hover:bg-brand-darkSage shadow-md transition-all active:scale-95 flex items-center justify-center gap-2">
+                    <span class="material-symbols-outlined text-[18px]">save</span>
+                    <span>حفظ التعديلات</span>
+                </button>
             </div>
-            <div class="form-group">
-                <label asp-for="PaymentMethod" class="control-label"></label>
-                <input asp-for="PaymentMethod" class="form-control" />
-                <span asp-validation-for="PaymentMethod" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="OrderDate" class="control-label"></label>
-                <input asp-for="OrderDate" class="form-control" />
-                <span asp-validation-for="OrderDate" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="UserId" class="control-label"></label>
-                <select asp-for="UserId" class="form-control" asp-items="ViewBag.UserId"></select>
-                <span asp-validation-for="UserId" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
-            </div>
+
         </form>
     </div>
 </div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
-</div>
-
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }

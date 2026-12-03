@@ -24,9 +24,10 @@ namespace E_Commerce_Skincare_Beauty_Care.Controllers
             }
 
             var product = await _context.Products
-                .Include(p => p.Images)
+                .Include(p => p.Images).Include(x=>x.Catalog)
                 .Include(p => p.Reviews.Where(r => r.IsApproved))
                 .ThenInclude(r => r.User)
+                .Where(x=>x.IsActive&& x.Catalog.IsActive)
                 .FirstOrDefaultAsync(m => m.Id == id);
 
             if (product == null)

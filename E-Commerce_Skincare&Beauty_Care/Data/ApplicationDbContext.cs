@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using E_Commerce_Skincare_Beauty_Care.Models;
+using System.Reflection.Emit;
 
 namespace E_Commerce_Skincare_Beauty_Care.Data
 {
@@ -20,6 +21,11 @@ namespace E_Commerce_Skincare_Beauty_Care.Data
         public DbSet<Review> Reviews { get; set; }
         public DbSet<Testimonial> Testimonials { get; set; }
         public DbSet<Wishlist> Wishlists { get; set; }
+
+        public DbSet<Delivery> Deliveries { get; set; }
+        public DbSet<Notification> Notifications { get; set; }
+        public DbSet<SiteSettings> SiteSettings { get; set; }
+
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
@@ -61,6 +67,12 @@ namespace E_Commerce_Skincare_Beauty_Care.Data
                 .WithMany(p => p.Reviews)
                 .HasForeignKey(r => r.ProductId)
                 .OnDelete(DeleteBehavior.Cascade);
+
+            builder.Entity<Notification>()
+.HasOne(n => n.User) // <--- التصحيح هنا
+.WithMany(u => u.Notifications)
+.HasForeignKey(n => n.UserId)
+.OnDelete(DeleteBehavior.Restrict);
         }
     }
 

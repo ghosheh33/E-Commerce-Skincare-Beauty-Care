@@ -1,0 +1,87 @@
+﻿@model IEnumerable<E_Commerce_Skincare_Beauty_Care.Models.Notification>
+
+@{
+    ViewData["Title"] = "إشعاراتي - شذى للمنتجات الطبيعية";
+    // استخدم الـ Layout الخاص بواجهة المتجر للعملاء وليس الخاص بالآدمن
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="pt-24 pb-16 px-4 md:px-8 max-w-4xl mx-auto w-full text-right" dir="rtl">
+
+    <!-- ترويسة الصفحة -->
+    <div class="mb-10 flex flex-col gap-2 border-b border-stone-200 pb-6">
+        <div class="flex items-center gap-2 text-brand-sage font-bold text-sm uppercase tracking-widest">
+            <span class="material-symbols-outlined">notifications_active</span>
+            <span>حسابي الشخصي</span>
+        </div>
+        <h1 class="font-serif-ar text-3xl md:text-4xl text-stone-900 font-bold">صندوق الإشعارات</h1>
+        <p class="text-stone-500 text-sm mt-1">
+            تابعي أحدث التحديثات الخاصة بطلباتك وعروضنا الحصرية المخصصة لكِ.
+        </p>
+    </div>
+
+    <!-- قائمة الإشعارات -->
+    <div class="flex flex-col gap-4">
+
+        @if (Model != null && Model.Any())
+        {
+            foreach (var item in Model)
+            {
+                // تمييز التصميم إذا كان الإشعار غير مقروء (يتم تمريرها قبل التحديث في الكنترولر أو الاحتفاظ بحالتها)
+                var isNew = !item.IsRead;
+                var bgClass = isNew ? "bg-brand-paleSage/30 border-brand-sage/40" : "bg-white border-stone-100";
+                var iconClass = isNew ? "bg-brand-sage text-white" : "bg-stone-50 text-stone-400";
+                var titleClass = isNew ? "text-brand-sage font-black" : "text-stone-800 font-bold";
+
+                <div class="p-6 rounded-2xl border shadow-sm transition-all hover:shadow-md flex flex-col sm:flex-row gap-5 items-start @bgClass relative overflow-hidden group">
+
+                    @if (isNew)
+                    {
+                        <!-- شريط جانبي صغير للإشعار الجديد -->
+                        <div class="absolute right-0 top-0 bottom-0 w-1.5 bg-brand-sage"></div>
+                    }
+
+                    <!-- أيقونة الإشعار -->
+                    <div class="w-12 h-12 rounded-full shrink-0 flex items-center justify-center @iconClass group-hover:scale-105 transition-transform">
+                        <span class="material-symbols-outlined text-[24px]">
+                            @(isNew ? "mark_email_unread" : "notifications")
+                        </span>
+                    </div>
+
+                    <!-- محتوى الإشعار -->
+                    <div class="flex flex-col flex-1 gap-2 w-full">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <h3 class="text-lg @titleClass">
+                                @item.Title
+                            </h3>
+                            <span class="text-xs font-mono font-bold text-stone-400 shrink-0" dir="ltr">
+                                @item.CreatedAt.ToString("yyyy/MM/dd - hh:mm tt")
+                            </span>
+                        </div>
+
+                        <p class="text-sm text-stone-600 leading-relaxed font-medium bg-white/50 p-4 rounded-xl border border-stone-50">
+                            @item.Message
+                        </p>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <!-- حالة عدم وجود إشعارات -->
+            <div class="flex flex-col items-center justify-center text-center py-20 bg-stone-50 rounded-3xl border border-stone-100 border-dashed">
+                <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center shadow-sm mb-4">
+                    <span class="material-symbols-outlined text-stone-300 text-[40px]">notifications_off</span>
+                </div>
+                <h3 class="text-xl font-bold text-stone-900 mb-2">لا توجد إشعارات جديدة</h3>
+                <p class="text-sm text-stone-500 font-medium max-w-sm">
+                    لم تصلك أي تنبيهات أو رسائل حتى الآن. سيتم إشعارك هنا عند وجود تحديثات بخصوص طلباتك.
+                </p>
+                <a asp-controller="Products" asp-action="Index" class="mt-6 px-8 py-3 rounded-full bg-brand-sage text-white font-bold text-sm hover:bg-brand-darkSage transition-all shadow-sm">
+                    تصفح المنتجات
+                </a>
+            </div>
+        }
+
+    </div>
+</div>

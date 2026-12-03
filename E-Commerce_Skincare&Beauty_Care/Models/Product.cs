@@ -35,7 +35,6 @@ public class Product
     [ValidateNever]
     public List<IFormFile> SecondaryImages { get; set; }
 
-
     public int CatalogId { get; set; } 
     [ForeignKey("CatalogId")]
     [ValidateNever]

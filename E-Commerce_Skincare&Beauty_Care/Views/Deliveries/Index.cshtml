@@ -1,0 +1,283 @@
+﻿@model IEnumerable<E_Commerce_Skincare_Beauty_Care.Models.Delivery>
+
+@{
+    ViewData["Title"] = "إدارة مناطق الشحن والتوصيل - شذى للمنتجات الطبيعية";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="flex flex-col w-full gap-8 pb-12 text-right" dir="rtl">
+
+    <!-- =====================================
+         ترويسة الصفحة والإجراءات
+    ====================================== -->
+    <div class="flex flex-col gap-4 bg-brand-cream/30 p-8 rounded-[2rem] border border-brand-warmLinen shadow-sm mb-2">
+        <div class="flex items-center gap-2 text-brand-lavender font-bold text-xs uppercase tracking-widest">
+            <span class="material-symbols-outlined text-[18px]">local_shipping</span>
+            <span>إدارة المبيعات والعمليات</span>
+        </div>
+
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+            <div class="flex flex-col">
+                <h1 class="font-serif-ar text-3xl md:text-4xl text-stone-900 font-bold tracking-tight mt-1">إدارة مناطق التوصيل والشحن</h1>
+                <p class="text-sm text-stone-600 max-w-2xl font-medium mt-2">
+                    تحكم في المناطق والمحافظات المدعومة للتوصيل، الإضافة والتعديل تتم مباشرة من هذه الصفحة.
+                </p>
+            </div>
+
+            <!-- زر الإضافة (يفتح النافذة المنبثقة) -->
+            <button type="button" onclick="openDeliveryModal()" class="flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-brand-sage text-white text-sm font-bold hover:bg-brand-darkSage transition-all shadow-md active:scale-95 shrink-0">
+                <span class="material-symbols-outlined text-[18px]">add_location</span>
+                <span>إضافة منطقة شحن</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- =====================================
+         جدول مناطق التوصيل
+    ====================================== -->
+    <div class="rounded-[2rem] bg-white border border-stone-100 shadow-sm overflow-hidden flex flex-col">
+        <div class="overflow-x-auto">
+            <table class="w-full text-right border-collapse">
+                <thead>
+                    <tr class="bg-stone-50/80 border-b border-stone-100">
+                        <th class="py-4 px-6 text-xs text-stone-500 font-bold uppercase tracking-widest whitespace-nowrap">اسم المنطقة</th>
+                        <th class="py-4 px-6 text-xs text-stone-500 font-bold uppercase tracking-widest whitespace-nowrap">رسوم الشحن</th>
+                        <th class="py-4 px-6 text-xs text-stone-500 font-bold uppercase tracking-widest whitespace-nowrap">حالة التفعيل</th>
+                        <th class="py-4 px-6 text-xs text-stone-500 font-bold uppercase tracking-widest text-center whitespace-nowrap">الإجراءات</th>
+                    </tr>
+                </thead>
+
+                <tbody class="divide-y divide-stone-100 text-sm">
+                    @foreach (var item in Model)
+                    {
+                        <tr class="hover:bg-stone-50/80 transition-colors group">
+
+                            <!-- اسم المنطقة -->
+                            <td class="py-4 px-6 font-medium text-stone-900 font-bold">
+                                <div class="flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-stone-400 text-[18px]">location_on</span>
+                                    @item.Name
+                                </div>
+                            </td>
+
+                            <!-- رسوم التوصيل -->
+                            <td class="py-4 px-6">
+                                <div class="flex items-center gap-1 font-mono font-bold text-brand-sage">
+                                    @item.charges
+                                    <span class="text-xs text-stone-500 font-sans font-medium">د.أ</span>
+                                </div>
+                            </td>
+
+                            <!-- حالة التفعيل -->
+                            <td class="py-4 px-6">
+                                @if (item.is_active)
+                                {
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-[11px] font-bold bg-brand-paleSage text-brand-sage border border-brand-sage/20 shadow-sm whitespace-nowrap">
+                                        <span class="material-symbols-outlined text-[14px]">check_circle</span>
+                                        مفعل
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-[11px] font-bold bg-stone-100 text-stone-600 border border-stone-200 shadow-sm whitespace-nowrap">
+                                        <span class="material-symbols-outlined text-[14px]">block</span>
+                                        غير مفعل
+                                    </span>
+                                }
+                            </td>
+
+                            <!-- الإجراءات (أزرار تفتح النوافذ المنبثقة) -->
+                            <td class="py-4 px-6 text-center">
+                                <div class="flex items-center justify-center gap-2">
+                                    <!-- زر التعديل -->
+                                    <button type="button" onclick="openDeliveryModal('@item.Id', '@item.Name', '@item.charges', @item.is_active.ToString().ToLower())" class="p-2 rounded-xl text-stone-400 hover:bg-stone-100 hover:text-brand-sage border border-transparent transition-all" title="تعديل">
+                                        <span class="material-symbols-outlined text-[20px]">edit</span>
+                                    </button>
+
+                                    <!-- زر الحذف -->
+                                    <button type="button" onclick="openDeleteModal('@item.Id', '@item.Name')" class="p-2 rounded-xl text-stone-400 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 border border-transparent transition-all group/btn" title="حذف">
+                                        <span class="material-symbols-outlined text-[20px] transition-transform group-hover/btn:scale-110">delete</span>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            @if (!Model.Any())
+            {
+                <div class="flex flex-col items-center justify-center text-center py-16 bg-stone-50 border-t border-stone-100">
+                    <span class="material-symbols-outlined text-stone-300 text-[48px] mb-3">local_shipping</span>
+                    <p class="text-lg font-bold text-stone-900 mb-1">لا توجد مناطق شحن</p>
+                    <p class="text-sm font-medium text-stone-500">انقري على "إضافة منطقة شحن" للبدء.</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- =====================================
+     نافذة منبثقة (Modal): الإضافة والتعديل
+====================================== -->
+<div id="deliveryModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-stone-900/40 backdrop-blur-sm transition-opacity" dir="rtl">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden transform scale-95 transition-transform" id="deliveryModalContent">
+
+        <!-- Header -->
+        <div class="px-6 py-4 border-b border-stone-100 flex items-center justify-between bg-stone-50">
+            <h3 id="modalTitle" class="font-serif-ar text-xl font-bold text-stone-900 flex items-center gap-2">
+                <span class="material-symbols-outlined text-brand-sage">add_location_alt</span>
+                <span id="modalTitleText">إضافة منطقة جديدة</span>
+            </h3>
+            <button type="button" onclick="closeDeliveryModal()" class="text-stone-400 hover:text-rose-600 transition-colors p-1">
+                <span class="material-symbols-outlined text-[24px]">close</span>
+            </button>
+        </div>
+
+        <!-- Form -->
+        <form id="deliveryForm" method="post" action="/Deliveries/Create" class="p-6">
+            @Html.AntiForgeryToken()
+            <input type="hidden" id="deliveryId" name="Id" value="" />
+
+            <div class="flex flex-col gap-5">
+                <!-- Name -->
+                <div class="flex flex-col gap-2">
+                    <label for="deliveryName" class="text-xs text-brand-sage uppercase tracking-widest font-bold">اسم المنطقة / المحافظة</label>
+                    <input type="text" id="deliveryName" name="Name" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 text-stone-900 text-sm focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all" placeholder="مثال: عمان، إربد، الزرقاء..." />
+                </div>
+
+                <!-- Charges -->
+                <div class="flex flex-col gap-2">
+                    <label for="deliveryCharges" class="text-xs text-brand-sage uppercase tracking-widest font-bold">رسوم التوصيل (د.أ)</label>
+                    <div class="relative">
+                        <!-- ملاحظة: غيرنا type إلى text وقمنا بمعالجته لتجنب أخطاء الفواصل العشرية (التي تتغير بين , و .) في الخادم -->
+                        <input type="number" step="any" min="0" id="deliveryCharges" name="charges" required dir="ltr" class="w-full bg-stone-50 border border-stone-200 rounded-xl pl-10 pr-4 py-3 text-stone-900 text-sm text-left font-mono font-bold focus:outline-none focus:border-brand-sage focus:ring-1 focus:ring-brand-sage shadow-sm transition-all" placeholder="0.00" />
+                        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-stone-400 text-xs font-bold">JOD</span>
+                    </div>
+                </div>
+
+                <!-- Is Active -->
+                <div class="flex items-center justify-between p-4 rounded-xl bg-stone-50 border border-stone-200 mt-2">
+                    <div class="flex flex-col">
+                        <span class="font-bold text-stone-900 text-sm">تفعيل التوصيل لهذه المنطقة</span>
+                        <span class="text-xs text-stone-500 font-medium">سيتمكن العملاء من اختيارها عند الدفع</span>
+                    </div>
+                    <label class="relative inline-flex cursor-pointer items-center shrink-0">
+                        <input type="checkbox" id="deliveryIsActive" name="is_active" value="true" class="peer sr-only" checked />
+                        <div class="peer h-6 w-11 rounded-full bg-stone-200 transition-colors after:absolute after:top-[2px] after:right-[2px] after:h-5 after:w-5 after:rounded-full after:bg-white after:transition-all after:content-[''] peer-checked:bg-brand-sage peer-checked:after:-translate-x-full shadow-inner"></div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="flex items-center justify-end gap-3 pt-6 mt-6 border-t border-stone-100">
+                <button type="button" onclick="closeDeliveryModal()" class="px-6 py-2.5 rounded-full text-sm font-bold text-stone-600 bg-white border border-stone-200 hover:bg-stone-50 transition-colors">إلغاء</button>
+                <button type="submit" class="px-8 py-2.5 rounded-full bg-brand-sage text-white text-sm font-bold hover:bg-brand-darkSage shadow-md transition-all active:scale-95 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px]">save</span>
+                    <span id="btnSubmitText">حفظ المنطقة</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- =====================================
+     نافذة منبثقة (Modal): تأكيد الحذف
+====================================== -->
+<div id="deleteModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-stone-900/50 backdrop-blur-sm transition-opacity" dir="rtl">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-sm overflow-hidden transform scale-95 transition-transform" id="deleteModalContent">
+        <!-- المسار تم تعديله إلى Deliveries -->
+        <form id="deleteForm" method="post" action="/Deliveries/Delete" class="p-6 text-center flex flex-col items-center">
+            @Html.AntiForgeryToken()
+            <input type="hidden" id="deleteDeliveryId" name="Id" value="" />
+
+            <div class="w-16 h-16 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center mb-4 border border-rose-100">
+                <span class="material-symbols-outlined text-[32px]">delete_forever</span>
+            </div>
+
+            <h3 class="font-serif-ar text-xl font-bold text-stone-900 mb-2">تأكيد الحذف</h3>
+            <p class="text-sm text-stone-500 font-medium mb-1">هل أنتِ متأكدة من رغبتك بحذف منطقة:</p>
+            <p id="deleteDeliveryName" class="text-base font-bold text-rose-600 mb-6 bg-rose-50 px-4 py-1.5 rounded-lg w-fit"></p>
+
+            <div class="flex items-center justify-center gap-3 w-full">
+                <button type="button" onclick="closeDeleteModal()" class="flex-1 py-3 rounded-xl text-sm font-bold text-stone-600 bg-stone-50 hover:bg-stone-100 transition-colors">إلغاء</button>
+                <button type="submit" class="flex-1 py-3 rounded-xl bg-rose-600 text-white text-sm font-bold hover:bg-rose-700 shadow-md transition-all active:scale-95">نعم، احذفيها</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const deliveryModal = document.getElementById('deliveryModal');
+        const deliveryModalContent = document.getElementById('deliveryModalContent');
+        const deliveryForm = document.getElementById('deliveryForm');
+        const modalTitleText = document.getElementById('modalTitleText');
+        const btnSubmitText = document.getElementById('btnSubmitText');
+
+        const deleteModal = document.getElementById('deleteModal');
+        const deleteModalContent = document.getElementById('deleteModalContent');
+        const deleteForm = document.getElementById('deleteForm');
+
+        function openDeliveryModal(id = null, name = '', charges = '', isActive = true) {
+            if (id) {
+                // وضع التعديل (المسار تم تغييره لـ Deliveries)
+                modalTitleText.textContent = 'تعديل بيانات المنطقة';
+                btnSubmitText.textContent = 'حفظ التعديلات';
+                deliveryForm.action = '/Deliveries/Edit/' + id;
+
+                document.getElementById('deliveryId').value = id;
+                document.getElementById('deliveryName').value = name;
+                // إجبار استبدال الفاصلة (,) بنقطة (.) لكي يفهمها حقل الـ Number
+                document.getElementById('deliveryCharges').value = charges.toString().replace(',', '.');
+                document.getElementById('deliveryIsActive').checked = isActive;
+            } else {
+                // وضع الإضافة (المسار تم تغييره لـ Deliveries)
+                modalTitleText.textContent = 'إضافة منطقة شحن جديدة';
+                btnSubmitText.textContent = 'إضافة المنطقة';
+                deliveryForm.action = '/Deliveries/Create';
+
+                document.getElementById('deliveryId').value = '';
+                document.getElementById('deliveryName').value = '';
+                document.getElementById('deliveryCharges').value = '';
+                document.getElementById('deliveryIsActive').checked = true;
+            }
+
+            deliveryModal.classList.remove('hidden');
+            setTimeout(() => {
+                deliveryModalContent.classList.remove('scale-95');
+                deliveryModalContent.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeDeliveryModal() {
+            deliveryModalContent.classList.remove('scale-100');
+            deliveryModalContent.classList.add('scale-95');
+            setTimeout(() => {
+                deliveryModal.classList.add('hidden');
+            }, 200);
+        }
+
+        function openDeleteModal(id, name) {
+            document.getElementById('deleteDeliveryId').value = id;
+            document.getElementById('deleteDeliveryName').textContent = name;
+
+            // المسار تم تغييره لـ Deliveries وحذف المسار /DeleteConfirmed إذا لم يكن موجوداً
+            deleteForm.action = '/Deliveries/Delete/' + id;
+
+            deleteModal.classList.remove('hidden');
+            setTimeout(() => {
+                deleteModalContent.classList.remove('scale-95');
+                deleteModalContent.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeDeleteModal() {
+            deleteModalContent.classList.remove('scale-100');
+            deleteModalContent.classList.add('scale-95');
+            setTimeout(() => {
+                deleteModal.classList.add('hidden');
+            }, 200);
+        }
+    </script>
+}

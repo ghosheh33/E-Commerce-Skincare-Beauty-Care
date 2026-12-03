@@ -1,49 +1,222 @@
 ﻿@model Order
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "تفاصيل الطلب - شذى للمنتجات الطبيعية";
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
+
+    // تحديد ألوان وأيقونات ونصوص الحالة بشكل ديناميكي لتظهر بالعربية
+    string stateColor = Model.State switch
+    {
+        "Completed" => "bg-brand-paleSage text-brand-sage border-brand-sage/20",
+        "Processing" => "bg-amber-50 text-amber-700 border-amber-200",
+        "Cancelled" => "bg-rose-50 text-rose-700 border-rose-200",
+        _ => "bg-stone-100 text-stone-700 border-stone-200"
+    };
+
+    string stateText = Model.State switch
+    {
+        "Completed" => "مكتمل",
+        "Processing" => "قيد التجهيز",
+        "Cancelled" => "ملغى",
+        _ => "غير محدد"
+    };
+
+    string stateIcon = Model.State switch
+    {
+        "Completed" => "check_circle",
+        "Processing" => "sync",
+        "Cancelled" => "cancel",
+        _ => "info"
+    };
+
+    // عملية حسابية لاستخراج رسوم التوصيل والمجموع الفرعي
+    
+    decimal subTotal = Model.TotalAmount - 3;
 }
 
-<h1>Details</h1>
+<div class="flex flex-col gap-8 pb-12 max-w-5xl mx-auto w-full text-right" dir="rtl">
 
-<div>
-    <h4>Order</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.TotalAmount)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.TotalAmount)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.State)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.State)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.PaymentMethod)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.PaymentMethod)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.OrderDate)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.OrderDate)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.User)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.User.Id)
-        </dd>
-    </dl>
-</div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
-    <a asp-action="Index">Back to List</a>
+    <!-- ترويسة الصفحة -->
+    <div class="flex flex-col gap-2 bg-brand-cream/30 p-8 rounded-[2rem] border border-brand-warmLinen shadow-sm mb-2">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2 text-brand-lavender font-bold text-xs uppercase tracking-widest">
+                <span class="material-symbols-outlined text-[18px]">receipt_long</span>
+                <span>إدارة المبيعات والعمليات</span>
+            </div>
+
+            <!-- حالة الطلب العائمة -->
+            <div class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-bold border shadow-sm @stateColor">
+                <span class="material-symbols-outlined text-[18px]">@stateIcon</span>
+                @stateText
+            </div>
+        </div>
+
+        <h1 class="font-serif-ar text-3xl md:text-4xl text-stone-900 font-bold mt-2 flex items-center gap-3">
+            طلب رقم <span class="font-sans font-black text-brand-sage" dir="ltr">#@Model.Id</span>
+        </h1>
+        <p class="text-sm text-stone-600 max-w-2xl font-medium mt-1">
+            مراجعة كافة تفاصيل الفاتورة، معلومات العميل، ومحتويات الطلب الخاصة بهذه العملية.
+        </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- معلومات العميل والطلب -->
+        <div class="lg:col-span-2 flex flex-col gap-6">
+
+            <!-- بطاقة معلومات العميل والطلب -->
+            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-stone-100">
+                <h3 class="font-serif-ar text-xl text-stone-900 font-bold mb-6 border-b border-stone-100 pb-4 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-brand-sage">person</span>
+                    بيانات العميل والطلب
+                </h3>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-6 gap-x-8">
+
+                    <!-- حساب العميل -->
+                    <div class="flex flex-col gap-1">
+                        <span class="text-xs text-stone-400 font-bold uppercase tracking-widest">
+                            حساب العميل
+                        </span>
+                        <div class="flex items-center gap-2 mt-1">
+                            <span class="text-base text-stone-900 font-bold">
+                                @(Model.User?.Name ?? "غير محدد")
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- تاريخ الطلب -->
+                    <div class="flex flex-col gap-1">
+                        <span class="text-xs text-stone-400 font-bold uppercase tracking-widest">
+                            تاريخ الطلب
+                        </span>
+                        <span class="text-base text-stone-900 font-bold mt-1" dir="ltr">
+                            @Model.OrderDate.ToString("yyyy/MM/dd")
+                            <span class="text-sm text-stone-500 font-medium">@Model.OrderDate.ToString("hh:mm tt")</span>
+                        </span>
+                    </div>
+
+                    <!-- حالة الطلب -->
+                    <div class="flex flex-col gap-1">
+                        <span class="text-xs text-stone-400 font-bold uppercase tracking-widest">
+                            حالة الطلب
+                        </span>
+                        <span class="text-base text-stone-700 font-bold mt-1">
+                            @stateText
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- بطاقة المنتجات المطلوبة -->
+            @if (Model.OrderItems != null && Model.OrderItems.Any())
+            {
+                <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-stone-100">
+                    <h3 class="font-serif-ar text-xl text-stone-900 font-bold mb-6 border-b border-stone-100 pb-4 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-brand-sage">inventory_2</span>
+                        محتويات الفاتورة (المنتجات)
+                    </h3>
+
+                    <div class="flex flex-col gap-4">
+                        @foreach (var item in Model.OrderItems)
+                        {
+                            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 bg-stone-50 rounded-2xl border border-stone-100">
+                                <div class="flex items-center gap-4 w-full">
+                                    <div class="w-12 h-12 rounded-xl bg-white border border-stone-200 flex items-center justify-center text-stone-400 shrink-0 overflow-hidden">
+                                        @if (item.Product.Images != null && item.Product.Images.Any())
+                                        {
+                                            <img src="@item.Product.Images.FirstOrDefault()?.ImageUrl" class="w-full h-full object-cover" />
+                                        }
+                                        else
+                                        {
+                                            <span class="material-symbols-outlined">spa</span>
+                                        }
+                                    </div>
+                                    <div class="flex flex-col flex-1">
+                                        <span class="font-bold text-stone-900 text-sm">@(item.Product?.Name ?? $"منتج رقم {item.ProductId}")</span>
+                                        <span class="text-xs text-stone-500 font-medium">الكمية: @item.Quantity</span>
+                                    </div>
+                                </div>
+                                <div class="font-mono font-bold text-brand-sage shrink-0">
+                                    @item.PriceAtPurchase.ToString("F2") <span class="text-xs text-stone-500 font-sans">د.أ</span>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+
+        </div>
+
+        <!-- ملخص الدفع -->
+        <div class="flex flex-col gap-6">
+            <div class="bg-brand-sage rounded-3xl p-6 md:p-8 shadow-md border border-brand-darkSage text-white relative overflow-hidden">
+
+                <!-- نقش نباتي في الخلفية -->
+                <div class="absolute -bottom-10 -left-10 text-white/10 pointer-events-none">
+                    <span class="material-symbols-outlined text-[150px]">eco</span>
+                </div>
+
+                <h3 class="font-serif-ar text-xl font-bold mb-6 border-b border-white/20 pb-4 flex items-center gap-2 relative z-10">
+                    <span class="material-symbols-outlined">payments</span>
+                    ملخص الدفع
+                </h3>
+
+                <div class="flex flex-col gap-5 relative z-10">
+                    <!-- طريقة الدفع -->
+                    <div class="flex flex-col gap-1">
+                        <span class="text-xs text-brand-paleSage font-bold uppercase tracking-widest">
+                            طريقة الدفع
+                        </span>
+                        <span class="text-lg font-bold">
+                            @Html.DisplayFor(model => model.PaymentMethod)
+                        </span>
+                    </div>
+
+                    <div class="w-full border-t border-white/20 my-1"></div>
+
+                    <!-- المجموع الفرعي -->
+                    <div class="flex justify-between items-center text-sm font-medium">
+                        <span class="text-brand-paleSage">مجموع المنتجات</span>
+                        <span class="font-mono font-bold">@subTotal.ToString("0.00") د.أ</span>
+                    </div>
+
+                    <!-- رسوم التوصيل -->
+                    <div class="flex justify-between items-center text-sm font-medium">
+                        <span class="text-brand-paleSage">رسوم التوصيل</span>
+                        <span class="font-mono font-bold @(Model.Delivery?.charges == 0 ? "text-amber-300" : "")">
+                            @(Model.Delivery == null ? "غير متوفر" : (Model.Delivery.charges == 0 ? "مجاني" : Model.Delivery.charges.ToString("0.00") + " د.أ"))
+                        </span>
+                    </div>
+
+                    <!-- القيمة الإجمالية -->
+                    <div class="flex flex-col gap-1 pt-4 border-t border-white/20 mt-2">
+                        <span class="text-xs text-brand-paleSage font-bold uppercase tracking-widest">
+                            القيمة الإجمالية للطلب
+                        </span>
+                        <div class="flex items-baseline gap-1 mt-1">
+                            <span class="text-3xl font-black font-mono tracking-tight">@Model.TotalAmount.ToString("F2")</span>
+                            <span class="text-sm font-bold text-brand-paleSage">د.أ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- أزرار الإجراءات -->
+    <div class="flex flex-col sm:flex-row items-center justify-end gap-3 pt-6 border-t border-stone-200 mt-4">
+        <a asp-action="Index" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-full text-sm font-bold text-stone-600 border border-stone-200 bg-white hover:bg-stone-50 transition-colors shadow-sm">
+            <span class="material-symbols-outlined text-[18px] ml-1">arrow_forward</span>
+            العودة للقائمة
+        </a>
+
+        <a asp-action="Edit" asp-route-id="@Model?.Id" class="w-full sm:w-auto bg-brand-sage text-white text-sm font-bold px-10 py-3.5 rounded-full hover:bg-brand-darkSage shadow-md transition-all active:scale-95 flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-[18px]">edit</span>
+            <span>تعديل الطلب</span>
+        </a>
+    </div>
+
 </div>
